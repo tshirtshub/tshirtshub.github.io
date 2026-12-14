@@ -406,7 +406,7 @@ def main():
     candidates = [("slug", x) for x in known.get("slugs", [])] + [("id", x) for x in known.get("campaign_ids", [])]
     missing_type_slugs = []
     for p in products:
-        m = re.search(r"/nicolasanna/([a-z0-9-]+)$", p.get("url", ""))
+        m = re.search(r"/nicolasanna/([A-Za-z0-9-]+)$", p.get("url", ""))
         if m and not p.get("product_type"):
             missing_type_slugs.append(("slug", m.group(1)))
     try:
