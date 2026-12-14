@@ -151,3 +151,23 @@ sync exactly every 24 hours.
 - Why not 822: the seller dashboard total includes ended, excluded, and duplicate campaigns. Public routes checked: collection API caps at its 75-campaign collection; no public seller/all-campaigns endpoint (404/422); marketplace has no seller filter (creator filters HTTP 500) and sampled searches returned 0 nicolasanna hits; no usable sitemap. Remaining undiscovered campaigns are those never pinned/recorded publicly.
 - Smallest user step to close the gap: add all campaigns to a public ViralStyle collection, or paste/export campaign URLs from the signed-in seller dashboard into `data/known-campaigns.json`; hourly sync then verifies owner + ONLINE and publishes automatically.
 - Hourly sync verifies a rotating batch of 180 candidates plus fresh Pinterest destinations and the collection API.
+
+## Product types + search removal — 2026-12-14
+- Product-type categories added from each campaign's default ViralStyle API
+  product (`products[].name` -> `product_type`/`product_name` in catalog);
+  never guessed from design titles. Hourly sync prioritises products missing
+  a type, then rotating known/Pinterest candidates.
+- Backfill via GitHub Actions runs 49414959347, 49415452155, 49416098039,
+  49416705607: catalog grew 521 -> 527 during backfill. Counts after run
+  49416705607: T-Shirts 487, Hoodies 24, Long Sleeve 6, Sweatshirts 4,
+  Mugs 2, Tank Tops 1, 3 newest not yet typed (shown as Other Products
+  until next hourly sync). No Caps/Hats, Stickers, Posters, Phone Cases or
+  Tote Bags are present in the verified catalog, so no such categories show;
+  mapping supports them automatically if they appear.
+- Type pages at /types/<type>/, type tiles on home + categories page,
+  product-type filter in shop alongside category filter + sort.
+- Search removed entirely: hero/shop/404 inputs, SearchAction schema,
+  search-index.json generation and JS; validate fails on search remnants.
+- My Pins button kept, linking Pinterest Created tab. 28 tests pass;
+  screenshot QA 390/1440 home/shop/categories/hoodies aligned, no overflow
+  (external mockups blocked in headless QA, boxes verified).
