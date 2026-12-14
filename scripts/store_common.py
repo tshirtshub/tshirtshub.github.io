@@ -95,7 +95,7 @@ def product_type_from_name(name, group=""):
         ("Posters", ["poster", "canvas print", "art print"]),
         ("Phone Cases", ["phone case", "iphone case", "samsung case"]),
         ("Tote Bags", ["tote bag", "tote"]),
-        ("T-Shirts", ["tee", "t-shirt", "t shirt", "shirt"]),
+        ("T-Shirts", ["tee", "t-shirt", "t shirt", "shirt", "v-neck", "v neck", "kids", "youth"]),
     ]
     for label, keys in rules:
         if any(k in text for k in keys):
