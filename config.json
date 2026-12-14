@@ -2,7 +2,7 @@
   "base_url": "https://tshirtshub.github.io",
   "brand": "T-shirts Hub",
   "currency": "USD",
-  "pinterest_url": "https://www.pinterest.com/TshirtsHub212/",
+  "pinterest_url": "https://www.pinterest.com/TshirtsHub212/_created/",
   "sync": {
     "max_pages_per_run": 90,
     "request_delay_seconds": 1.0,
