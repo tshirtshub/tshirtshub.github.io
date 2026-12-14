@@ -73,3 +73,10 @@ python3 -m http.server 8765 --directory dist
 $0 only, no signups/spending by agent, no fake accounts, buy links go to
 ViralStyle, never share excluded campaigns, do not invent product facts,
 sync exactly every 24 hours.
+
+## Deployment update 2026-12-14
+- Repository renamed to MOHAMEDFINAGUI/MOHAMEDFINAGUI.github.io.
+- GitHub Pages workflow deployment succeeded; Pages status: built.
+- Live URL: https://mohamedfinagui.github.io/
+- Daily sync remains 03:17 UTC every 24 hours.
+- Next: submit https://mohamedfinagui.github.io/sitemap.xml in Google Search Console.
