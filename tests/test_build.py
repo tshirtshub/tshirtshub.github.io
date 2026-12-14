@@ -27,11 +27,11 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(build.PIN_URL, "https://www.pinterest.com/TshirtsHub212/_created/")
 
     def test_pin_btn_created_tab_new_tab(self):
-        html = build.pin_btn("Created on Pinterest")
+        html = build.pin_btn("My Pins")
         self.assertIn("https://www.pinterest.com/TshirtsHub212/_created/", html)
         self.assertIn('target="_blank"', html)
         self.assertIn('rel="noopener"', html)
-        self.assertIn("Created on Pinterest", html)
+        self.assertIn("My Pins", html)
 
 
 class RenderTest(unittest.TestCase):
@@ -62,7 +62,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://tshirtshub.github.io/shop/">', html)
         self.assertIn('property="og:url" content="https://tshirtshub.github.io/shop/"', html)
         self.assertIn('<a href="/shop/" aria-current="page">Shop</a>', html)
-        self.assertIn("Created on Pinterest", html)  # footer
+        self.assertIn("My Pins", html)  # footer
         self.assertNotIn("every 24 hours", html)
 
     def test_layout_404_has_no_canonical(self):

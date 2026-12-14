@@ -282,7 +282,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/">T-shirts <span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
-{pin_btn("Created on Pinterest")}</div>
+{pin_btn("My Pins")}</div>
 <div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/shop/?q=funny">Funny tees</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
@@ -407,13 +407,13 @@ def main():
 <h2 id="splash-title">Graphic tees people actually ask for.</h2>
 <p class="muted" id="splash-desc">Funny, viral, quote and streetwear designs — updated hourly, bought securely on ViralStyle.</p>
 <div class="splash-imgs">{''.join(f'<img loading="lazy" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
-<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop</button>{pin_btn("Created on Pinterest")}</div>
+<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop</button>{pin_btn("My Pins")}</div>
 </div></div>"""
     home = f"""{splash}<div class="hero"><div class="wrap hero-grid"><div>
 <h1>Graphic tees people actually ask for.</h1>
 <p class="lead">Browse {len(products)} funny, viral, quote and streetwear designs from {BRAND}. Pick a design and complete your secure purchase on ViralStyle.</p>
 <form class="hero-search" action="/shop/" method="get" role="search"><input name="q" type="search" placeholder="Search designs…" aria-label="Search designs" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Search</button></form>
-<div class="hero-actions"><a class="btn" href="/shop/">Shop all designs</a>{pin_btn("Created on Pinterest")}</div>
+<div class="hero-actions"><a class="btn" href="/shop/">Shop all designs</a>{pin_btn("My Pins")}</div>
 <div class="stats"><span><strong>{len(products)}</strong> designs</span><span><strong>{len(cats)}</strong> categories</span><span>Updated <strong>hourly</strong></span><span>Secure checkout on <strong>ViralStyle</strong></span></div>
 </div><div class="hero-collage">{''.join(f'<a href="{x["path"]}"><img loading="{"eager" if i == 0 else "lazy"}" {"fetchpriority=high " if i == 0 else ""}decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}"></a>' for i, x in enumerate(hero_imgs))}</div>
 </div></div>
@@ -427,7 +427,7 @@ def main():
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
 <div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
 </div></section>
-<section><div class="pin-banner"><div><h2>Created on Pinterest</h2><p class="muted">See the latest @TshirtsHub212 pins for fresh graphic tee ideas and direct design links.</p></div>{pin_btn("Created on Pinterest")}</div></section>
+<section><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins for fresh graphic tee ideas and direct design links.</p></div>{pin_btn("My Pins")}</div></section>
 </div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
                                        f"Shop {len(products)} funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
@@ -489,7 +489,7 @@ def main():
 <div class="product"><div class="thumb">{img}</div><div><a class="cat" href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a>
 <h1>{esc(p['title'])}</h1>{f'<p class="bigprice">{price_text(p)}</p>' if p.get('price') else ''}
 <p class="muted">{esc(body_desc)}</p>
-<div class="buy-row"><a class="btn" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank">Buy this design on ViralStyle</a>{pin_btn("Created on Pinterest")}</div>
+<div class="buy-row"><a class="btn" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank">Buy this design on ViralStyle</a>{pin_btn("My Pins")}</div>
 <ul class="details"><li>Size, colour and final USD price confirmed on ViralStyle before checkout</li>
 <li>Secure payment, printing, shipping and buyer support by ViralStyle</li>
 <li>Printed to order — see the ViralStyle page for delivery estimates</li></ul>
@@ -508,7 +508,7 @@ def main():
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
 <div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
 </div>
-<section style="padding-bottom:0"><div class="pin-banner"><div><h2>Created on Pinterest</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("Created on Pinterest")}</div></section>
+<section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all {len(products)} designs</a></p></section></div>"""
     urls.append(write_page("/about/", layout(f"About | {BRAND}", f"About {BRAND} and how buying graphic tees through ViralStyle works.", "/about/", about)))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>

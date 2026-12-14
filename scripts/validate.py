@@ -125,7 +125,7 @@ def main():
                 errors.append(f"search index record missing path/categories: {r.get('title')}")
                 break
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", pin_url, "Shop by category", "Featured designs", "Created on Pinterest",
+    for needle in ("Enter Shop", pin_url, "Shop by category", "Featured designs", "My Pins",
                    "updated hourly", 'role="dialog"', 'id="enter-shop"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
