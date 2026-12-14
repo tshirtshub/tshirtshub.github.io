@@ -1,5 +1,5 @@
 {
-  "base_url": "https://mohamedfinagui.github.io",
+  "base_url": "https://tshirtshub.github.io",
   "brand": "T-shirts Hub",
   "currency": "USD",
   "pinterest_url": "https://www.pinterest.com/TshirtsHub212/",
@@ -7,7 +7,7 @@
     "max_pages_per_run": 90,
     "request_delay_seconds": 1.0,
     "timeout_seconds": 60,
-    "user_agent": "TshirtsHubStoreSync/1.0 (+https://mohamedfinagui.github.io/about/)",
+    "user_agent": "TshirtsHubStoreSync/1.0 (+https://tshirtshub.github.io/about/)",
     "schedule_utc": "hourly at minute 17",
     "known_batch_per_run": 60
   },
