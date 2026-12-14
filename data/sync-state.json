@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-14T18:34:21.491040+00:00",
+  "last_run": "2026-12-14T18:45:32.547747+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -85,9 +85,9 @@
     "https://viralstyle.com/nicolasanna/women-dont-owe-you-shit"
   ],
   "fetched_pages_last_run": 1,
-  "known_cursor": 60,
+  "known_cursor": 120,
   "known_candidates": 191,
   "known_checked_last_run": 60,
-  "known_verified_last_run": 46,
-  "known_rejected_last_run": 14
+  "known_verified_last_run": 47,
+  "known_rejected_last_run": 13
 }
