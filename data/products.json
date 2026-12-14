@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:07:30.918113+00:00",
+  "generated_at": "2026-12-14T23:10:55.552410+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
@@ -468,6 +468,21 @@
       "product_name": "Unisex Cotton Tee"
     },
     {
+      "id": "westrrn-strong",
+      "alt_id": "nJJ0Q0",
+      "title": "Westrrn strong",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie",
+      "url": "https://viralstyle.com/nicolasanna/westrrn-strong",
+      "image": "https://assets.viralstyle.com/campaigns/95c2d5b7-ac12-8844-e96a-796c07518c09/9A4V5A-reOZVOL-eOnebLp-front-large.jpg",
+      "price": 39.99,
+      "currency": "USD",
+      "description": "Limited eedition",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
       "id": "welcome-to-the-deep-end-vintage-footbal",
       "alt_id": "aOyKK0",
       "title": "Welcome to the Deep End Vintage Football Rivalry",
@@ -561,11 +576,11 @@
       "id": "women-dont-owe-you-shit",
       "title": "WOMEN DONT OWE YOU SHIT",
       "url": "https://viralstyle.com/nicolasanna/women-dont-owe-you-shit",
-      "image": "https://assets.viralstyle.com/campaigns/dea76856-8f59-af44-09ae-146ceb74275d/AG2DR0-bXvK7a6-reOZkna-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/dea76856-8f59-af44-09ae-146ceb74275d/AG2DR0-1Mnq6zR-58ZeBV9-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limitid edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "3LLa27",
@@ -2899,11 +2914,11 @@
       "id": "nice-shirtfj",
       "title": "Nice shirt",
       "url": "https://viralstyle.com/nicolasanna/nice-shirtfj",
-      "image": "https://assets.viralstyle.com/campaigns/c4a46e4d-ef1f-4034-2568-968f1522ef32/8LybKx-LKyE333-4ABY3V9-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/c4a46e4d-ef1f-4034-2568-968f1522ef32/8LybKx-Dv3bPPa-Gn8p3mq-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "yppK0w",
@@ -2924,6 +2939,21 @@
       "last_seen": "2026-12-14",
       "product_type": "Sweatshirts",
       "product_name": "Crew Neck Sweatshirt"
+    },
+    {
+      "id": "nice-shirt",
+      "alt_id": "yppDnX",
+      "title": "Nice shirt",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie",
+      "url": "https://viralstyle.com/nicolasanna/nice-shirt",
+      "image": "https://assets.viralstyle.com/campaigns/e18f13e2-ff6a-5f04-4937-0209f68f622c/9A4V12-4ABlabX-RAE8vBe-front-large.jpg",
+      "price": 39.99,
+      "currency": "USD",
+      "description": "Limited edition",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14"
     },
     {
       "id": "nice-ish-christmas-tree-funny-holiday-ts",
@@ -2974,11 +3004,11 @@
       "id": "no-balance",
       "title": "NO BALANCE",
       "url": "https://viralstyle.com/nicolasanna/no-balance",
-      "image": "https://assets.viralstyle.com/campaigns/a931f3a5-da2a-8374-b996-06e6d8c78218/kja4zb-lkymvx7-4an5znm-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/a931f3a5-da2a-8374-b996-06e6d8c78218/kja4zb-p9ymypq-n8pzq6p-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "nJl04p",
@@ -3094,11 +3124,11 @@
       "id": "my-bead-is-anti-fascist",
       "title": "My bead is anti-fascist",
       "url": "https://viralstyle.com/nicolasanna/my-bead-is-anti-fascist",
-      "image": "https://assets.viralstyle.com/campaigns/9cc82d83-317c-99c4-d981-94f528a277a8/aOeyDM-P91qwLe-n8RAwxw-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/9cc82d83-317c-99c4-d981-94f528a277a8/aOeyDM-EvWnmJe-voGA4lE-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "D88mBR",
@@ -3334,11 +3364,11 @@
       "id": "make-america-minneapolis",
       "title": "Make america minneapolis",
       "url": "https://viralstyle.com/nicolasanna/make-america-minneapolis",
-      "image": "https://assets.viralstyle.com/campaigns/d7f961b6-4f3f-00b4-cd55-74127a4d8814/23EXWb-2MyZxLe-9M2qv5Q-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/d7f961b6-4f3f-00b4-cd55-74127a4d8814/23EXWb-9M2qzVn-n8R6On0-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "6vvErm",
@@ -3379,11 +3409,11 @@
       "id": "my-tolerance-for-people-lasts-this-long",
       "title": "MY TOLERANCE FOR PEOPLE LASTS THIS LONG",
       "url": "https://viralstyle.com/nicolasanna/my-tolerance-for-people-lasts-this-long",
-      "image": "https://assets.viralstyle.com/campaigns/5e76b1f4-8c32-c804-a541-af68e46230e6/M56E09-VkqoqkW-Jnko81k-front-large.jpg",
-      "price": 23.99,
+      "image": "https://assets.viralstyle.com/campaigns/5e76b1f4-8c32-c804-a541-af68e46230e6/M56E09-6Y121Y7-K2nwvxq-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "x22Eoz",
@@ -3409,11 +3439,11 @@
       "id": "muffin",
       "title": "MUFFIN",
       "url": "https://viralstyle.com/nicolasanna/muffin",
-      "image": "https://assets.viralstyle.com/campaigns/ba432b3f-f526-e984-0d95-195f77a6986c/1aWMa3-1Mn46em-58ZMBak-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/ba432b3f-f526-e984-0d95-195f77a6986c/1aWMa3-BaGnEzO-3WpYy7A-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "e44bAL",
@@ -3533,7 +3563,7 @@
       "price": 21.99,
       "currency": "USD",
       "description": "Limted edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "D88RWX",
@@ -3548,7 +3578,7 @@
       "price": 21.99,
       "currency": "USD",
       "description": "Trump",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "Z44a3O",
@@ -3957,6 +3987,21 @@
       "product_name": "Unisex Cotton Tee"
     },
     {
+      "id": "if-you-dont-re-rack-the-weights-i-will",
+      "alt_id": "7EEqJw",
+      "title": "If you don't re-rack the weights I will kill you",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie",
+      "url": "https://viralstyle.com/nicolasanna/if-you-dont-re-rack-the-weights-i-will",
+      "image": "https://assets.viralstyle.com/campaigns/23054362-c3c2-fe74-b9b0-09ef48c1c4ad/EO2DXo-wkLReGp-6Y1aWwQ-front-large.jpg",
+      "price": 39.99,
+      "currency": "USD",
+      "description": "Limited edition",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14"
+    },
+    {
       "id": "if-youre-happy-and-you-know-it-clap-you",
       "alt_id": "9AEq5Y",
       "title": "If You're Happy And You Know It Clap Your Oh Funny T-Rex T-Shirt",
@@ -4020,11 +4065,11 @@
       "id": "immigrants-are-not-criminals-but-the-pr",
       "title": "IMMIGRANTS ARE NOT CRIMINALS, BUT THE PRESIDENT IS.",
       "url": "https://viralstyle.com/nicolasanna/immigrants-are-not-criminals-but-the-pr",
-      "image": "https://assets.viralstyle.com/campaigns/df3d7b23-1676-27c4-4566-123ef0aced6d/bMAmLl-58Ew6yk-LKo8Bwp-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/df3d7b23-1676-27c4-4566-123ef0aced6d/bMAmLl-WmoEJVJ-VkoxOwX-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "54VzZJ",
@@ -4035,11 +4080,11 @@
       "id": "im-that-crazy-hispanic-fan",
       "title": "IM THAT CRAZY HISPANIC FAN",
       "url": "https://viralstyle.com/nicolasanna/im-that-crazy-hispanic-fan",
-      "image": "https://assets.viralstyle.com/campaigns/eaf410a7-f591-5054-1542-24e0b3624970/YEyQPD-K2nRrWb-paqP52A-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/eaf410a7-f591-5054-1542-24e0b3624970/YEyQPD-RAEmry9-kZx1DBJ-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "7EEReE",
@@ -4050,11 +4095,11 @@
       "id": "if-yall-had-just-listened-to-black-wome",
       "title": "IF Y'ALL HAD JUST LISTENED TO BLACK WOMEN...",
       "url": "https://viralstyle.com/nicolasanna/if-yall-had-just-listened-to-black-wome",
-      "image": "https://assets.viralstyle.com/campaigns/aa46e2e2-9bd5-67b4-9926-a345f7ca4e0f/235pJk-APmqyRR-onPJ8k0-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/aa46e2e2-9bd5-67b4-9926-a345f7ca4e0f/235pJk-reOY04a-eOn2r6M-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "nJJy63",
@@ -4200,11 +4245,11 @@
       "id": "im-coming-to-the-cottage",
       "title": "I'M COMING TO THE COTTAGE",
       "url": "https://viralstyle.com/nicolasanna/im-coming-to-the-cottage",
-      "image": "https://assets.viralstyle.com/campaigns/00937d75-0647-6814-f9e3-342c31aa853a/0Y3nnL-Mxp0VEk-OKZrYo7-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/00937d75-0647-6814-f9e3-342c31aa853a/0Y3nnL-4AByGmJ-RAEVDop-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "x22zoO",
@@ -4245,11 +4290,11 @@
       "id": "i-have-3-dollars",
       "title": "I have 3 dollars",
       "url": "https://viralstyle.com/nicolasanna/i-have-3-dollars",
-      "image": "https://assets.viralstyle.com/campaigns/e7fbeb1c-7a2a-02d4-41ad-50366910fcf2/AG2XM0-P91o7EP-n8R66R9-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/e7fbeb1c-7a2a-02d4-41ad-50366910fcf2/AG2XM0-n8R6V1n-paq66zA-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "Z44wqX",
@@ -4305,11 +4350,11 @@
       "id": "i-want-to-cry-but-have-sht-to-do",
       "title": "I WANT TO CRY BUT HAVE SH*T TO DO",
       "url": "https://viralstyle.com/nicolasanna/i-want-to-cry-but-have-sht-to-do",
-      "image": "https://assets.viralstyle.com/campaigns/3b1eff50-a960-a1e4-39d8-2481bdd42fe5/1ar47m-qeK1V6B-y0rOWG3-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/3b1eff50-a960-a1e4-39d8-2481bdd42fe5/1ar47m-9M217xQ-wkLqabO-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limired edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "8LLR8W",
@@ -4320,11 +4365,11 @@
       "id": "i-support-womens-rights-wrongs",
       "title": "I SUPPORT WOMEN'S RIGHTS & WRONGS",
       "url": "https://viralstyle.com/nicolasanna/i-support-womens-rights-wrongs",
-      "image": "https://assets.viralstyle.com/campaigns/d468a532-05ce-3da4-d121-c8839943ea7a/ypa7Kw-kZxpoqw-Qkx2Qn9-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/d468a532-05ce-3da4-d121-c8839943ea7a/ypa7Kw-58ZbqY1-LKyBQ5a-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "1aamEw",
@@ -4339,7 +4384,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited Edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "W2m5xG",
@@ -4440,11 +4485,11 @@
       "id": "i-like-coffee",
       "title": "I LIKE COFFEE",
       "url": "https://viralstyle.com/nicolasanna/i-like-coffee",
-      "image": "https://assets.viralstyle.com/campaigns/443cdf88-c380-0f34-6d5b-8b0a40b79410/AG2rr0-P917oLq-n8RVoxr-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/443cdf88-c380-0f34-6d5b-8b0a40b79410/AG2rr0-BaG7oeD-3Wp0ReW-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "pGGq3J",
@@ -4500,11 +4545,11 @@
       "id": "i-have-otsd",
       "title": "I HAVE OTSD",
       "url": "https://viralstyle.com/nicolasanna/i-have-otsd",
-      "image": "https://assets.viralstyle.com/campaigns/426a3ea0-5e99-06b4-bdd3-6b3336057a3c/235nRK-7LR9Qbw-zb56K22-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/426a3ea0-5e99-06b4-bdd3-6b3336057a3c/235nRK-4AxMQVD-RAoL8PA-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "qJJRBB",
@@ -4575,11 +4620,11 @@
       "id": "i-forget-what-eight-was-for",
       "title": "I FORGET WHAT EIGHT WAS FOR",
       "url": "https://viralstyle.com/nicolasanna/i-forget-what-eight-was-for",
-      "image": "https://assets.viralstyle.com/campaigns/463f21ab-eaef-7824-5db3-ff7a3b919a06/JxE7Pk-WmKKv7w-Vkqq9qz-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/463f21ab-eaef-7824-5db3-ff7a3b919a06/JxE7Pk-7Lxxk07-zb44y4l-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "2332Jk",
@@ -4620,11 +4665,11 @@
       "id": "i-dont-care-how-many-girls-make-him-lau",
       "title": "I DON'T CARE HOW MANY GIRLS MAKE HIM LAUGH I MADE HIM CRY.",
       "url": "https://viralstyle.com/nicolasanna/i-dont-care-how-many-girls-make-him-lau",
-      "image": "https://assets.viralstyle.com/campaigns/8d588690-4507-32c4-11a9-a231dac58d64/4ZRAMM-58EQpvn-LKo0x2m-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/8d588690-4507-32c4-11a9-a231dac58d64/4ZRAMM-a16vxE0-0mbQKoK-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "qJyGry",
@@ -4939,7 +4984,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited Edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "zpbWmz",
@@ -4950,11 +4995,11 @@
       "id": "he-wasnt-shot-he-didnt-win-hes-on-t",
       "title": "HE WASN'T SHOT. HE DIDN'T WIN. HE'S ON THE LIST.",
       "url": "https://viralstyle.com/nicolasanna/he-wasnt-shot-he-didnt-win-hes-on-t",
-      "image": "https://assets.viralstyle.com/campaigns/31eea383-cefb-2554-dd6d-3869dccfb501/bMApRO-qeKqGnQ-y0rbeRk-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/31eea383-cefb-2554-dd6d-3869dccfb501/bMApRO-paqPRkJ-a185yBa-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "aOO67J",
@@ -5025,11 +5070,11 @@
       "id": "grantifa",
       "title": "Grantifa",
       "url": "https://viralstyle.com/nicolasanna/grantifa",
-      "image": "https://assets.viralstyle.com/campaigns/f29a38d3-fcbe-7414-5d9d-c4a5b4226023/m4x150-BaGolVE-3Wp1Zo0-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/f29a38d3-fcbe-7414-5d9d-c4a5b4226023/m4x150-kZxMkwY-QkxobWy-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "Z44wJk",
@@ -5055,11 +5100,11 @@
       "id": "good-shirt",
       "title": "Good shirt",
       "url": "https://viralstyle.com/nicolasanna/good-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/c512ad29-1f74-8454-6d78-daaec5c68d9f/nJmkyn-0mkvkwr-mb2J0Pe-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/c512ad29-1f74-8454-6d78-daaec5c68d9f/nJmkyn-JnkMkWZ-2Mykbvp-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "aOOvkM",
@@ -5145,11 +5190,11 @@
       "id": "gen-z",
       "title": "Gen x",
       "url": "https://viralstyle.com/nicolasanna/gen-z",
-      "image": "https://assets.viralstyle.com/campaigns/b6d04427-39b0-5534-b5fc-65592910ed94/lwmveA-9M2aZwa-wkLK7QY-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/b6d04427-39b0-5534-b5fc-65592910ed94/lwmveA-WmK6qEJ-VkqY8PX-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "aOOKK4",
@@ -5205,11 +5250,11 @@
       "id": "gulf-of-obama-lake-obayhma-united-states",
       "title": "GULF OF OBAMA. LAKE OBAMA. UNITED STATES OF OBAMA.",
       "url": "https://viralstyle.com/nicolasanna/gulf-of-obama-lake-obayhma-united-states",
-      "image": "https://assets.viralstyle.com/campaigns/71ee95a6-3790-3964-55af-b5adeacc2d2b/7evkx4-y0wv0l5-bx6l1rr-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/71ee95a6-3790-3964-55af-b5adeacc2d2b/7evkx4-3w1vwvy-dvoblxo-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "BALzkE",
@@ -5220,11 +5265,11 @@
       "id": "gulf-of-obama-lake-obama-united-states",
       "title": "GULF OF OBAMA. LAKE OBAMA. UNITED STATES OF OBAMA",
       "url": "https://viralstyle.com/nicolasanna/gulf-of-obama-lake-obama-united-states",
-      "image": "https://assets.viralstyle.com/campaigns/364c7add-f603-4aa4-3980-726cac69208c/23orqo-xx3JpLr-8GPXmVa-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/364c7add-f603-4aa4-3980-726cac69208c/23orqo-BaonLKX-3W1Xq0G-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "KJ3LXA",
@@ -5235,11 +5280,11 @@
       "id": "gulf-of-mexico-kennedy-center-lake-onta",
       "title": "GULF OF MEXICO. KENNEDY CENTER LAKE ONTARIO.",
       "url": "https://viralstyle.com/nicolasanna/gulf-of-mexico-kennedy-center-lake-onta",
-      "image": "https://assets.viralstyle.com/campaigns/d02738b9-7d9c-68c4-a194-2d498684dd74/9ar4n2-3w1zkz5-58e6xjd-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/d02738b9-7d9c-68c4-a194-2d498684dd74/9ar4n2-9mq01p4-wkaaxmr-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "6v6rbX",
@@ -5250,11 +5295,11 @@
       "id": "gen-x-lots-of-memories-no-evidence",
       "title": "GEN X LOTS OF MEMORIES NO EVIDENCE",
       "url": "https://viralstyle.com/nicolasanna/gen-x-lots-of-memories-no-evidence",
-      "image": "https://assets.viralstyle.com/campaigns/3efd178c-fa95-6594-7102-657eb347cbc5/1aWMYw-eOnkoo6-1Mn477k-front-large.jpg",
-      "price": 25.99,
+      "image": "https://assets.viralstyle.com/campaigns/3efd178c-fa95-6594-7102-657eb347cbc5/1aWMYw-OKZO559-BaGnMMV-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "3LL1vq",
@@ -5465,7 +5510,9 @@
       "description": "Embrace self-deprecating humor with this bold, minimalist quote design! Featuring clean typography with a funny, sarcastic statement, this shirt is ideal for students, young adults, and anyone who loves ironic streetwear humor. Makes a great hilarious gift for birthdays and holidays!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-sarcastic-humor-retro-typography-g",
@@ -5478,7 +5525,9 @@
       "description": "A bold, sarcastic typography design featuring witty humor and retro lettering. Perfect for funny t-shirts, hoodies, mugs, and great novelty gifts for friends.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-sarcastic-hes-an-idiot-typography",
@@ -5491,7 +5540,9 @@
       "description": "Make a bold statement with this funny sarcastic design featuring distressed lettering and bright yellow accents. Perfect for fans of witty humor, political satire, and cheeky graphic tees. A conversation starter for casual wear or a fun gift for friends who appreciate sharp jokes.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-sarcastic-halloween-costume-shirt",
@@ -5504,7 +5555,9 @@
       "description": "Skip the fancy costume and wear your opinion! Designed in high-contrast block lettering, this hilarious quote shirt delivers instant laughs for anyone who appreciates unfiltered political sarcasm. Great everyday casual streetwear choice for fall events and holidays!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-sarcastic-eye-roll-quote-tee-witty",
@@ -5517,7 +5570,9 @@
       "description": "Show off your sarcastic side with this hilarious eye-roll tee! Bold, witty, and ultra-comfortable. Perfect for casual wear or as a fun gift for friends who love sassy humor. Grab yours today!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-rugby-player-gift",
@@ -5530,7 +5585,9 @@
       "description": ": A fun gift idea for rugby players, rugby dads, coaches, and teammates",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-retro-foot-clinic-cartoon-logo",
@@ -5543,7 +5600,9 @@
       "description": "Vintage-inspired foot clinic design featuring a cheerful red foot mascot and bold retro lettering. Perfect for podiatry fans, healthcare humor lovers, and nostalgic graphic design enthusiasts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-pill-bug-shirt-fuck-it-we-ball-is",
@@ -5556,7 +5615,9 @@
       "description": "Embrace life's chaos with this funny pill bug design Perfect for isopod lovers, insect fans, introverts, and anyone who keeps rolling through life with humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-personality-test-checklist-sarcas",
@@ -5569,7 +5630,9 @@
       "description": "A hilarious sarcastic checklist featuring funny personality questions and playful doodles. Perfect for fans of quirky humor, witty jokes, and conversation-starting designs.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-ouch-stick-figure-pain-humor-t-sh",
@@ -5582,7 +5645,9 @@
       "description": "Laugh through the aches with this funny stick figure design featuring “Ouch!” arrows pointing everywhere. Perfect for pain humor fans, office workers, and anyone who feels sore from head to toe.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-office-humor-when-you-know-they-ta",
@@ -5595,7 +5660,9 @@
       "description": "Show off your workplace humor with this funny office-themed design! Featuring bold typography and spreadsheet-inspired icons, it is perfect for office workers, coworkers, employees, and anyone who loves sarcastic workplace jokes. Great for casual wear and gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-k-pop-fan-quote-tee-cute-cherry-bl",
@@ -5608,7 +5675,9 @@
       "description": "Show off your humorous K-Pop obsession with this funny and relatable graphic tee! Featuring lovely cherry blossom accents and a witty, self-deprecating quote, this comfortable shirt is a must-have for fans, Kdrama lovers, and anyone with a great sense of humor. Perfect casual wear or gift!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-italian-girl-quote-graphic-tee-sar",
@@ -5621,7 +5690,9 @@
       "description": "Show off your Italian pride and sassy attitude with this hilarious quote tee! Featuring clean typography and a bold pink aesthetic, it’s perfect for anyone whose facial expressions speak louder than words. A great gift for proud Italian women, sisters, or best friends!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-i-voted-political-humor-t-shirt-e",
@@ -5634,7 +5705,9 @@
       "description": "Funny voting-themed design with bold patriotic colors and sarcastic humor. Perfect for election season, voters, and fans of political jokes!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-honesty-quote-if-i-ever-say-do-yo",
@@ -5647,7 +5720,9 @@
       "description": "A bold, funny honesty quote for sarcastic humor lovers. Perfect for introverts, witty friends, and anyone who appreciates brutally honest jokes and funny everyday sayings.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-hiking-skeleton-graphic-tee-vintag",
@@ -5660,7 +5735,9 @@
       "description": "Combine your passion for nature with bold sarcasm! Designed in a classic retro distressed style, this funny hiking quote tee delivers guaranteed laughs on every trail. Ideal for backpackers, nature lovers, and anyone who appreciates outdoor survival humor!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-high-school-reunion-joke-vintage",
@@ -5673,7 +5750,9 @@
       "description": "A funny vintage-style design for old friends and high school classmates. Features bold distressed lettering, red banners, and stars. Perfect for reunions and nostalgic humor lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-halloween-trump-supporter-politica",
@@ -5686,7 +5765,9 @@
       "description": "Make a bold statement with this funny Halloween political humor design! Featuring dripping orange letters and a sarcastic slogan, this graphic is perfect for Halloween parties, political humor fans, and anyone who loves edgy jokes and eye-catching apparel.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-grumpy-cat-sorry-my-cat-said-no-t",
@@ -5699,7 +5780,9 @@
       "description": "Show off your cat attitude with this adorable grumpy kitty holding a NO sign. Perfect for cat lovers, pet owners, and anyone who enjoys funny feline humor. A cute gift for every cat enthusiast.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-getting-old-quote-shirt-retro-pin",
@@ -5712,7 +5795,9 @@
       "description": "Embrace the years with bold retro style and witty sarcasm! Designed with vibrant colorful text and a classic pin-up aesthetic, this hilarious shirt makes the perfect gift for moms, grandmas, sisters, or anyone who loves humorous self-deprecating quotes with a vintage vibe.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-flirting-anxiety-quote-t-shirt-des",
@@ -5725,7 +5810,9 @@
       "description": "Show off your playful side with this funny flirting quote design, perfect for shy romantics, awkward flirts, and anyone who gets nervous when their crush likes them back. A fun choice for casual outfits and gifts for friends who love relatable humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-facepalm-political-humor",
@@ -5738,7 +5825,9 @@
       "description": "A bold retro comic design featuring a frustrated man. Perfect for fans of funny political humor and vintage pop art.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-dog-humor-distressed-typography-gr",
@@ -5751,7 +5840,9 @@
       "description": "A funny and relatable typography design featuring cute pet humor and distressed block text. Perfect for novelty t-shirts, hoodies, mugs, and great casual gifts for dog lovers and pet owners.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-dinosaur-taco-lover-im-just-her",
@@ -5764,7 +5855,9 @@
       "description": "A hilarious dinosaur wearing sunglasses and holding a taco! Perfect for taco lovers, dinosaur fans, kids, and anyone who enjoys funny food humor. Great gift idea for casual fun.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-deer-hunting-humor-distressed-typo",
@@ -5777,7 +5870,9 @@
       "description": "A funny and clever hunting quote design featuring distressed typography and a deer silhouette. Perfect for funny hunting t-shirts, hoodies, mugs, and great novelty gifts for outdoor enthusiasts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-dad-t-shirt-i-created-a-monster",
@@ -5790,7 +5885,9 @@
       "description": "Celebrate fatherhood with this funny vintage-style dad design featuring bold distressed lettering. A great gift idea for dads who love their daughters and enjoy playful family humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-confused-woman-sassy-reaction-sti",
@@ -5803,7 +5900,9 @@
       "description": "Funny sarcastic reaction design featuring a woman with a questioning expression. Perfect for humor lovers, sassy personalities, and funny everyday moments.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-christmas-black-cat-tangled-in-lig",
@@ -5816,7 +5915,9 @@
       "description": "Celebrate holiday chaos with this funny black cat tangled in colorful Christmas lights, wearing a Santa hat and scarf. Perfect for cat lovers and fans of festive sarcastic humor!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-cheese-mouse-pun-graphic-tee-sweet",
@@ -5829,7 +5930,9 @@
       "description": "Celebrate your love for cheese and catchy puns with this adorable hand-drawn mouse graphic! Featuring a cute line-art mouse eating cheese with a funny food parody quote, this shirt is perfect for foodies, cheese lovers, and fans of quirky humor. Great casual gift for birthdays and holidays!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-captain-save-a-ho-superhero-parody",
@@ -5842,7 +5945,9 @@
       "description": "Bring comic-book humor to your wardrobe with this bold superhero inspired design. Perfect for fans of funny slogans, playful graphics, and sarcastic humor. A fun gift for friends who love a good laugh.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-bold-quote-t-shirt-i-may-not-go-d",
@@ -5855,7 +5960,9 @@
       "description": "Make a bold statement with this hilarious, cheeky quote design. Perfect for fans of sarcastic humor, witty comebacks, and funny graphic tees. A great gift for anyone with a playful attitude.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-awkwardness-humor-i-dont-need-to",
@@ -5868,7 +5975,9 @@
       "description": "Show off your funny side with this awkward humor design! Perfect for introverts, sarcastic personalities, and anyone who prefers awkward charm over flirting.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "funny-adhd-ad720p-inflation-design",
@@ -5881,7 +5990,9 @@
       "description": "Funny ADHD design featuring the AD720p with ads joke. Perfect for humor lovers, meme fans, and anyone who enjoys sarcastic funny shirts",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fuck-off-gothic-style",
@@ -5894,7 +6005,9 @@
       "description": "Bold edgy typography design for fans of dark streetwear and alternative fashion.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "free-palestine-go-birds-funny-protest-de",
@@ -5907,7 +6020,9 @@
       "description": "Bold protest-inspired design featuring a cardboard sign and bird illustration. Perfect for supporters of freedom, Eagles fans, and streetwear lovers",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "forever-the-free-state-freedom-celebrati",
@@ -5920,20 +6035,24 @@
       "description": "Celebrate freedom with this bold Forever The Free State design featuring a raised-arms figure, vintage typography, and navy, white, and gold details. Perfect for casual wear and gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fluorine-uranium-carbofhdn-potassium-titani",
       "title": "Fluorine Uranium Carbon Potassium Titanium Rubidium Uranium Magnesium Platinum",
       "url": "https://viralstyle.com/nicolasanna/fluorine-uranium-carbofhdn-potassium-titani",
-      "image": "https://assets.viralstyle.com/campaigns/c7ba8c57-8204-c074-218a-b79dcc917762/qjpwlz-wmojv7g-8gprrpm-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/c7ba8c57-8204-c074-218a-b79dcc917762/qjpwlz-2mz49lp-9mq0pqo-front-large.jpg",
+      "price": 27.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "AGZen2"
+      "alt_id": "AGZen2",
+      "product_type": "T-Shirts",
+      "product_name": "Comfort Colors Boxy Tee"
     },
     {
       "id": "first-coffee-then-chaos-raccoon-funny-co",
@@ -5946,7 +6065,9 @@
       "description": "Add humor to your day with this sleepy raccoon coffee design! Featuring retro lettering and a fun coffee lover slogan. Perfect for caffeine fans, raccoon lovers, morning humor, casual outfits, and unique gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "festive-as-fck-funny-christmas-cat",
@@ -5959,7 +6080,9 @@
       "description": "Grumpy smoking cat wearing a funny Christmas sweater decorated with colorful holiday lights. Perfect for fans of sarcastic holiday humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "feel-the-bern-graphic",
@@ -5972,7 +6095,9 @@
       "description": "Bold retro-inspired design featuring wild hair, glasses, and a fun slogan. Perfect for fans of vintage graphic tees.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fannie-lou-hamer-vintage-political-histo",
@@ -5985,7 +6110,9 @@
       "description": "Celebrate Fannie Lou Hamer's legacy with a vintage campaign inspired design honoring courage, leadership, voting rights, and American history.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fanfics-are-not-written-by-ai",
@@ -5998,7 +6125,9 @@
       "description": "Simple bold typography design for fanfiction lovers, writers, and creative minds. Perfect for T-shirts and hoodies.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fall-japanese-red-typography",
@@ -6011,20 +6140,24 @@
       "description": "Minimalist red lettering with elegant Japanese characters. Perfect for autumn lovers and Japanese-inspired style fans.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "fuckmy-biscuit",
       "title": "FUCKMY BISCUITS",
       "url": "https://viralstyle.com/nicolasanna/fuckmy-biscuit",
-      "image": "https://assets.viralstyle.com/campaigns/c48a3b8c-c729-f854-ddec-da4ba9a5beef/e4xPLY-y0rmn60-bXv34xZ-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/c48a3b8c-c729-f854-ddec-da4ba9a5beef/e4xPLY-2MyR5Wq-9M2mb4P-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "x226RA"
+      "alt_id": "x226RA",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "fuck-you-go-birds",
@@ -6037,7 +6170,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "fuck-trumphb",
@@ -6050,7 +6185,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "fluorine-uranium-carbon-potassium",
@@ -6063,7 +6200,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "finkle-is-einhorn",
@@ -6076,7 +6215,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "fck-ice-bold-political-statement-retro-g",
@@ -6089,7 +6230,9 @@
       "description": "A bold protest-inspired design featuring colorful vintage collage lettering. Perfect for streetwear fans, political expression, activism, and people who love edgy statement graphics.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "ew-people-funny-quote",
@@ -6102,7 +6245,9 @@
       "description": "Funny minimalist typography design for introverts and people who love sarcastic humor. Perfect for T-shirts, hoodies, and gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "evil-azzi-vs-azzi-t-shirt",
@@ -6115,7 +6260,9 @@
       "description": "Evil Azzi vs. Azzi basketball fan t-shirt. Two players face off in black and white with EVIL AZZI VS. AZZI in bold white letters. A fun gift for basketball fans.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "everything-is-great-sarcastic-quote-tee",
@@ -6128,7 +6275,9 @@
       "description": "Bold lowercase quote graphic reading everything is great before you don't give a shit. Great for funny t-shirts, hoodies, and sarcastic novelty merch.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "everything-hurts-and-im-mad-at-the-gove",
@@ -6141,7 +6290,9 @@
       "description": "Funny political humor design with bold retro lettering and sparkles. Perfect for everyday wear and humor lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Tank Tops",
+      "product_name": "Women's Muscle Tank"
     },
     {
       "id": "everyones-reality-is-different-giraffe",
@@ -6154,7 +6305,9 @@
       "description": "Painterly illustration of a monkey on a rock asking a giraffe in the water \"is it deep?\" while the giraffe answers \"not really,\" revealing the full depth underwater with the quote \"everyone's reality is different.\" Ready for prints, apparel, and wall art.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "everyone-watches-womens-hockey",
@@ -6167,7 +6320,9 @@
       "description": "Bold purple and white women's hockey design for hockey fans. Perfect for T-shirts, hoodies, and sports lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "every-time-you-punch-a-nazi-graphic",
@@ -6180,7 +6335,9 @@
       "description": "Bold retro graphic with clenched fist impact art and distressed block text reading Every Time You Punch A Nazi The World Becomes Better.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "epilepsy-awareness-funny-low-energy-sar",
@@ -6193,7 +6350,9 @@
       "description": "Show your honest mood with this funny epilepsy awareness design featuring a purple ribbon, an empty fuel gauge, and sarcastic humor. Perfect for fans of witty quotes, awareness apparel, and relatable low energy days.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "emotional-support-drinking-buddy-funny-d",
@@ -6206,7 +6365,9 @@
       "description": "Funny drinking buddy design with a red medical star and vintage lettering. Perfect for party lovers, friends, and funny gift occasions.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "emmigrants-are-not-criminals-but-the-pre",
@@ -6219,7 +6380,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "electrical-engineer-dancing-skeleton-fun",
@@ -6232,7 +6395,9 @@
       "description": "Celebrate electrical engineering with a dancing skeleton, bright yellow lightning bolts, and funny breaker humor. Perfect for electricians, engineers, and power-loving professionals.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "elect-black-women-bold-empowerment-and-v",
@@ -6245,7 +6410,9 @@
       "description": "Make a statement with this bold “Elect Black Women” design featuring distressed white lettering and a vintage style. Perfect for supporters of equality, representation, women’s leadership, and civic engagement. A meaningful gift for activists, voters, and advocates of inclusive leadership.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "el-pendejo-vintage-satire",
@@ -6258,33 +6425,39 @@
       "description": "Bold vintage-style satirical artwork featuring a clown portrait, bright pink background, and retro black lettering. Perfect for statement T-shirts and hoodies.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "eeat-the-rich",
       "title": "Eeat the Rich",
       "url": "https://viralstyle.com/nicolasanna/eeat-the-rich",
-      "image": "https://assets.viralstyle.com/campaigns/1eff3a1c-541a-f8a4-6106-93b668d30b8c/8Ly90M-pa6LRBJ-a16pyAa-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/1eff3a1c-541a-f8a4-6106-93b668d30b8c/8Ly90M-Baok6wE-3W1bMZ0-front-large.jpg",
+      "price": 21.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "GkkXR7"
+      "alt_id": "GkkXR7",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "excuse-my-bay-area-attitude",
       "title": "EXCUSE MY BAY AREA ATTITUDE",
       "url": "https://viralstyle.com/nicolasanna/excuse-my-bay-area-attitude",
-      "image": "https://assets.viralstyle.com/campaigns/9c90199f-388f-1354-ed5f-2d81e8456c59/e4xWAq-eOnvLOL-1MnOGJL-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/9c90199f-388f-1354-ed5f-2d81e8456c59/e4xWAq-a183L1x-0mkKRWo-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "Jxxk7r"
+      "alt_id": "Jxxk7r",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "dump-him-funny-sassy-girl-power-retro-ty",
@@ -6297,20 +6470,24 @@
       "description": "Celebrate confidence and independence with this bold “Dump Him” design featuring distressed lettering, vibrant pink accents, and a playful heart. Perfect for fans of sassy humor, self-love, and girl power. A fun gift for friends, break-up celebrations, and anyone embracing a fresh start.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dr-jermaine-johnson-governor",
       "title": "Dr. Jermaine Johnson Governor",
       "url": "https://viralstyle.com/nicolasanna/dr-jermaine-johnson-governor",
-      "image": "https://assets.viralstyle.com/campaigns/ec1cd5ae-ecb5-06f4-2153-0b50dcca3f8b/EOaGZy-pa654eJ-a16J7va-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/ec1cd5ae-ecb5-06f4-2153-0b50dcca3f8b/EOaGZy-OKoMr4k-Baoz7Q5-front-large.jpg",
+      "price": 21.99,
       "currency": "USD",
       "description": "Limited Edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "ypp436"
+      "alt_id": "ypp436",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-use-ai-to-make-art-funny-artist-h",
@@ -6323,7 +6500,9 @@
       "description": "Show your creative side with this bold red typography design featuring the sarcastic quote Don’t Use AI to Make Art. Use Childhood Trauma Like a Real Artist. Perfect for artists, illustrators, designers, and creative minds who appreciate dark humor and edgy art jokes. A fun gift for art lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-scare-me-i-poop-easily-funny-hall",
@@ -6336,7 +6515,9 @@
       "description": "Show off your silly side with this bold orange horror style quote design. Perfect for fans of bathroom humor spooky graphics Halloween jokes, and funny casual wear. A hilarious gift for friends who love quirky humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-complain-adjust-motivational-quo",
@@ -6349,7 +6530,9 @@
       "description": "Stay focused and embrace change with this bold Don’t Complain, Adjust design in distressed cream lettering and vibrant red script. Perfect for motivation lovers, positive thinkers, and anyone who values resilience. A great gift for friends, coworkers, and personal growth fans.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "donny-the-quicker-fucker-upper-funny-pol",
@@ -6362,7 +6545,9 @@
       "description": "Funny political parody design featuring bold patriotic colors and humorous typography. Perfect for political humor fans and statement T-shirt lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-worry-nobodys-doing-me-either-fu",
@@ -6375,7 +6560,9 @@
       "description": "A hilarious sarcastic design for fans of dark humor and lazy-day jokes. Perfect for introverts, comedy lovers, and anyone who enjoys witty everyday humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-test-me-funny-quote",
@@ -6388,7 +6575,9 @@
       "description": "Bold funny quote design for anyone with a strong attitude and sense of humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-tell-hongjoong-graphic-design",
@@ -6401,7 +6590,9 @@
       "description": "Playful fan graphic featuring \"Don't Tell Hongjoong I'm Here\" in colorful retro script above a glitch-art portrait and two animated character emotes",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-flatter-yourself-funny-short-perso",
@@ -6414,7 +6605,9 @@
       "description": "Funny sarcastic quote for short people. Perfect for humor lovers, friends, casual outfits, and funny gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Long Sleeve",
+      "product_name": "Unisex Long Sleeve"
     },
     {
       "id": "dont-care-didnt-ask-funny-hyunjin-mem",
@@ -6427,7 +6620,9 @@
       "description": "Funny K-pop-inspired meme design with iconic attitude and sarcastic humor. Perfect for fans, meme lovers, and casual everyday wear.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dont-bro-me-if-you-dont-know-me",
@@ -6440,7 +6635,9 @@
       "description": "Funny bold typography design for people who value personal space and respect.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "die-mad-about-it-funny-skull-retro-gra",
@@ -6453,7 +6650,9 @@
       "description": "Show off your bold attitude with this edgy Die Mad About It design featuring a grinning skull, fiery red lettering, lightning bolts, and distressed vintage details. Perfect for fans of sarcastic humor, gothic art, and alternative streetwear. A cool gift for friends who love bold graphics.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "did-you-get-paid-after-talking-about-me",
@@ -6466,7 +6665,9 @@
       "description": "Funny sarcastic quote design with bold typography and stylish script lettering. Perfect for humor lovers, confident personalities, and people who love savage statement shirts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "department-of-unsolicited-male-disappoin",
@@ -6479,7 +6680,9 @@
       "description": "Savage sarcastic humor design featuring a bold blue message bubble. Perfect for fans of witty comebacks, dark humor, and unapologetic attitude.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "dear-eyelashes-wishbones-pennies-dandeli",
@@ -6492,7 +6695,9 @@
       "description": "Dear eyelashes, wishbones, pennies, dandelions, shooting stars and birthday candles do your fucking job! A bold and funny wish tee with big white text on black. Soft, comfortable cotton, perfect for everyday wear and anyone still waiting on their wish to come true.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "darmok-and-jalad-retro-sci-fi-inspired-v",
@@ -6505,20 +6710,39 @@
       "description": "Bold retro sci fi inspired artwork featuring distressed red, yellow, and black graphics, vintage lettering, and a striking badge layout. Perfect for fans of classic science fiction.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "product_type": "Other Products",
+      "product_name": "Women's V-Neck"
+    },
+    {
+      "id": "duck-fuke",
+      "alt_id": "XrrLDB",
+      "title": "DUCK FUKE",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie",
+      "url": "https://viralstyle.com/nicolasanna/duck-fuke",
+      "image": "https://assets.viralstyle.com/campaigns/3957c59f-a99b-12f4-7dca-c95050096fb3/D8LD5a-APmBrzG-onPy6GW-front-large.jpg",
+      "price": 39.99,
+      "currency": "USD",
+      "description": "Limited edition",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
       "last_seen": "2026-12-14"
     },
     {
       "id": "dont-come-in-right-now-im-trying-to-f",
       "title": "DON'T COME IN RIGHT NOW. I'M TRYING TO FIX MY EMOTIONS.",
       "url": "https://viralstyle.com/nicolasanna/dont-come-in-right-now-im-trying-to-f",
-      "image": "https://assets.viralstyle.com/campaigns/fb81a990-fe88-8674-79d4-0303a6f9786b/rn3W3V-a182vVa-0mkXPEY-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/fb81a990-fe88-8674-79d4-0303a6f9786b/rn3W3V-n8RYPA4-APmXBa2-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "0YYbyK"
+      "alt_id": "0YYbyK",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "disappointments-all-of-you",
@@ -6531,20 +6755,24 @@
       "description": "Limited Edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "id": "demon-cat",
       "title": "DEMON CAT",
       "url": "https://viralstyle.com/nicolasanna/demon-cat",
-      "image": "https://assets.viralstyle.com/campaigns/67f37ea1-53c0-b6b4-717a-24e71279f2c7/6vkZxM-P9oxaOw-n86lk51-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/67f37ea1-53c0-b6b4-717a-24e71279f2c7/6vkZxM-K2w39qq-pa69lv2-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "XrrJ2K"
+      "alt_id": "XrrJ2K",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "cute-cartoon-character-wheel-design",
@@ -6557,7 +6785,9 @@
       "description": "Colorful cartoon character wheel featuring eight unique playful designs. Perfect for cute art lovers, stickers, and creative gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "creepy-puppet-horror-night-design",
@@ -6570,7 +6800,9 @@
       "description": "Dark horror artwork featuring a spooky puppet, striped limbs, and bold red lettering. Perfect for horror fans and spooky art lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "crazy-is-my-superpower-funny-pink-graff",
@@ -6583,7 +6815,9 @@
       "description": "Show off your wild side with this bold Crazy Is My Superpower design! Perfect for funny personalities, confident women, and anyone who embraces being different.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "crazy-bestie-protective-quote-bold-typo",
@@ -6596,7 +6830,9 @@
       "description": "Centered multi-line black typography graphic mixing bold sans-serif, script, and accent flourishes on a clean layout. Ready for print-on-demand t-shirts, hoodies, and fun friendship apparel.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "cowboy-bebop-or-something",
@@ -6609,7 +6845,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "cool-mum-est-2026-australian-heeler-s",
@@ -6622,7 +6860,9 @@
       "description": "Celebrate mum pride in style! This Mum Est. 2026 design features a happy red pup, retro bubble letters, paw prints, and daisies—bringing a bright, heartwarming vibe to any outfit or gift",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "cookies",
@@ -6635,7 +6875,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "contains-aftermarket-parts-funny-knee-r",
@@ -6648,20 +6890,24 @@
       "description": "Distressed graphic featuring a technical knee joint diagram with bold aftermarket parts lettering. Great for recovery gifts, humorous tees, and hoodies.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "connor-storrie-on-top-of-me-t-shirt-hea",
       "title": "Connor Storrie On Top Of Me T-Shirt, Heated Rivalry Rosanov Tshirt",
       "url": "https://viralstyle.com/nicolasanna/connor-storrie-on-top-of-me-t-shirt-hea",
-      "image": "https://assets.viralstyle.com/campaigns/48dca47b-e6be-8284-f5e7-36ba916ebb55/vZvaJB-onDapYW-lK6rRp2-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/48dca47b-e6be-8284-f5e7-36ba916ebb55/vZvaJB-QkoVyp9-Mxo6ylM-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "x22Db2"
+      "alt_id": "x22Db2",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "colorful-hockey-team-logo-design",
@@ -6674,7 +6920,9 @@
       "description": "Bold colorful sports-inspired design featuring a dynamic swirl of rainbow colors. Perfect for hockey fans, sports lovers, and casual everyday style.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "coffee-and-chaos-gothic-demon-girl-skul",
@@ -6687,7 +6935,9 @@
       "description": "Embrace your dark side with this edgy gothic design featuring a horned demon girl, a skull coffee mug, and distressed “Coffee and Chaos” lettering. Perfect for coffee lovers, alternative fashion fans, and spooky art enthusiasts. A fun gift for anyone who runs on caffeine and chaos.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "chicken-game-funny-cartoon-chicken-humor",
@@ -6700,20 +6950,24 @@
       "description": "Funny chicken game design featuring a silly cartoon chicken and playful humor. Perfect for chicken lovers, gamers, and fans of quirky jokes. Great for casual wear and gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "cat-carrying-shirt",
       "title": "Cat Carrying Shirt",
       "url": "https://viralstyle.com/nicolasanna/cat-carrying-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/cc1b96e7-fd79-13a4-7101-898238571a05/7evblx-9m1m0e4-n8p8w4n-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/cc1b96e7-fd79-13a4-7101-898238571a05/7evblx-lknka8e-zqaq1kk-front-large.jpg",
+      "price": 27.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "8LbRxM"
+      "alt_id": "8LbRxM",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "cannibal-corpse-white-death-metal-logo",
@@ -6726,7 +6980,9 @@
       "description": "Bold white death metal typography with a dark distressed aesthetic. Perfect for extreme metal fans, heavy music lovers, and alternative streetwear.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "cancer-fighter-pink-ribbon-strength-and",
@@ -6739,7 +6995,9 @@
       "description": "Show strength and hope with this bold pink cancer awareness design featuring a ribbon, heart, and the message I May Have Cancer, but Cancer Don’t Have Me! Perfect for survivors, fighters, supporters, and loved ones who want to celebrate courage, resilience, and the power of a positive spirit.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "can-i-lick-it",
@@ -6752,7 +7010,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "id": "call-me-new-england-massive-huguetits-f",
@@ -6765,20 +7025,24 @@
       "description": "Vintage retro pin-up design with New England map artwork and a cheeky humorous slogan.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "crockett-texas-tough",
       "title": "CROCKETT TEXAS TOUGH",
       "url": "https://viralstyle.com/nicolasanna/crockett-texas-tough",
-      "image": "https://assets.viralstyle.com/campaigns/8b1f18b1-6960-43b4-f558-26a3d6f2aefc/W21Y1G-QkxLyw4-MxpYypa-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/8b1f18b1-6960-43b4-f558-26a3d6f2aefc/W21Y1G-voGPRVY-kZxk2M8-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "544xX9"
+      "alt_id": "544xX9",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "cough-cough-flavorful",
@@ -6791,20 +7055,24 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "connor-storrie-mumford-sons",
       "title": "CONNOR STORRIE MUMFORD & SONS",
       "url": "https://viralstyle.com/nicolasanna/connor-storrie-mumford-sons",
-      "image": "https://assets.viralstyle.com/campaigns/cdf7daf8-e1a0-0ce4-19c0-6b5766ff7f52/lwmWvy-WmK9op4-8GEX3Wa-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/cdf7daf8-e1a0-0ce4-19c0-6b5766ff7f52/lwmWvy-qeKoQvl-y0rv5qo-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "7EERqx"
+      "alt_id": "7EERqx",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "canada",
@@ -6817,7 +7085,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "but-im-a-weird-baker-funny-baking-love",
@@ -6830,7 +7100,9 @@
       "description": "A funny baking design for anyone who loves making bread, sweet treats and delicious desserts. Perfect for bakers, pastry lovers and kitchen humor fans.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "bunch-of-pussies-cat-sketch",
@@ -6843,7 +7115,9 @@
       "description": "Distressed vintage cat sketch graphic featuring four hand-drawn feline faces with bold block and retro script lettering",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "bruh-english-bulldog-funny-dog-lover-gr",
@@ -6856,7 +7130,9 @@
       "description": "Show off your sense of humor with this bold Bruh English Bulldog design featuring a detailed bulldog illustration and clean lettering. Perfect for dog lovers, bulldog owners, and fans of funny casual style. A great gift for friends, family, and anyone who loves dogs with attitude.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "bold-quotes-retro-graphics-and-iconic-st",
@@ -6869,7 +7145,9 @@
       "description": "Clean, high-contrast designs combining retro nostalgia, sharp humor, historical icons, and bold statements for tees, hoodies, mugs, and stickers",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "blue-was-never-my-color-funny-meme",
@@ -6882,7 +7160,9 @@
       "description": "Bold black and white meme design featuring two men and a funny quote. Perfect for humor lovers and meme fans.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "blue-sky-santa-fe-retro-southwestern-de",
@@ -6895,20 +7175,24 @@
       "description": "Celebrate Southwest vibes with this colorful vintage desert design featuring a glowing sunset, mountain scenery, and classic New Mexico-inspired artwork. Perfect for retro art lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "blood-stains-are-red",
       "title": "Blood stains are red",
       "url": "https://viralstyle.com/nicolasanna/blood-stains-are-red",
-      "image": "https://assets.viralstyle.com/campaigns/d5124704-dee8-26c4-cd67-3ccb9f4fd4f2/AG2lb9-8GED8BW-7LxDD6o-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/d5124704-dee8-26c4-cd67-3ccb9f4fd4f2/AG2lb9-9M2VvZ0-n8RWW7r-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "e44Q9m"
+      "alt_id": "e44Q9m",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "blizzard",
@@ -6921,7 +7205,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Women's Crew Tee"
     },
     {
       "id": "big-scary-radical-left-agenda-equality",
@@ -6932,6 +7218,23 @@
       "price": 21.99,
       "currency": "USD",
       "description": "Bold political humor celebrating equality, education, healthcare, voting rights, clean water, reproductive freedom, and love. Perfect for progressive humor fans.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
+    },
+    {
+      "id": "big-fan-of-human-rights",
+      "alt_id": "0YYZOY",
+      "title": "Big FAN OF Human Rights",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie",
+      "url": "https://viralstyle.com/nicolasanna/big-fan-of-human-rights",
+      "image": "https://assets.viralstyle.com/campaigns/b29d7ec3-d6bd-8b14-11e7-b1c7c0488a3b/PKR5rK-n8Rn1Kn-APmBmZ8-front-large.jpg",
+      "price": 39.99,
+      "currency": "USD",
+      "description": "Lmited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14"
@@ -6947,7 +7250,9 @@
       "description": "Bold witchy humor with an anti-hate message. Perfect for Halloween lovers, alternative style fans, and anyone who stands against hate and intolerance.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Mugs",
+      "product_name": "White Coffee Mug"
     },
     {
       "id": "believe-in-kindness-colorful-diversity",
@@ -6960,7 +7265,9 @@
       "description": "Spread kindness with this colorful design featuring diverse people standing together on Earth. Celebrating inclusion, acceptance, and compassion, it’s perfect for educators, kindness advocates, and anyone who believes in making the world a better place. A thoughtful gift for friends and family.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "be-the-light-inspirational-quote-peace-",
@@ -6973,7 +7280,9 @@
       "description": "Share positivity with this inspirational design featuring uplifting words about peace, mindfulness, kindness, and inner calm. Perfect for meditation lovers, wellness enthusiasts, and anyone who wants to spread light, compassion, and positive energy every day.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "be-your-own-superhero-vibrant-comic-bo",
@@ -6986,7 +7295,9 @@
       "description": "Empower your daily life with this bold, 100% original \"Be Your Own Superhero\" comic pop-art design. Featuring vibrant retro typography, explosive starbursts, and high-energy colors, this motivational graphic is perfect for custom t-shirts, hoodies, stickers, and uplifting gifts!",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "be-careful-who-you-trust-salt-and-sugar",
@@ -6999,7 +7310,9 @@
       "description": "A clever life lesson featuring salt and sugar with a reminder to choose wisely who you trust. Perfect for fans of meaningful quotes, everyday wisdom, and minimalist graphic tees.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "basketball-victory-duo",
@@ -7012,7 +7325,9 @@
       "description": "Dynamic basketball design featuring two athletes celebrating in blue and black uniforms. Perfect for basketball fans and sports lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "basketball-legends-all-stars-vintage-des",
@@ -7025,7 +7340,9 @@
       "description": "Colorful basketball legends illustration featuring iconic vintage jerseys and dynamic poses. Perfect for basketball fans, sports lovers, and retro basketball style enthusiasts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "baseball-inspired-math-6-4-3-2-double-pl",
@@ -7038,7 +7355,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "back-in-my-obnoxiously-texan-era-t-shirt",
@@ -7051,7 +7370,9 @@
       "description": "Back in my obnoxiously Texan era T-shirt. Bold white lettering on a soft black tee. A funny gift for proud Texans, Texas girls and anyone back in their Texan era.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "blink-if-you-want-me-graphic-design",
@@ -7064,20 +7385,24 @@
       "description": "A bold, playful retro typography design featuring a slightly curved red font with a textured, vintage look. This 2D design is isolated on a solid white background, capturing the casual, fun vibe of the classic text tee.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "black-engineer",
       "title": "BLACK ENGINEER",
       "url": "https://viralstyle.com/nicolasanna/black-engineer",
-      "image": "https://assets.viralstyle.com/campaigns/95120688-9de5-69d4-cdb1-cf9bb676efc1/W2kr9w-58ELP2E-LKoMJG5-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/95120688-9de5-69d4-cdb1-cf9bb676efc1/W2kr9w-9Mq6RJa-n86ZXrw-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "7EEl0b"
+      "alt_id": "7EEl0b",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "big-colab",
@@ -7090,7 +7415,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "bang-chans",
@@ -7103,7 +7430,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "authenticity-over-approval-black-cat-fun",
@@ -7116,7 +7445,9 @@
       "description": "A moody black cat with golden eyes and a bold message about staying authentic. Perfect for cat lovers, alternative art fans, and anyone who values individuality over approval.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "apologies-accepted-access-denied-funny-s",
@@ -7129,7 +7460,9 @@
       "description": "Bold sarcastic design featuring “Apologies Accepted, Access Denied” with distressed lettering and a striking red, white, and black vintage style. Perfect for sarcastic humor lovers, confident personalities, and fans of witty quotes. Great for T-shirts, hoodies, stickers, and gifts.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "id": "anti-trump-shirt",
@@ -7139,10 +7472,12 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited quantity",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "k5Z4R2"
+      "alt_id": "k5Z4R2",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "id": "anti-fascist-street-art-stencil",
@@ -7155,7 +7490,9 @@
       "description": "A black stencil-style figure kicks a red swastika, conveying resistance to fascism and hate.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "ankylosing-spondylitis-warrior-funny-aw",
@@ -7168,7 +7505,9 @@
       "description": "Show your strength with this funny chronic illness warrior design featuring teal awareness ribbons and empowering humor. Perfect for warriors and supporters.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Long Sleeve",
+      "product_name": "Unisex Long Sleeve"
     },
     {
       "id": "angel-reese-2026-dpoy-basketball-design",
@@ -7181,20 +7520,24 @@
       "description": "Bold blue basketball design celebrating Angel Reese with sporty graphics. Perfect for basketball fans and sports lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "ancestral-intelligence",
       "title": "Ancestral Intelligence",
       "url": "https://viralstyle.com/nicolasanna/ancestral-intelligence",
-      "image": "https://assets.viralstyle.com/campaigns/187b3250-71a8-6504-3d6b-f982cc3a9328/kjaldp-6y2b1g4-k2wwvpm-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/187b3250-71a8-6504-3d6b-f982cc3a9328/kjaldp-0mb2knl-mb6vmpz-front-large.jpg",
+      "price": 21.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "vZX7aV"
+      "alt_id": "vZX7aV",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "anatomy-of-a-bumblebee-funny-insect-grap",
@@ -7207,7 +7550,9 @@
       "description": "Humorous vintage-style insect illustration labeling a bumblebee with “BLEBEE” and “BUM” beneath “ANATOMY OF A BUMBLEBEE” in classic serif typography. Great for bee lovers, nature humor fans, apparel, and merch",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "alaska-halibut-kickin-butt-vintage-fish",
@@ -7220,7 +7565,9 @@
       "description": "Retro Alaska fishing design featuring a giant halibut and bold vintage lettering. Perfect for fishing enthusiasts, anglers, and ocean adventure lovers.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "alabama-crimson-red-letter-a-graphic",
@@ -7233,7 +7580,9 @@
       "description": "Bold crimson Alabama lettering with a classic varsity style and embroidered texture. Perfect for college football fans, sports lovers, and everyday casual wear.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "id": "al-buqqis-texghanistan-funny-road-sign",
@@ -7246,7 +7595,9 @@
       "description": "Funny Texas inspired design featuring a cartoon mascot and a humorous highway sign. Perfect for fans of parody and quirky humor.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "aja-wilson-shirt",
@@ -7257,6 +7608,23 @@
       "price": 25.99,
       "currency": "USD",
       "description": "limited edition",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
+    },
+    {
+      "id": "abolish-ice",
+      "alt_id": "VKK48X",
+      "title": "Abolish Ice",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "url": "https://viralstyle.com/nicolasanna/abolish-ice",
+      "image": "https://assets.viralstyle.com/campaigns/5b31d744-e18e-7084-e900-0ad230b10beb/8LqD8o-6Y18Y4v-K2nbYGl-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14"
@@ -7272,7 +7640,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "amaze",
@@ -7285,33 +7655,39 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "all-caballeros-hate-ice",
       "title": "ALL CABALLEROS HATE I.C.E",
       "url": "https://viralstyle.com/nicolasanna/all-caballeros-hate-ice",
-      "image": "https://assets.viralstyle.com/campaigns/05a953d2-7c63-2784-1d04-b77b76ff2461/54AX71-MxpYOBk-OKZbeY7-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/05a953d2-7c63-2784-1d04-b77b76ff2461/54AX71-kZxkQyl-QkxLQA6-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "ypp2W3"
+      "alt_id": "ypp2W3",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "id": "alan",
       "title": "ALAN",
       "url": "https://viralstyle.com/nicolasanna/alan",
-      "image": "https://assets.viralstyle.com/campaigns/188bc41e-4c0d-4424-35a3-14dcce138fd5/BAJXBK-MxpY1Py-OKZo9J4-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/188bc41e-4c0d-4424-35a3-14dcce138fd5/BAJXBK-n8Rpl5Z-APmorR9-front-large.jpg",
+      "price": 21.99,
       "currency": "USD",
       "description": "Limited edtion",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "BAArmV"
+      "alt_id": "BAArmV",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "abort-abbott",
@@ -7324,7 +7700,9 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "a-womans-place-is-in-the-dome",
@@ -7337,7 +7715,9 @@
       "description": "Texas 2026 patriotic design celebrating women in politics and leadership.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "a-stupid-person-elected-by-stupid-people",
@@ -7350,7 +7730,9 @@
       "description": "A bold political satire design featuring Donald Trump, a distressed American flag, and vintage red typography. Perfect for fans of political humor, sarcasm, and statement-making apparel.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "a-penny-for-your-thought-funny-quote-te",
@@ -7363,7 +7745,9 @@
       "description": "Hand-lettered white quote graphic reading A Penny For Your Thought? A Seems Little Pricey. Great for funny t-shirts, hoodies, and sarcastic novelty merch.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "id": "-middle-earth-chiking-club",
@@ -7376,20 +7760,24 @@
       "description": "Limited edition",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-14"
+      "last_seen": "2026-12-14",
+      "product_type": "T-Shirts",
+      "product_name": "Signature Soft Tee"
     },
     {
       "id": "terrible-things-are-happening-outside",
       "title": "\"Terrible things are happening outside.\" -Anne Frank, 1944 -Americans, 2026",
       "url": "https://viralstyle.com/nicolasanna/terrible-things-are-happening-outside",
-      "image": "https://assets.viralstyle.com/campaigns/b7b3ab56-7040-1ef4-bdfc-ae7d1011481c/zpyJ8v-6Y2KDW7-K2wKa0q-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/b7b3ab56-7040-1ef4-bdfc-ae7d1011481c/zpyJ8v-LKoaDmb-4AxbWQx-front-large.jpg",
+      "price": 25.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
-      "alt_id": "k5G59G"
+      "alt_id": "k5G59G",
+      "product_type": "T-Shirts",
+      "product_name": "Premium Unisex Tee"
     },
     {
       "currency": "USD",
@@ -7399,10 +7787,12 @@
       "image": "https://assets.viralstyle.com/campaigns/49fd15c8-a975-c6a4-3557-94be09853bfc/6vqQBv-JnkKpor-2MyK1bz-front-large.jpg",
       "last_seen": "2026-12-14",
       "price": 39.99,
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "title": "are you okay absolutely not but i'm funny",
       "url": "https://viralstyle.com/nicolasanna/are-you-okay-absolutely-not-bdhut-im-funn",
-      "alt_id": "x22wMO"
+      "alt_id": "x22wMO",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "currency": "USD",
@@ -7415,7 +7805,9 @@
       "source": "viralstyle-known",
       "title": "LK Know Stamp Distressed Red Streetwear Tee Design",
       "url": "https://viralstyle.com/nicolasanna/lk-know-stamp-distressed-red-streetwear",
-      "alt_id": "XrQJV8"
+      "alt_id": "XrQJV8",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "currency": "USD",
@@ -7428,7 +7820,9 @@
       "source": "viralstyle-known",
       "title": "LIMITED EDETION",
       "url": "https://viralstyle.com/nicolasanna/limited-edetion",
-      "alt_id": "lww11y"
+      "alt_id": "lww11y",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "currency": "USD",
@@ -7441,7 +7835,9 @@
       "source": "viralstyle-known",
       "title": "CANADA'S ALREADY GREAT",
       "url": "https://viralstyle.com/nicolasanna/canadas-already-great",
-      "alt_id": "vZoE6K"
+      "alt_id": "vZoE6K",
+      "product_type": "Hoodies",
+      "product_name": "Unisex Hoodie"
     },
     {
       "currency": "USD",
@@ -7454,7 +7850,9 @@
       "source": "viralstyle-known",
       "title": "Sparkling Grillz Glam Funny Girl Aesthetic",
       "url": "https://viralstyle.com/nicolasanna/sparkling-grillz-glam-funny-girl-aesthet",
-      "alt_id": "aOy62a"
+      "alt_id": "aOy62a",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "currency": "USD",
@@ -7467,7 +7865,9 @@
       "source": "viralstyle-known",
       "title": "I Wasn't the Favorite Child Funny Family Humor T-Shirt",
       "url": "https://viralstyle.com/nicolasanna/i-wasnt-the-favorite-child-funny-famil",
-      "alt_id": "nJl17r"
+      "alt_id": "nJl17r",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "currency": "USD",
@@ -7480,7 +7880,9 @@
       "source": "viralstyle-known",
       "title": "Habibi Call Me Senator T-Shirt",
       "url": "https://viralstyle.com/nicolasanna/habibi-call-me-senator-t-shirt",
-      "alt_id": "54VEeD"
+      "alt_id": "54VEeD",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     },
     {
       "currency": "USD",
@@ -7493,7 +7895,9 @@
       "source": "viralstyle-known",
       "title": "Always Late But Pretty Sure Worth The Wait T-Shirt",
       "url": "https://viralstyle.com/nicolasanna/always-late-but-pretty-sure-worth-the-wa",
-      "alt_id": "QEloG4"
+      "alt_id": "QEloG4",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee"
     }
   ]
 }
