@@ -41,27 +41,28 @@ def is_excluded(product, exclusions):
             return True
     return False
 
+# Category names mirror ViralStyle marketplace top-level categories where the
+# title/description supports them, plus Funny & Quotes for statement designs.
 CATEGORY_RULES = [
-    ("K-Pop & Music", ["kpop", "k-pop", "stray kids", "lee know", "bts", "music", "song", "band", "rapper", "singer", "pink floyd", "mumford"]),
-    ("Politics & Protest", ["vote", "president", "trump", "obama", "kamala", "immigrants", "anti-fascist", "anti trump", "i.c.e", "governor", "senator", "we the people", "women's rights", "abortion", "ossoff", "talarico", "crockett", "minneapolis", "eat the rich", "eeat the rich", "grantifa", "anne frank"]),
-    ("Coffee & Food", ["coffee", "muffin", "biscuits", "beer bread"]),
-    ("Science & Space", ["fluorine", "uranium", "potassium", "titanium", "moon", "r2d2", "ancestral intelligence"]),
-    ("Christmas & Holidays", ["christmas", "santa", "holiday", "halloween", "thanksgiving", "easter", "valentine"]),
-    ("Family", ["mom", "mama", "dad", "papa", "grandma", "grandpa", "sister", "brother", "family", "aunt", "uncle", "favorite child"]),
-    ("Animals & Pets", ["cat", "snails", "dog", "puppy", "kitten", "horse", "bear", "zebra", "pet", "paw"]),
-    ("Sports", ["football", "basketball", "baseball", "soccer", "hockey", "golf", "fishing", "hunting", "gym", "fitness"]),
-    ("Jobs & Professions", ["nurse", "teacher", "doctor", "engineer", "driver", "chef", "farmer", "mechanic", "electrician", "plumber"]),
-    ("Gaming & Anime", ["gaming", "gamer", "anime", "manga", "video game", "controller"]),
-    ("Vintage & Retro", ["vintage", "retro", "80s", "90s", "70s", "classic", "old school", "gen x"]),
-    ("Love & Relationships", ["love", "wife", "husband", "girlfriend", "boyfriend", "married", "habibi"]),
-    ("Funny & Sarcastic", ["funny", "sarcastic", "humor", "sarcasm", "joke", "late", "grillz", "glam", "sorry", "can't", "tolerance", "cry but", "emotional damage", "roll for", "3 dollars", "no balance", "strokin", "forget what"]),
-    ("Quotes & Statements", ["women dont", "we didn't", "i support", "i want", "i have", "i like", "my ", "he who", "terrible things", "roses are red", "blood stains", "excuse my", "nice shirt", "good shirt", "limited edition", "limited edetion", "shirt of today", "train station", "when i", "if y", "reated", "otsd", "pbs is punk", "crazy hispanic", "black engineer", "connor storrie", "heated rivalry", "all caballeros", "alan", "don", "i don", "he wasn"]),
+    ("Animals", ["cat", "snails", "dog", "puppy", "kitten", "horse", "bear", "zebra", "pet", "paw", "squatch"]),
+    ("Family & Relationships", ["mom", "mama", "dad", "papa", "grandma", "grandpa", "sister", "brother", "family", "aunt", "aunty", "uncle", "favorite child", "wife", "husband", "girlfriend", "boyfriend", "married", "habibi", "love"]),
+    ("Holidays & Events", ["christmas", "santa", "holiday", "halloween", "thanksgiving", "easter", "valentine", "pinkmas", "squatchmas", "elf"]),
+    ("Occupations", ["nurse", "teacher", "doctor", "engineer", "driver", "chef", "farmer", "mechanic", "electrician", "plumber", "band mom"]),
+    ("Sports", ["football", "basketball", "baseball", "soccer", "hockey", "golf", "fishing", "hunting", "gym", "fitness", "rugby", "wrestling"]),
+    ("Entertainment", ["kpop", "k-pop", "stray kids", "lee know", "bts", "music", "song", "band", "rapper", "singer", "pink floyd", "mumford", "gaming", "gamer", "anime", "manga", "video game", "controller", "movie", "r2d2", "azzi"]),
+    ("Places", ["texas", "texan", "alabama", "alaska", "canada", "mexico", "ontario", "minneapolis", "states", "america", "american"]),
+    ("Awareness & Beliefs", ["vote", "president", "trump", "obama", "kamala", "immigrants", "anti-fascist", "anti trump", "i.c.e", "governor", "senator", "we the people", "women's rights", "abortion", "ossoff", "talarico", "crockett", "eat the rich", "eeat the rich", "grantifa", "anne frank", "palestine", "transgender", "awareness", "adhd", "spondylitis", "aids"]),
+    ("Hobbies", ["coffee", "muffin", "biscuits", "fishing", "hunting", "gaming", "reading", "books", "baking", "baker", "gardening"]),
+    ("Interests", ["fluorine", "uranium", "potassium", "titanium", "moon", "science", "ancestral intelligence", "vintage", "retro", "80s", "90s", "70s", "classic", "old school", "gen x", "vinyl"]),
+    ("Age", ["birthday", "years old", "gen x", "senior", "vintage", "retro", "80s", "90s"]),
+    ("Schools & Colleges", ["school", "college", "university", "student", "teacher", "phd", "syllabus"]),
+    ("Funny & Quotes", ["funny", "sarcastic", "humor", "sarcasm", "joke", "late", "grillz", "glam", "sorry", "can't", "tolerance", "cry but", "emotional damage", "roll for", "3 dollars", "no balance", "strokin", "forget what", "women dont", "we didn't", "i support", "i want", "i have", "i like", "terrible things", "roses are red", "excuse my", "limited edition", "limited edetion", "when i", "crazy", "awkward", "brianna", "this"]),
 ]
 
 def categorize(product):
     text = f"{product.get('title','')} {product.get('description','')}".lower()
     cats = [name for name, keys in CATEGORY_RULES if any(k in text for k in keys)]
-    return cats or ["Graphic Tees"]
+    return cats[:1] or ["Funny & Quotes"]
 
 def product_slug(product, taken):
     base = slugify(product.get("title", ""), campaign_id(product.get("url", "")))

@@ -91,6 +91,10 @@ def main():
         index = json.loads((dist / "search-index.json").read_text(encoding="utf-8"))
         if len(index) != len(products):
             errors.append(f"search index {len(index)} != products {len(products)}")
+    home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
+    for needle in ("Enter Shop", "https://www.pinterest.com/TshirtsHub212/", "Shop by category", "Featured designs"):
+        if needle not in home:
+            errors.append(f"homepage missing: {needle}")
     buy_links = 0
     for page in product_pages:
         text = page.read_text(encoding="utf-8")

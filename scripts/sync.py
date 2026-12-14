@@ -169,13 +169,54 @@ def parse_pagination(page_html, store_url):
         pages.add(int(m.group(1)))
     return sorted(pages)
 
+API_BASE = "https://api.customers.viralstyle.com/api/v3"
+
+def parse_collection_api(payload):
+    """Products from ViralStyle public collection API (exact price/image/uri)."""
+    items = ((payload.get("data") or {}).get("_embedded") or {}).get("items") or []
+    out=[]
+    for it in items:
+        url=normalize_url(it.get("uri",""))
+        if not url or not it.get("name"): continue
+        price=it.get("selling_price")
+        out.append({"id":campaign_id(url),"title":clean(it["name"]),"url":url,
+                    "image":normalize_image(it.get("preview_image","")),
+                    "price":float(price) if price not in (None,"") else None,
+                    "currency":"USD","description":"","source":"viralstyle-collection"})
+    return out
+
+def parse_campaign_api(payload):
+    """One verified campaign; only ONLINE nicolasanna campaigns are returned."""
+    d=payload.get("data") or {}
+    url=normalize_url(d.get("url",""))
+    if d.get("status")!="ONLINE" or not url.startswith("https://viralstyle.com/nicolasanna/") or d.get("copyright_violation"):
+        return None
+    products=d.get("products") or []
+    product=next((x for x in products if any(c.get("is_default") for c in x.get("colors") or [])), products[0] if products else {})
+    colors=product.get("colors") or []
+    color=next((c for c in colors if c.get("is_default")), colors[0] if colors else {})
+    side=str(product.get("default_side") or "FRONT").lower()
+    image=color.get(side+"_url") or color.get("front_url") or color.get("back_url") or ""
+    alt=normalize_url(d.get("alternate_url",""))
+    return {"id":campaign_id(url),"alt_id":campaign_id(alt) if alt else "","title":clean(d.get("name","")),
+            "url":url,"image":normalize_image(image),
+            "price":float(product["selling_price"]) if product.get("selling_price") not in (None,"") else None,
+            "currency":"USD","description":clean(d.get("description","")),"source":"viralstyle-known"}
+
+def slug_from_campaign_html(page_html):
+    m=re.search(r'href=["\']/(nicolasanna/[a-z0-9-]+)["\']',page_html or "",re.I)
+    return m.group(1).split("/",1)[1] if m else ""
+
 def merge_products(existing, found, exclusions, today):
     """Merge found products into existing list. Returns (products, stats, seen_urls)."""
     by_url = {}
+    alias = {}
     for p in existing:
         url = normalize_url(p.get("url", "")) or p.get("url", "")
         if url:
             q = dict(p); q["url"] = url; by_url[url] = q
+            alias[campaign_id(url)] = url
+            if q.get("alt_id"): alias[q["alt_id"]] = url
     added = updated = excluded = 0
     seen_urls = set()
     for prod in found:
@@ -187,10 +228,13 @@ def merge_products(existing, found, exclusions, today):
             excluded += 1
             continue
         seen_urls.add(prod["url"])
-        old = by_url.get(prod["url"])
+        old_url = alias.get(prod.get("alt_id") or "") or alias.get(campaign_id(prod["url"])) or prod["url"]
+        old = by_url.get(old_url)
+        if old and old_url != prod["url"]:
+            by_url.pop(old_url, None); old["url"] = prod["url"]; by_url[prod["url"]] = old
         if old:
             changed = False
-            for key in ("title", "image", "price", "description", "currency"):
+            for key in ("title", "image", "price", "description", "currency", "alt_id", "source"):
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
                     old[key] = prod[key]; changed = True
             old["last_seen"] = today
@@ -198,6 +242,8 @@ def merge_products(existing, found, exclusions, today):
         else:
             prod["first_seen"] = prod["last_seen"] = today
             by_url[prod["url"]] = prod
+            alias[campaign_id(prod["url"])] = prod["url"]
+            if prod.get("alt_id"): alias[prod["alt_id"]] = prod["url"]
             added += 1
     products = [p for p in by_url.values() if not is_excluded(p, exclusions)]
     products.sort(key=lambda p: (p.get("first_seen", ""), p.get("title", "")), reverse=True)
@@ -212,7 +258,7 @@ def prune_absent(products, seen_cycle, absent_streak):
             streak.pop(url, None); kept.append(p)
         else:
             streak[url] = streak.get(url, 0) + 1
-            if streak[url] >= 2 and p.get("source") == "viralstyle-sync":
+            if streak[url] >= 2 and p.get("source") in ("viralstyle-sync", "viralstyle-collection"):
                 streak.pop(url, None)
             else:
                 kept.append(p)
@@ -227,74 +273,134 @@ def fetch(url, cfg):
             raw = gzip.decompress(raw)
         return raw.decode("utf-8", "replace")
 
+def fetch_json(url, cfg, token=""):
+    headers={"User-Agent":cfg["sync"]["user_agent"],"Accept":"application/json","Content-Type":"application/json",
+             "Origin":"https://viralstyle.com","Referer":"https://viralstyle.com/"}
+    if token: headers["Authorization"]="Bearer "+token
+    req=urllib.request.Request(url,headers=headers)
+    with urllib.request.urlopen(req,timeout=cfg["sync"]["timeout_seconds"]) as resp:
+        return json.loads(resp.read().decode("utf-8","replace"))
+
+def public_token(cfg):
+    payload=fetch_json(API_BASE+"/token",cfg)
+    data=payload.get("data") or {}
+    return data.get("token") or data.get("jwt") or payload.get("jwt") or ""
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-pages", type=int, default=None)
+    ap.add_argument("--known-batch", type=int, default=None, help="known candidates to verify this run")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     cfg = load_json("config.json", {})
     exclusions = load_json("data/exclusions.json", {})
     catalog = load_json("data/products.json", {"products": []})
     state = load_json("data/sync-state.json", {"next_page": 1, "seen_in_cycle": [], "absent_streak": {}})
+    known = load_json("data/known-campaigns.json", {"campaign_ids": [], "slugs": []})
     products = catalog.get("products", [])
+    before = len(products)
     today = datetime.now(timezone.utc).date().isoformat()
-    max_pages = max(1, args.max_pages or cfg["sync"]["max_pages_per_run"])
-    cursor = max(1, int(state.get("next_page", 1)))
-    pages = [1] + [p for p in range(cursor, cursor + max_pages) if p != 1][:max_pages - 1]
-    seen_cycle = set(state.get("seen_in_cycle", []))
+    delay = float(cfg["sync"].get("request_delay_seconds", 1.5))
     totals = {"added": 0, "updated": 0, "excluded": 0}
+    discovered = verified_known = rejected_known = 0
+    seen_cycle = set(state.get("seen_in_cycle", []))
     fetched = 0
     cycle_complete = False
-    last_fetched_page = None
-    for page in pages:
-        url = f"{cfg['viralstyle_store_url']}/{page}?_escaped_fragment_="  # public prerendered HTML (SPA shell has no products)
+    token = ""
+    # 1) Public collection API: exact titles/prices/images for the collection.
+    try:
+        token = public_token(cfg)
+        slug = cfg["viralstyle_store_url"].rstrip("/").rsplit("/", 1)[-1]
+        payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/stores/{slug}/campaigns?page=0&limit=100&search=true&sort=age:DESC", cfg, token)
+        found = parse_collection_api(payload)
+        total_results = (payload.get("data") or {}).get("total_results", len(found))
+        print(f"collection API: {len(found)} products (total_results={total_results})")
+        if found:
+            fetched += 1
+            discovered += len(found)
+            products, stats, seen = merge_products(products, found, exclusions, today)
+            seen_cycle |= seen
+            for k in totals: totals[k] += stats[k]
+            cycle_complete = len(found) >= int(total_results or 0)
+    except Exception as e:
+        print(f"collection API failed ({e}); falling back to prerendered pages")
+    # 2) Prerender fallback only if API gave nothing.
+    if not fetched:
+        max_pages = max(1, args.max_pages or cfg["sync"]["max_pages_per_run"])
+        for page in range(1, max_pages + 1):
+            try:
+                page_html = fetch(f"{cfg['viralstyle_store_url']}/{page}?_escaped_fragment_=", cfg)
+            except Exception as e:
+                print(f"page {page}: fetch failed ({e}) — catalog preserved")
+                break
+            found = parse_storefront_page(page_html)
+            print(f"page {page}: {len(found)} campaign links")
+            if not found:
+                cycle_complete = page > 1 and fetched > 0
+                break
+            fetched += 1
+            discovered += len(found)
+            products, stats, seen = merge_products(products, found, exclusions, today)
+            seen_cycle |= seen
+            for k in totals: totals[k] += stats[k]
+            time.sleep(delay)
+    # 3) Verify known campaigns from Mohamed's records, rotating daily.
+    #    Each candidate must resolve to an ONLINE nicolasanna campaign.
+    candidates = [("slug", x) for x in known.get("slugs", [])] + [("id", x) for x in known.get("campaign_ids", [])]
+    batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 60)))
+    cursor = int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0
+    batch = [candidates[(cursor + i) % len(candidates)] for i in range(min(batch_size, len(candidates)))] if candidates else []
+    if batch and not token:
+        try: token = public_token(cfg)
+        except Exception as e: print(f"public token failed ({e}); known verification skipped")
+    checked = 0
+    for kind, value in batch:
+        if not token: break
+        checked += 1
         try:
-            page_html = fetch(url, cfg)
+            slug = value
+            if kind == "id":
+                if value in set(exclusions.get("campaign_ids", [])):
+                    rejected_known += 1; totals["excluded"] += 1; continue
+                slug = slug_from_campaign_html(fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg))
+                if not slug:
+                    rejected_known += 1; continue
+                time.sleep(delay)
+            payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
+            prod = parse_campaign_api(payload)
+            if not prod:
+                rejected_known += 1; continue
+            discovered += 1; verified_known += 1
+            products, stats, seen = merge_products(products, [prod], exclusions, today)
+            for k in totals: totals[k] += stats[k]
         except urllib.error.HTTPError as e:
-            print(f"page {page}: HTTP {e.code} — stopping this run, catalog and cursor preserved")
-            if e.code in (404, 410) and page > 1 and fetched:
-                cycle_complete = True
-            break
-        except Exception as e:
-            print(f"page {page}: fetch failed ({e}) — stopping, catalog and cursor preserved")
-            break
-        found = parse_storefront_page(page_html)
-        print(f"page {page}: {len(found)} campaign links")
-        if not found:
-            if page > 1 and fetched:
-                cycle_complete = True
-            else:
-                print("page 1 returned no products; treating as fetch/parser failure, nothing pruned")
-            break
-        fetched += 1
-        last_fetched_page = page
-        products, stats, seen = merge_products(products, found, exclusions, today)
-        seen_cycle |= seen
-        for k in totals:
-            totals[k] += stats[k]
-        if page != pages[-1]:
-            time.sleep(cfg["sync"]["request_delay_seconds"])
+            rejected_known += 1
+            if e.code in (403, 429):
+                print(f"known verification stopped on HTTP {e.code}; cursor preserved at checked={checked}")
+                break
+        except Exception:
+            rejected_known += 1
+        time.sleep(delay)
+    if candidates and checked:
+        state["known_cursor"] = (cursor + checked) % len(candidates)
     if cycle_complete:
         products, streak = prune_absent(products, seen_cycle, state.get("absent_streak", {}))
         state["absent_streak"] = streak
         seen_cycle = set()
-        cursor = 1
-    elif last_fetched_page is not None:
-        # Advance only past pages actually fetched. Page 1 alone does not move backfill cursor.
-        backfill_fetched = [p for p in pages[:fetched] if p != 1]
-        cursor = (max(backfill_fetched) + 1) if backfill_fetched else cursor
-    # else: cursor unchanged on total fetch failure.
-    state.update({"next_page": cursor, "seen_in_cycle": sorted(seen_cycle),
+    state.update({"next_page": 1, "seen_in_cycle": sorted(seen_cycle),
                   "last_run": datetime.now(timezone.utc).isoformat(),
-                  "cycle_complete": cycle_complete, "fetched_pages_last_run": fetched})
-    print(f"fetched_pages={fetched} added={totals['added']} updated={totals['updated']} "
-          f"excluded={totals['excluded']} total={len(products)} next_page={cursor} cycle_complete={cycle_complete}")
-    if fetched == 0:
-        print("No pages fetched; catalog left untouched.")
+                  "cycle_complete": cycle_complete, "fetched_pages_last_run": fetched,
+                  "known_candidates": len(candidates), "known_checked_last_run": checked,
+                  "known_verified_last_run": verified_known, "known_rejected_last_run": rejected_known})
+    print(f"before={before} discovered={discovered} verified_known={verified_known} rejected_known={rejected_known} "
+          f"added={totals['added']} updated={totals['updated']} excluded={totals['excluded']} total={len(products)} "
+          f"known_cursor={state.get('known_cursor',0)}/{len(candidates)} cycle_complete={cycle_complete}")
+    if fetched == 0 and verified_known == 0:
+        print("Nothing fetched; catalog left untouched.")
         return 2
     if not args.dry_run:
         save_json("data/products.json", {"generated_at": datetime.now(timezone.utc).isoformat(),
-                                        "source": "viralstyle-public-storefront-sync", "products": products})
+                                        "source": "viralstyle-public-api+known-campaign-verification", "products": products})
         save_json("data/sync-state.json", state)
     return 0
 

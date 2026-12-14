@@ -1,7 +1,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from sync import merge_products, normalize_url, parse_pagination, parse_storefront_page, prune_absent
+from sync import merge_products, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, is_excluded, load_json, product_slug, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -129,8 +129,31 @@ class CommonTest(unittest.TestCase):
         self.assertEqual(slugify("Café ☕ Tee"), "cafe-tee")
 
     def test_categorize(self):
-        self.assertIn("K-Pop & Music", categorize({"title": "Lee Know Stamp Tee"}))
-        self.assertEqual(categorize({"title": "Plain Abstract Lines"}), ["Graphic Tees"])
+        self.assertIn("Entertainment", categorize({"title": "Lee Know Stamp Tee"}))
+        self.assertIn("Animals", categorize({"title": "Funny Cat Shirt"}))
+        self.assertIn("Occupations", categorize({"title": "Nurse Life"}))
+        self.assertEqual(categorize({"title": "Plain Abstract Lines"}), ["Funny & Quotes"])
+
+class ApiTest(unittest.TestCase):
+    def test_collection_api(self):
+        payload={"data":{"total_results":1,"_embedded":{"items":[
+            {"name":"Cat Tee","uri":"/nicolasanna/cat-tee","preview_image":"https://i/cat.jpg","selling_price":21.99}]}}}
+        rows=parse_collection_api(payload)
+        self.assertEqual(rows[0]["url"],"https://viralstyle.com/nicolasanna/cat-tee")
+        self.assertEqual(rows[0]["price"],21.99)
+
+    def test_campaign_api_online_owner_only(self):
+        payload={"data":{"status":"ONLINE","name":"Habibi Tee","url":"/nicolasanna/habibi-tee",
+            "alternate_url":"/c/54VEeD","description":"<p>Funny</p>","products":[
+            {"selling_price":21.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/h.jpg"}]}]}}
+        row=parse_campaign_api(payload)
+        self.assertEqual(row["alt_id"],"54VEeD");self.assertEqual(row["image"],"https://i/h.jpg")
+        payload["data"]["status"]="ENDED";self.assertIsNone(parse_campaign_api(payload))
+        payload["data"]["status"]="ONLINE";payload["data"]["url"]="/other/tee"
+        self.assertIsNone(parse_campaign_api(payload))
+
+    def test_slug_from_campaign_html(self):
+        self.assertEqual(slug_from_campaign_html('<a href="/nicolasanna/habibi-tee">x</a>'),"habibi-tee")
 
 if __name__ == "__main__":
     unittest.main()

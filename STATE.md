@@ -80,3 +80,23 @@ sync exactly every 24 hours.
 - Live URL: https://mohamedfinagui.github.io/
 - Daily sync remains 03:17 UTC every 24 hours.
 - Next: submit https://mohamedfinagui.github.io/sitemap.xml in Google Search Console.
+
+## Catalog expansion + redesign 2026-12-14
+- Reason catalog was 77: public collection is only a subset (API total 75);
+  marketplace has no seller filter; Pinterest public data hides destinations;
+  no public seller sitemap. Evidence in README.
+- Sync v2: public collection API (exact USD price/image) + rotating known-
+  campaign verification from data/known-campaigns.json (191 candidates from
+  Mohamed's records; 60/day, 1s delay). Only ONLINE nicolasanna campaigns,
+  exclusions enforced, dedupe by alternate campaign ID.
+- First full verification: before=77 discovered=217 verified_known=145
+  rejected=46 excluded=19 total=184. All 184 have image + USD price.
+- Remaining ~600 campaigns need a one-time seller-dashboard URL export or
+  adding them to a public ViralStyle collection; then daily sync verifies.
+- Homepage redesigned: entry splash (localStorage, Esc/keyboard, crawlable),
+  hero collage/search/stats, ViralStyle-like category tiles, Featured/
+  Trending/Latest, how-buying-works, Pinterest banner; prominent Pinterest
+  buttons header/hero/splash/banner/footer. Strict aligned grid, screenshot
+  QA 390/768/1440 (external mockup images do not load in headless QA, boxes
+  verified aligned). 15 tests pass; build 184 products/12 categories;
+  validate OK, 0 warnings.
