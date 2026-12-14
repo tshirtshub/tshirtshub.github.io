@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:31:03.565203+00:00",
+  "generated_at": "2026-12-14T18:34:21.491089+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
@@ -590,11 +590,11 @@
       "id": "roll-for-concentration",
       "title": "Roll for concentration",
       "url": "https://viralstyle.com/nicolasanna/roll-for-concentration",
-      "image": "https://assets.viralstyle.com/campaigns/da9d2d28-f5db-d3f4-f582-62af00932854/e4xvkb-7LxRp8Q-zb45mWP-front-large.jpg",
-      "price": 21.99,
+      "image": "https://assets.viralstyle.com/campaigns/da9d2d28-f5db-d3f4-f582-62af00932854/e4xvkb-YQlAOL1-qeKQ7Po-front-large.jpg",
+      "price": 39.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "k55W5w"
@@ -998,7 +998,7 @@
       "price": 21.99,
       "currency": "USD",
       "description": "Limted edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-14",
       "alt_id": "D88RWX"
@@ -2232,7 +2232,7 @@
       "image": "https://assets.viralstyle.com/campaigns/49fd15c8-a975-c6a4-3557-94be09853bfc/6vqQBv-JnkKpor-2MyK1bz-front-large.jpg",
       "last_seen": "2026-12-14",
       "price": 39.99,
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "title": "are you okay absolutely not but i'm funny",
       "url": "https://viralstyle.com/nicolasanna/are-you-okay-absolutely-not-bdhut-im-funn",
       "alt_id": "x22wMO"
