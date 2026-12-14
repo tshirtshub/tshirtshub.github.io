@@ -72,3 +72,37 @@ def product_slug(product, taken):
         n += 1
     taken.add(slug)
     return slug
+
+# Product-type categories are based on the campaign's default ViralStyle
+# product (API products[].name), not on words in the design title.
+PRODUCT_TYPE_ORDER = [
+    "T-Shirts", "Hoodies", "Long Sleeve", "Sweatshirts", "Tank Tops",
+    "Mugs", "Caps & Hats", "Stickers", "Posters", "Phone Cases",
+    "Tote Bags", "Other Products",
+]
+
+def product_type_from_name(name, group=""):
+    """Map a ViralStyle default-product name to a shopper-facing type."""
+    text = f"{name or ''} {group or ''}".lower()
+    rules = [
+        ("Hoodies", ["hoodie", "hooded sweatshirt"]),
+        ("Long Sleeve", ["long sleeve", "long-sleeve"]),
+        ("Sweatshirts", ["sweatshirt", "crewneck", "crew neck"]),
+        ("Tank Tops", ["tank top", "tank"]),
+        ("Mugs", ["mug", "coffee cup"]),
+        ("Caps & Hats", ["cap", "hat", "beanie", "snapback", "trucker"]),
+        ("Stickers", ["sticker", "decal"]),
+        ("Posters", ["poster", "canvas print", "art print"]),
+        ("Phone Cases", ["phone case", "iphone case", "samsung case"]),
+        ("Tote Bags", ["tote bag", "tote"]),
+        ("T-Shirts", ["tee", "t-shirt", "t shirt", "shirt"]),
+    ]
+    for label, keys in rules:
+        if any(k in text for k in keys):
+            return label
+    return "Other Products" if str(name or "").strip() else ""
+
+def product_type(product):
+    """Stored API type, else Other Products (never guessed from title)."""
+    value = str((product or {}).get("product_type") or "").strip()
+    return value if value in PRODUCT_TYPE_ORDER else "Other Products"

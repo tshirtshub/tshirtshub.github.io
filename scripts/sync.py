@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, campaign_id, is_excluded, load_json, save_json
+from store_common import ROOT, campaign_id, is_excluded, load_json, product_type_from_name, save_json
 
 CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[a-z0-9-]+)/?)["\']', re.I)
 IMG_TAG_RE = re.compile(r'<img\b[^>]*>', re.I)
@@ -199,6 +199,8 @@ def parse_campaign_api(payload):
     image=color.get(side+"_url") or color.get("front_url") or color.get("back_url") or ""
     alt=normalize_url(d.get("alternate_url",""))
     return {"id":campaign_id(url),"alt_id":campaign_id(alt) if alt else "","title":clean(d.get("name","")),
+            "product_type":product_type_from_name(product.get("name",""), product.get("product_group","")),
+            "product_name":clean(product.get("name","")),
             "url":url,"image":normalize_image(image),
             "price":float(product["selling_price"]) if product.get("selling_price") not in (None,"") else None,
             "currency":"USD","description":clean(d.get("description","")),"source":"viralstyle-known"}
@@ -234,7 +236,7 @@ def merge_products(existing, found, exclusions, today):
             by_url.pop(old_url, None); old["url"] = prod["url"]; by_url[prod["url"]] = old
         if old:
             changed = False
-            for key in ("title", "image", "price", "description", "currency", "alt_id", "source"):
+            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_name"):
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
                     old[key] = prod[key]; changed = True
             old["last_seen"] = today
@@ -402,6 +404,11 @@ def main():
     # 3) Verify known campaigns from Mohamed's records, rotating hourly.
     #    Each candidate must resolve to an ONLINE nicolasanna campaign.
     candidates = [("slug", x) for x in known.get("slugs", [])] + [("id", x) for x in known.get("campaign_ids", [])]
+    missing_type_slugs = []
+    for p in products:
+        m = re.search(r"/nicolasanna/([a-z0-9-]+)$", p.get("url", ""))
+        if m and not p.get("product_type"):
+            missing_type_slugs.append(("slug", m.group(1)))
     try:
         pin_candidates, pin_count = discover_pinterest_candidates(cfg, delay)
         print(f"pinterest board: {pin_count} pins, {len(pin_candidates)} unique ViralStyle destinations")
@@ -411,8 +418,9 @@ def main():
         state["pinterest_candidates_last_run"] = len(pin_candidates)
     except Exception as e:
         print(f"pinterest discovery failed ({e}); using known candidates only")
+    candidates = missing_type_slugs + [c for c in candidates if c not in set(missing_type_slugs)]
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 60)))
-    cursor = int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0
+    cursor = 0 if missing_type_slugs else (int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0)
     batch = [candidates[(cursor + i) % len(candidates)] for i in range(min(batch_size, len(candidates)))] if candidates else []
     if batch and not token:
         try: token = public_token(cfg)

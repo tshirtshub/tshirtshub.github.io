@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, categorize, is_excluded, load_json, product_slug, slugify
+from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, is_excluded, load_json, product_slug, product_type, slugify
 
 CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
@@ -58,17 +58,14 @@ header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.94);backdrop-f
 .hero-collage a{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#f4f4f5;aspect-ratio:1}
 .hero-collage img{width:100%;height:100%;object-fit:cover}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 24px}
-.hero-search{display:flex;gap:8px;max-width:560px}
-.hero-search input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:12px 18px;font:inherit}
 .stats{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:18px}
 .stats strong{color:var(--text)}
 section{padding:34px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:4px}
 .section-head h2{margin:0}
 .section-head a{color:var(--accent);font-weight:800;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin:24px 0 8px}
-.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px}
-.toolbar select{max-width:220px}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px}
 #count{margin:8px 0 0;min-height:1.55em}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .chip{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);font-weight:600;font-size:.92rem}
@@ -143,9 +140,8 @@ html{scroll-padding-top:118px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 section{padding:26px 0}
-.toolbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.toolbar input{grid-column:1/-1}
-.toolbar select{max-width:none;width:100%}
+.toolbar{grid-template-columns:minmax(0,1fr)}
+.toolbar select{width:100%}
 .card .body{padding:12px;gap:6px}
 .card .buy{font-size:.86rem;padding:11px 6px}
 .cat{font-size:.68rem;letter-spacing:.03em}
@@ -162,7 +158,6 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 }
 @media(max-width:430px){
 .wrap{width:calc(100% - 24px)}
-.hero-search{flex-direction:row}
 .hero-actions .btn,.hero-actions .pin-btn{flex:1 1 auto}
 .splash{padding:10px}
 .splash-card{padding:20px 16px;max-height:calc(100dvh - 20px)}
@@ -196,41 +191,30 @@ if(!f.length)return;
 const first=f[0],last=f[f.length-1];
 if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
 else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}}
-const q=document.querySelector('#search'),sort=document.querySelector('#sort'),cat=document.querySelector('#category'),
-grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination');
-let index=null,indexError=false;
+const sort=document.querySelector('#sort'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
+grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),
+catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-async function loadIndex(){if(index)return index;
-try{const r=await fetch('/search-index.json');if(!r.ok)throw new Error(r.status);index=await r.json();}
-catch(e){indexError=true;index=[];}
-return index;}
+let catalog=[];
+try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
 function card(p){const img=p.image?`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(p.image)}" alt="${esc(p.title)}">`:`<div class="placeholder" aria-hidden="true">TH<small>Design preview on ViralStyle</small></div>`;
-return `<article class="card"><a class="thumb" href="${esc(p.path)}">${img}</a><div class="body"><span class="cat">${esc(p.categories[0]||'Graphic Tees')}</span><h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">Buy on ViralStyle</a></div></article>`;}
+return `<article class="card"><a class="thumb" href="${esc(p.path)}">${img}</a><div class="body"><span class="cat">${esc(p.product_type)} · ${esc(p.categories[0]||'Graphic Designs')}</span><h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">Buy on ViralStyle</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
-async function apply(){if(!q||!grid)return;
-const term=q.value.trim(),catVal=cat?cat.value:'',sortVal=sort?sort.value:'new';
-if(!term&&!catVal&&sortVal==='new'){grid.innerHTML=originalGrid;
+function apply(){if(!grid||!catalog.length)return;
+const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new';
+if(!catVal&&!typeVal&&sortVal==='new'){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;return;}
-const data=await loadIndex();
-if(indexError){if(count)count.textContent='Search is unavailable right now — browse the designs below.';return;}
-const words=norm(term).split(/\s+/).filter(Boolean);
-let rows=data.filter(p=>{const hay=norm(p.title+' '+p.categories.join(' ')+' '+(p.description||''));
-return words.every(w=>hay.includes(w))&&(!catVal||p.categories.includes(catVal));});
+let rows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||p.product_type===typeVal));
 if(sortVal==='price-low')rows=[...rows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
 if(sortVal==='price-high')rows=[...rows].sort((a,b)=>(b.price??-1)-(a.price??-1));
 if(sortVal==='title')rows=[...rows].sort((a,b)=>a.title.localeCompare(b.title));
 grid.innerHTML=rows.slice(0,96).map(card).join('')||
-'<div class="note"><strong>No designs match.</strong><br>Try another word or clear the category filter.</div>';
+'<div class="note"><strong>No designs match.</strong><br>Try another product type or category.</div>';
 if(pager)pager.hidden=true;
-if(count)count.textContent=rows.length+' design'+(rows.length===1?'':'s')+(rows.length>96?' (showing first 96 — refine your search)':'');}
-let debounce=null;
-if(q){q.addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(apply,120);});
-q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){q.value='';apply();}});
-const params=new URLSearchParams(location.search);
-if(params.get('q')){q.value=params.get('q');apply();}}
+if(count)count.textContent=rows.length+' design'+(rows.length===1?'':'s')+(rows.length>96?' (showing first 96)':'');}
 if(sort)sort.addEventListener('change',apply);
 if(cat)cat.addEventListener('change',apply);
+if(typeSel)typeSel.addEventListener('change',apply);
 """
 
 def esc(x): return html.escape(str(x or ""), quote=True)
@@ -283,7 +267,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><a class="logo" href="/">T-shirts <span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/shop/?q=funny">Funny tees</a><a href="/about/">About &amp; how buying works</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js" defer></script></body></html>"""
@@ -293,7 +277,7 @@ def card(p, eager=False):
            if p.get("image") else '<div class="placeholder">TH<small>Design preview on ViralStyle</small></div>')
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     return f"""<article class="card"><a class="thumb" href="{p['path']}">{img}</a><div class="body">
-<span class="cat">{esc(p['categories'][0])}</span><h3><a href="{p['path']}">{esc(p['title'])}</a></h3>{price}
+<span class="cat">{esc(p['product_type'])} · {esc(p['categories'][0])}</span><h3><a href="{p['path']}">{esc(p['title'])}</a></h3>{price}
 <a class="btn buy" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank">Buy on ViralStyle</a></div></article>"""
 
 def write_page(path, content):
@@ -314,7 +298,7 @@ def pagination(base_path, page, total_pages):
         links.append(f'<a{cur} href="{href}" aria-label="Page {n}">{n}</a>')
     return '<nav class="pagination" id="pagination" aria-label="Pages">' + "".join(links) + "</nav>"
 
-def listing_pages(base_path, title, desc, products, intro, categories=None):
+def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None):
     urls, total = [], max(1, math.ceil(len(products) / PAGE_SIZE))
     for page in range(1, total + 1):
         chunk = products[(page - 1) * PAGE_SIZE: page * PAGE_SIZE]
@@ -322,11 +306,14 @@ def listing_pages(base_path, title, desc, products, intro, categories=None):
         toolbar = ""
         if base_path == "/shop/" and page == 1:
             options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
-            toolbar = f"""<div class="toolbar"><input id="search" type="search" placeholder="Search designs…" aria-label="Search designs" autocomplete="off" enterkeyhint="search">
+            type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
+            catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
+            toolbar = f"""<div class="toolbar"><select id="product-type" aria-label="Filter by product type"><option value="">All product types</option>{type_options}</select>
 <select id="category" aria-label="Filter by category"><option value="">All categories</option>{options}</select>
 <select id="sort" aria-label="Sort designs"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
 <option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></div>
-<p id="count" class="muted" role="status" aria-live="polite">{len(products)} designs</p>"""
+<p id="count" class="muted" role="status" aria-live="polite">{len(products)} designs</p>
+<script type="application/json" id="catalog-data">{catalog_json}</script>"""
         body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}
 <div class="grid" id="grid">{''.join(card(p) for p in chunk)}</div>{pagination(base_path, page, total)}</section></div>"""
         page_title = title if page == 1 else f"{title} – Page {page}"
@@ -358,6 +345,7 @@ def main():
         p["slug"] = product_slug(p, taken)
         p["path"] = f"/products/{p['slug']}/"
         p["categories"] = categorize(p)
+        p["product_type"] = product_type(p)
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
@@ -376,8 +364,14 @@ def main():
     for p in products:
         for c in p["categories"]:
             cats.setdefault(c, []).append(p)
+    types = {}
+    for p in products:
+        types.setdefault(p["product_type"], []).append(p)
+    ordered_types = [(t, types[t]) for t in PRODUCT_TYPE_ORDER if t in types]
     chips = "".join(f'<a class="chip" href="/categories/{slugify(c)}/">{esc(c)} ({len(v)})</a>'
                     for c, v in sorted(cats.items(), key=lambda kv: -len(kv[1])))
+    type_chips = "".join(f'<a class="chip" href="/types/{slugify(t)}/">{esc(t)} ({len(v)})</a>'
+                         for t, v in ordered_types)
     with_images = sorted([p for p in products if p.get("image")], key=lambda p: (0 if "front" in p["image"] else 1, 0 if p.get("price") else 1))
     featured = with_images[:8]
     trending = with_images[8:16] or featured
@@ -394,14 +388,20 @@ def main():
                       + (f'<img loading="lazy" decoding="async" width="600" height="450" src="{esc(img)}" alt="{esc(c)} t-shirt designs">' if img else "")
                       + f'<span>{esc(c)}<small>{len(items)} design{"s" if len(items)!=1 else ""}</small></span></a>')
         return tiles
+    def type_tiles(limit=None):
+        tiles = ""
+        for t, items in (ordered_types[:limit] if limit else ordered_types):
+            img = next((x["image"] for x in items if x.get("image")), "")
+            tiles += (f'<a class="cat-tile" href="/types/{slugify(t)}/">'
+                      + (f'<img loading="lazy" decoding="async" width="600" height="450" src="{esc(img)}" alt="{esc(t)} designs">' if img else "")
+                      + f'<span>{esc(t)}<small>{len(items)} design{"s" if len(items)!=1 else ""}</small></span></a>')
+        return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": BRAND, "url": BASE + "/",
          "logo": BASE + "/assets/favicon.svg",
          "sameAs": [PIN_URL] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
-         "publisher": {"@type": "Organization", "name": BRAND},
-         "potentialAction": {"@type": "SearchAction", "target": BASE + "/shop/?q={query}",
-                             "query-input": "required name=query"}}]}
+         "publisher": {"@type": "Organization", "name": BRAND}}]}
     splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc" hidden>
 <div class="splash-card"><div class="logo">T-shirts <span>Hub</span></div>
 <h2 id="splash-title">Graphic tees people actually ask for.</h2>
@@ -412,18 +412,18 @@ def main():
     home = f"""{splash}<div class="hero"><div class="wrap hero-grid"><div>
 <h1>Graphic tees people actually ask for.</h1>
 <p class="lead">Browse {len(products)} funny, viral, quote and streetwear designs from {BRAND}. Pick a design and complete your secure purchase on ViralStyle.</p>
-<form class="hero-search" action="/shop/" method="get" role="search"><input name="q" type="search" placeholder="Search designs…" aria-label="Search designs" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Search</button></form>
 <div class="hero-actions"><a class="btn" href="/shop/">Shop all designs</a>{pin_btn("My Pins")}</div>
-<div class="stats"><span><strong>{len(products)}</strong> designs</span><span><strong>{len(cats)}</strong> categories</span><span>Updated <strong>hourly</strong></span><span>Secure checkout on <strong>ViralStyle</strong></span></div>
+<div class="stats"><span><strong>{len(products)}</strong> designs</span><span><strong>{len(ordered_types)}</strong> product types</span><span><strong>{len(cats)}</strong> categories</span><span>Updated <strong>hourly</strong></span><span>Secure checkout on <strong>ViralStyle</strong></span></div>
 </div><div class="hero-collage">{''.join(f'<a href="{x["path"]}"><img loading="{"eager" if i == 0 else "lazy"}" {"fetchpriority=high " if i == 0 else ""}decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}"></a>' for i, x in enumerate(hero_imgs))}</div>
 </div></div>
 <div class="wrap">
+<section><div class="section-head"><h2>Shop by product type</h2><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
 <section><div class="section-head"><h2>Shop by category</h2><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
 <section><div class="section-head"><h2>Featured designs</h2><a href="/shop/">Shop all →</a></div><div class="grid">{''.join(card(p) for p in featured)}</div></section>
 <section><div class="section-head"><h2>Trending now</h2><a href="/shop/">More designs →</a></div><div class="grid">{''.join(card(p) for p in trending)}</div></section>
 <section><div class="section-head"><h2>Latest designs</h2><a href="/shop/">See every design →</a></div><div class="grid">{''.join(card(p) for p in latest)}</div></section>
 <section><h2>How buying works</h2><div class="steps">
-<div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Search or browse categories here at T-shirts Hub.</p></div>
+<div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at T-shirts Hub.</p></div>
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
 <div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
 </div></section>
@@ -432,18 +432,24 @@ def main():
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
                                        f"Shop {len(products)} funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
                                        "/", home, home_schema, hero_imgs[0]["image"] if hero_imgs else "")))
-    urls += listing_pages("/shop/", "All Graphic T-Shirt Designs",
-                          f"Browse and search every {BRAND} graphic tee design. Buy securely on ViralStyle.",
-                          products, "Search the full collection, sort by price, and buy securely on ViralStyle.", sorted(cats))
-    cat_body = f"""<div class="wrap"><section><h1>Design Categories</h1><p class="muted prose">Find graphic tees by theme — categories follow ViralStyle marketplace groupings where designs support them.</p>
-<div class="cat-grid">{cat_tiles()}</div></section></div>"""
+    urls += listing_pages("/shop/", "All Graphic Designs",
+                          f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
+                          products, "Filter by product type or category, sort by price, and buy securely on ViralStyle.",
+                          sorted(cats), [t for t, _ in ordered_types], products)
+    cat_body = f"""<div class="wrap"><section><h1>Product Types &amp; Categories</h1><p class="muted prose">Shop by the actual product — hoodies, mugs, caps and more where available — or by design theme.</p>
+<h2>Shop by product type</h2><div class="cat-grid">{type_tiles()}</div></section>
+<section><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section></div>"""
     urls.append(write_page("/categories/", layout(f"Categories | {BRAND}",
-                                                  f"Browse {BRAND} graphic t-shirt categories: animals, family, holidays, occupations, sports, entertainment and funny quotes.",
+                                                  f"Browse {BRAND} product types and categories, from t-shirts and hoodies to mugs and caps where available.",
                                                   "/categories/", cat_body)))
     for cat, items in sorted(cats.items()):
         urls += listing_pages(f"/categories/{slugify(cat)}/", f"{cat} T-Shirts",
                               f"Shop {cat.lower()} graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
                               items, f"{len(items)} {cat.lower()} design{'s' if len(items) != 1 else ''} in the collection.")
+    for typ, items in ordered_types:
+        urls += listing_pages(f"/types/{slugify(typ)}/", typ,
+                              f"Shop {typ.lower()} designs at {BRAND}. Secure checkout on ViralStyle.",
+                              items, f"{len(items)} {typ.lower()} design{'s' if len(items) != 1 else ''} in the collection.")
     from collections import Counter
     title_counts = Counter(p["title"].strip().lower() for p in products)
     for p in products:
@@ -472,21 +478,21 @@ def main():
         schema = [{"@context": "https://schema.org", "@type": "Product", "name": p["title"],
                    "description": desc, "url": BASE + p["path"], "brand": {"@type": "Brand", "name": BRAND},
                    **({"image": p["image"] if p["image"].startswith("http") else BASE + p["image"]} if p.get("image") else {}),
-                   "category": p["categories"][0],
+                   "category": p["product_type"],
                    **({"offers": {"@type": "Offer", "url": p["url"], "priceCurrency": p.get("currency", "USD"),
                                   "price": f"{float(p['price']):.2f}",
                                   "availability": "https://schema.org/InStock",
                                   "itemCondition": "https://schema.org/NewCondition"}} if p.get("price") else {})},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
-                      {"@type": "ListItem", "position": 2, "name": p["categories"][0],
-                       "item": BASE + f"/categories/{slugify(p['categories'][0])}/"},
+                      {"@type": "ListItem", "position": 2, "name": p["product_type"],
+                       "item": BASE + f"/types/{slugify(p['product_type'])}/"},
                       {"@type": "ListItem", "position": 3, "name": p["title"], "item": BASE + p["path"]}]}]
         body_desc = (p.get("description") or "").strip() or (
             f"The {p['title']} from {BRAND}. Choose your size and colour on ViralStyle, "
             "where secure checkout, printing and shipping are handled for you.")
-        body = f"""<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a> › <span aria-current="page">{esc(p['title'])}</span></nav>
-<div class="product"><div class="thumb">{img}</div><div><a class="cat" href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a>
+        body = f"""<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/types/{slugify(p['product_type'])}/">{esc(p['product_type'])}</a> › <a href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a> › <span aria-current="page">{esc(p['title'])}</span></nav>
+<div class="product"><div class="thumb">{img}</div><div><a class="cat" href="/types/{slugify(p['product_type'])}/">{esc(p['product_type'])}</a> · <a class="cat" href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a>
 <h1>{esc(p['title'])}</h1>{f'<p class="bigprice">{price_text(p)}</p>' if p.get('price') else ''}
 <p class="muted">{esc(body_desc)}</p>
 <div class="buy-row"><a class="btn" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank">Buy this design on ViralStyle</a>{pin_btn("My Pins")}</div>
@@ -500,11 +506,11 @@ def main():
         urls.append(write_page(p["path"], layout(f"{p['_seo_title']} | {BRAND}", desc, p["path"], body, schema, og,
                                                  og_type="product", extra_head=extra)))
     about = f"""<div class="wrap"><section><div class="prose"><h1>About {BRAND}</h1>
-<p class="muted">{BRAND} collects funny, viral, quote and streetwear graphic tee designs in one searchable storefront, updated hourly from the public ViralStyle catalog.</p>
+<p class="muted">{BRAND} collects funny, viral, quote and streetwear graphic tee designs in one organised storefront, updated hourly from the public ViralStyle catalog.</p>
 <h2>How buying works</h2><p class="muted">Every Buy button opens the exact design on ViralStyle. There you choose size and colour and complete secure checkout. ViralStyle handles payment, printing, shipping and buyer support, and confirms the final USD price before you pay.</p>
 <h2>New designs</h2><p class="muted">The catalog syncs automatically every hour, so new and relaunched designs appear here without manual listing work. Ended or removed designs drop out of the shop.</p></div>
 <div class="steps">
-<div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Search or browse categories here at {BRAND}.</p></div>
+<div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at {BRAND}.</p></div>
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
 <div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
 </div>
@@ -512,11 +518,10 @@ def main():
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all {len(products)} designs</a></p></section></div>"""
     urls.append(write_page("/about/", layout(f"About | {BRAND}", f"About {BRAND} and how buying graphic tees through ViralStyle works.", "/about/", about)))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>
-<p class="muted prose">That design may have ended or moved. Search the current collection or browse a category instead.</p>
-<form class="hero-search" action="/shop/" method="get" role="search"><input name="q" type="search" placeholder="Search designs…" aria-label="Search designs" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Search</button></form>
-<div class="chips">{chips}</div>
+<p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>
+<div class="chips">{type_chips}</div><div class="chips">{chips}</div>
 <p style="margin-top:22px"><a class="btn" href="/shop/">Browse all designs</a></p></section></div>"""
-    write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at T-shirts Hub. Search the current graphic tee collection or browse categories instead.",
+    write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at T-shirts Hub. Browse product types and categories in the current collection instead.",
                                    "/404.html", not_found, robots="noindex,follow", canonical=False))
     today = date.today().isoformat()
     catalog_fresh = max(((p.get("last_seen") or "")[:10] for p in products), default="") or today
@@ -533,10 +538,7 @@ def main():
          "categories": ["shopping", "fashion"], "start_url": "/", "display": "standalone",
          "background_color": "#0f1115", "theme_color": "#0f1115",
          "icons": [{"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2), encoding="utf-8")
-    (DIST / "search-index.json").write_text(json.dumps(
-        [{k: p.get(k) for k in ("title", "url", "image", "price", "path", "categories", "description")} for p in products],
-        ensure_ascii=False), encoding="utf-8")
-    print(f"products={len(products)} categories={len(cats)} pages={len(urls)} dist={DIST}")
+    print(f"products={len(products)} types={len(ordered_types)} categories={len(cats)} pages={len(urls)} dist={DIST}")
 
 if __name__ == "__main__":
     main()

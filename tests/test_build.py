@@ -17,6 +17,7 @@ PRODUCT = {
     "price": 21.99,
     "path": "/products/funny-cat-tee/",
     "categories": ["Animals"],
+    "product_type": "Hoodies",
     "description": "",
 }
 
@@ -42,6 +43,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn('href="https://viralstyle.com/c/AbC123"', html)
         self.assertIn('rel="nofollow sponsored noopener"', html)
         self.assertIn("$21.99", html)
+        self.assertIn("Hoodies · Animals", html)
         self.assertIn('loading="lazy"', html)
         self.assertIn('width="600" height="600"', html)
 
@@ -84,10 +86,13 @@ class RenderTest(unittest.TestCase):
                        ".pagination[hidden]{display:none}", "prefers-reduced-motion"):
             self.assertIn(needle, build.CSS)
 
-    def test_js_splash_trap_and_search_restore(self):
+    def test_js_splash_trap_and_filters_no_search(self):
         for needle in ("tshirtsHubEntered", "Escape", "'Tab'", "originalGrid",
-                       "search-index.json", "indexError"):
+                       "catalog-data", "product-type"):
             self.assertIn(needle, build.JS)
+        for bad in ("search-index.json", "#search", "SearchAction"):
+            self.assertNotIn(bad, build.JS)
+        self.assertNotIn("hero-search", build.CSS)
 
 
 if __name__ == "__main__":

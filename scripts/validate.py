@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, is_excluded, load_json
+from store_common import PRODUCT_TYPE_ORDER, ROOT, is_excluded, load_json, product_type, slugify
 
 def main():
     cfg = load_json("config.json", {})
@@ -24,7 +24,7 @@ def main():
         seen_urls.add(p.get("url"))
     dist = ROOT / "dist"
     for name in ("index.html", "shop/index.html", "categories/index.html", "about/index.html",
-                 "404.html", "sitemap.xml", "robots.txt", "search-index.json", "manifest.webmanifest",
+                 "404.html", "sitemap.xml", "robots.txt", "manifest.webmanifest",
                  "assets/style.css", "assets/app.js", "assets/favicon.svg"):
         if not (dist / name).exists():
             errors.append(f"missing dist/{name}")
@@ -113,24 +113,30 @@ def main():
     robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
     if f"Sitemap: {base}/sitemap.xml" not in robots:
         errors.append("robots.txt missing sitemap line")
-    # Search index matches catalog
     if (dist / "search-index.json").exists():
-        index = json.loads((dist / "search-index.json").read_text(encoding="utf-8"))
-        if len(index) != len(products):
-            errors.append(f"search index {len(index)} != products {len(products)}")
-        if {r.get("url") for r in index} != {p.get("url") for p in products}:
-            errors.append("search index URLs do not match catalog URLs")
-        for r in index:
-            if not r.get("path", "").startswith("/products/") or not r.get("categories"):
-                errors.append(f"search index record missing path/categories: {r.get('title')}")
-                break
+        errors.append("search-index.json must not be generated (search removed)")
+    type_counts = {}
+    for prod in products:
+        type_counts[product_type(prod)] = type_counts.get(product_type(prod), 0) + 1
+    for typ, count in type_counts.items():
+        page = dist / "types" / slugify(typ) / "index.html"
+        if not page.exists():
+            errors.append(f"missing product-type page: {typ}")
+        elif f"{count} " not in page.read_text(encoding="utf-8"):
+            errors.append(f"product-type page count mismatch: {typ} expected {count}")
+    for page in html_files:
+        text = page.read_text(encoding="utf-8")
+        rel = "/" + str(page.relative_to(dist)).replace("index.html", "").replace("\\", "/")
+        for bad in ('id="search"', 'type="search"', "SearchAction", "search-index.json", "/shop/?q="):
+            if bad in text:
+                errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", pin_url, "Shop by category", "Featured designs", "My Pins",
+    for needle in ("Enter Shop", pin_url, "Shop by product type", "Shop by category", "Featured designs", "My Pins",
                    "updated hourly", 'role="dialog"', 'id="enter-shop"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
-    for needle in ('id="search"', 'id="category"', 'id="sort"', 'id="count"', 'aria-live="polite"'):
+    for needle in ('id="product-type"', 'id="category"', 'id="sort"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"'):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     if shop.count("<option") < 5:
@@ -148,7 +154,7 @@ def main():
         if not buy:
             errors.append(f"product page buy link missing/unsafe rel: {page}")
         buy_links += text.count("Buy this design on ViralStyle")
-    print(f"products={len(products)} html_pages={len(html_files)} product_pages={len(product_pages)} "
+    print(f"products={len(products)} types={type_counts} html_pages={len(html_files)} product_pages={len(product_pages)} "
           f"buy_links={buy_links} sitemap_urls={len(locs)} internal_links={internal_links} warnings={len(warnings)}")
     for w in warnings:
         print("WARN:", w)

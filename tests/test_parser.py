@@ -2,7 +2,7 @@ import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from sync import merge_products, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
-from store_common import categorize, is_excluded, load_json, product_slug, slugify
+from store_common import categorize, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
 
@@ -145,9 +145,10 @@ class ApiTest(unittest.TestCase):
     def test_campaign_api_online_owner_only(self):
         payload={"data":{"status":"ONLINE","name":"Habibi Tee","url":"/nicolasanna/habibi-tee",
             "alternate_url":"/c/54VEeD","description":"<p>Funny</p>","products":[
-            {"selling_price":21.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/h.jpg"}]}]}}
+            {"name":"Unisex Hoodie","product_group":"Apparel","selling_price":39.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/h.jpg"}]}]}}
         row=parse_campaign_api(payload)
         self.assertEqual(row["alt_id"],"54VEeD");self.assertEqual(row["image"],"https://i/h.jpg")
+        self.assertEqual(row["product_type"],"Hoodies");self.assertEqual(row["product_name"],"Unisex Hoodie")
         payload["data"]["status"]="ENDED";self.assertIsNone(parse_campaign_api(payload))
         payload["data"]["status"]="ONLINE";payload["data"]["url"]="/other/tee"
         self.assertIsNone(parse_campaign_api(payload))
@@ -164,3 +165,28 @@ class ApiTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProductTypeTest(unittest.TestCase):
+    def test_mapping_from_api_product_name(self):
+        cases = {
+            "Unisex Cotton Tee": "T-Shirts",
+            "Unisex Hoodie": "Hoodies",
+            "Long Sleeve Tee": "Long Sleeve",
+            "Crewneck Sweatshirt": "Sweatshirts",
+            "Women's Tank Top": "Tank Tops",
+            "Coffee Mug 11oz": "Mugs",
+            "Trucker Cap": "Caps & Hats",
+            "Die-Cut Sticker": "Stickers",
+            "Poster 12x18": "Posters",
+            "iPhone Case": "Phone Cases",
+            "Tote Bag": "Tote Bags",
+            "Mystery Item": "Other Products",
+            "": "",
+        }
+        for name, expected in cases.items():
+            self.assertEqual(product_type_from_name(name), expected, name)
+
+    def test_unknown_never_guessed_from_title(self):
+        self.assertEqual(product_type({"title": "Funny Hoodie Mug Cap"}), "Other Products")
+        self.assertEqual(product_type({"product_type": "Mugs"}), "Mugs")

@@ -35,16 +35,17 @@ products; expansion toward all campaigns continues via Pinterest discovery.
 - Entry splash with real product mockups and an **Enter Shop** button
   (remembered in `localStorage`, Esc closes, Tab is trapped in the dialog,
   background scroll locks, content remains crawlable and visible without JS).
-- Landing page: hero collage + search, top category tiles, Featured /
+- Landing page: hero collage, product-type tiles, category tiles, Featured /
   Trending / Latest grids (deduplicated), how-buying-works, Pinterest banner.
 - Prominent Pinterest button (header, hero, splash, banner, product, footer)
-  labelled **Created on Pinterest**, linking to the Created tab in a new tab.
-- Shop: live multi-word search (title/category/description, accent-folded),
-  category filter, price/title sort, aria-live result count, pagination that
-  hides while filtering and restores when cleared. Search is shareable via
-  `/shop/?q=…`.
-- Categories mirror ViralStyle marketplace groupings plus Funny & Quotes,
-  assigned only where title/description supports them.
+  labelled **My Pins**, linking to the Created tab in a new tab.
+- Shop: product-type filter, category filter, price/title sort, aria-live
+  result count, pagination that hides while filtering and restores when
+  cleared. There is no site search.
+- Product-type categories (T-Shirts, Hoodies, Mugs, Caps & Hats, etc.) come
+  from each campaign's default ViralStyle product in the public API — never
+  guessed from the design title; unknown types show as Other Products.
+  Topic categories mirror ViralStyle marketplace groupings plus Funny & Quotes.
 - Strict grid: fixed card/image aspect ratios, single-line category labels,
   aligned titles/prices/buttons, two-row mobile header with all links visible,
   no horizontal overflow (screenshot-QA'd at 390/768/1440px).
@@ -54,7 +55,7 @@ products; expansion toward all campaigns continues via Pinterest discovery.
 - SEO: unique title/meta per product, canonicals (none on the noindex 404),
   Open Graph (`og:type=product` + price meta on product pages) and Twitter
   cards, Organization/WebSite + CollectionPage/ItemList + Product/Breadcrumb
-  JSON-LD, sitemap with catalog-freshness lastmod, robots, search index.
+  JSON-LD, sitemap with catalog-freshness lastmod, robots.
 - Accessibility: skip link, visible focus, `aria-current` nav/pagination/
   breadcrumb, one `h1` per page, alt text + dimensions enforced by validate,
   reduced-motion support, ≥44px pagination targets.
@@ -72,7 +73,8 @@ python3 -m http.server 8765 --directory dist
 broken internal links, canonical or sitemap mismatch, invalid JSON-LD,
 duplicate titles/descriptions, missing h1/alt/dimensions/OG tags, Pinterest
 links that are not the configured Created URL, stale cadence copy, shop
-filter/search hooks missing, unsafe buy-link `rel`, and search-index drift.
+filter hooks missing, unsafe buy-link `rel`, search remnants, or missing
+product-type pages/counts.
 
 Next SEO step: submit `https://tshirtshub.github.io/sitemap.xml` in
 Google Search Console.
