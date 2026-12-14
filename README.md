@@ -8,12 +8,18 @@ Actions (free) + Cloudflare Pages free `*.pages.dev` subdomain.
 ## How it works
 
 - `scripts/sync.py` — gently crawls the public storefront pagination
-  (`/store/nicolasanna/Unique-T-Shirt-Designs-Collection/<page>`), extracts
-  campaign URL, title, image and price, and merges into `data/products.json`.
-  Incremental and resumable via `data/sync-state.json`: page 1 is re-checked
-  every run for new products, backfill continues from the saved cursor
-  (12 pages/run, 1.5s between requests). Products are only pruned after two
-  complete catalog cycles where they were absent.
+  (`/store/nicolasanna/Unique-T-Shirt-Designs-Collection/<page>?_escaped_fragment_=`,
+  the public prerendered HTML; the normal SPA shell contains no products),
+  extracts campaign URL, title and image, and merges into
+  `data/products.json`. Prices are only stored when shown in USD — the
+  prerender currently localizes prices (e.g. Rs), and foreign-currency
+  prices are never relabelled as USD, so most synced products show no price
+  until ViralStyle confirms it at checkout. Incremental and resumable via
+  `data/sync-state.json`: page 1 is re-checked every run for new products,
+  backfill continues from the saved cursor (up to 90 pages/run, 1.5s between
+  requests, 60s timeout). A fetch failure never deletes products and never
+  advances the cursor. Products are only pruned after two complete catalog
+  cycles where they were absent.
 - `data/exclusions.json` — never-share campaign IDs (copyright-removed,
   Kill The Klan) plus blocked religious/alcohol/weed terms, filtered by
   title/description at sync and build time.
@@ -21,9 +27,13 @@ Actions (free) + Cloudflare Pages free `*.pages.dev` subdomain.
   category pages, one SEO page per product (unique title/meta, canonical,
   Open Graph, Product + Breadcrumb JSON-LD), `sitemap.xml`, `robots.txt`,
   PWA manifest, client-side search index. Mobile-first, no frameworks.
-- `.github/workflows/sync-and-build.yml` — runs every 6 hours and on demand:
-  tests → sync → build → validate → commit catalog → upload `dist` artifact →
-  deploy to Cloudflare Pages if secrets are set.
+- `.github/workflows/sync-and-build.yml` — runs **exactly once every
+  24 hours** (daily cron `17 3 * * *`, 03:17 UTC ≈ 04:17 Morocco UTC+1,
+  03:17 during Ramadan UTC+0) and on demand: tests → sync → build →
+  validate → commit catalog → upload `dist` artifact → deploy to
+  Cloudflare Pages if secrets are set. Note: GitHub can delay scheduled
+  workflow runs under load, so the configured cadence is 24h but the exact
+  start minute is not guaranteed by GitHub.
 
 ## Local commands
 

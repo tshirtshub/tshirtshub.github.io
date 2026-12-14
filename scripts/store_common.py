@@ -1,5 +1,5 @@
 """Shared helpers for the T-shirts Hub storefront. Python stdlib only."""
-import json, re, unicodedata
+import json, os, re, unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -13,7 +13,9 @@ def load_json(path, default):
 def save_json(path, data):
     p = ROOT / path
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp = p.with_suffix(p.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, p)  # atomic: a crash never leaves a half-written catalog
 
 def slugify(text, fallback="product"):
     text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode()
@@ -40,16 +42,20 @@ def is_excluded(product, exclusions):
     return False
 
 CATEGORY_RULES = [
-    ("K-Pop & Music", ["kpop", "k-pop", "stray kids", "lee know", "bts", "music", "song", "band", "rapper", "singer"]),
+    ("K-Pop & Music", ["kpop", "k-pop", "stray kids", "lee know", "bts", "music", "song", "band", "rapper", "singer", "pink floyd", "mumford"]),
+    ("Politics & Protest", ["vote", "president", "trump", "obama", "kamala", "immigrants", "anti-fascist", "anti trump", "i.c.e", "governor", "senator", "we the people", "women's rights", "abortion", "ossoff", "talarico", "crockett", "minneapolis", "eat the rich", "eeat the rich", "grantifa", "anne frank"]),
+    ("Coffee & Food", ["coffee", "muffin", "biscuits", "beer bread"]),
+    ("Science & Space", ["fluorine", "uranium", "potassium", "titanium", "moon", "r2d2", "ancestral intelligence"]),
     ("Christmas & Holidays", ["christmas", "santa", "holiday", "halloween", "thanksgiving", "easter", "valentine"]),
     ("Family", ["mom", "mama", "dad", "papa", "grandma", "grandpa", "sister", "brother", "family", "aunt", "uncle", "favorite child"]),
-    ("Animals & Pets", ["cat", "dog", "puppy", "kitten", "horse", "bear", "zebra", "pet", "paw"]),
+    ("Animals & Pets", ["cat", "snails", "dog", "puppy", "kitten", "horse", "bear", "zebra", "pet", "paw"]),
     ("Sports", ["football", "basketball", "baseball", "soccer", "hockey", "golf", "fishing", "hunting", "gym", "fitness"]),
     ("Jobs & Professions", ["nurse", "teacher", "doctor", "engineer", "driver", "chef", "farmer", "mechanic", "electrician", "plumber"]),
     ("Gaming & Anime", ["gaming", "gamer", "anime", "manga", "video game", "controller"]),
-    ("Vintage & Retro", ["vintage", "retro", "80s", "90s", "70s", "classic", "old school"]),
+    ("Vintage & Retro", ["vintage", "retro", "80s", "90s", "70s", "classic", "old school", "gen x"]),
     ("Love & Relationships", ["love", "wife", "husband", "girlfriend", "boyfriend", "married", "habibi"]),
-    ("Funny & Sarcastic", ["funny", "sarcastic", "humor", "sarcasm", "joke", "late", "grillz", "glam"]),
+    ("Funny & Sarcastic", ["funny", "sarcastic", "humor", "sarcasm", "joke", "late", "grillz", "glam", "sorry", "can't", "tolerance", "cry but", "emotional damage", "roll for", "3 dollars", "no balance", "strokin", "forget what"]),
+    ("Quotes & Statements", ["women dont", "we didn't", "i support", "i want", "i have", "i like", "my ", "he who", "terrible things", "roses are red", "blood stains", "excuse my", "nice shirt", "good shirt", "limited edition", "limited edetion", "shirt of today", "train station", "when i", "if y", "reated", "otsd", "pbs is punk", "crazy hispanic", "black engineer", "connor storrie", "heated rivalry", "all caballeros", "alan", "don", "i don", "he wasn"]),
 ]
 
 def categorize(product):

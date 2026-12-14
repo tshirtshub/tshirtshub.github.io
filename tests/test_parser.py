@@ -1,13 +1,40 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from sync import parse_storefront_page
-from store_common import is_excluded, load_json
+from sync import merge_products, normalize_url, parse_pagination, parse_storefront_page, prune_absent
+from store_common import categorize, is_excluded, load_json, product_slug, slugify
+
+EXCLUSIONS = load_json("data/exclusions.json", {})
 
 FIXTURE = """
 <a href="/c/AbC123"><img src="https://cdn.example.com/a.jpg" alt="Funny Cat Shirt"></a><span>$21.99</span>
 <a href="https://viralstyle.com/nicolasanna/retro-sunset-tee"><img src="https://cdn.example.com/b.jpg" alt=""></a><span>$24.99</span>
 <a href="/c/Ov6Wp5"><img src="https://cdn.example.com/c.jpg" alt="Removed Shirt"></a><span>$21.99</span>
+"""
+
+CARDS = """
+<div class="card"><a href="/c/Card001/"><img data-src="//cdn.example.com/one.jpg" alt="Nurse Life &amp; Coffee"></a>
+<h3>Nurse Life</h3><span class="price">$19.99</span></div>
+<div class="card"><a href="/c/Card002"><img srcset="https://cdn.example.com/small.jpg 300w, https://cdn.example.com/big.jpg 900w" alt="Retro Gamer"></a>
+<span>$27.50</span></div>
+<div class="card"><a href="/c/Card001"><img src="https://cdn.example.com/dup.jpg" alt="Duplicate"></a><span>$99.99</span></div>
+<div class="card"><a href="/c/NoPrice1"><img src="https://cdn.example.com/np.jpg" alt="No Price Design"></a></div>
+<div class="card"><a href="/c/XraDm5"><img src="https://cdn.example.com/k.jpg" alt="Kill The Klan"></a><span>$39.99</span></div>
+<nav><a href="https://viralstyle.com/store/nicolasanna/Unique-T-Shirt-Designs-Collection/2">2</a>
+<a href="https://viralstyle.com/store/nicolasanna/Unique-T-Shirt-Designs-Collection/34">34</a></nav>
+"""
+
+JSONLD = """
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Product","name":"Graph Cat Tee","url":"https://viralstyle.com/c/Graph01/",
+ "image":[{"url":"https://cdn.example.com/graph.jpg"}],
+ "offers":[{"price":"22.99","priceCurrency":"USD","availability":"https://schema.org/InStock"}]},
+{"@type":"Product","name":"Ended Tee","url":"https://viralstyle.com/c/Ended01",
+ "offers":{"price":"21.99","availability":"https://schema.org/OutOfStock"}},
+{"@type":"ItemList","itemListElement":[{"@type":"ListItem","item":
+ {"@type":"Product","name":"Listed Dog Tee","url":"https://viralstyle.com/c/List001",
+  "image":"https://cdn.example.com/dog.jpg","offers":{"lowPrice":18.5,"priceCurrency":"USD"}}}]}
+]}</script>
 """
 
 class ParserTest(unittest.TestCase):
@@ -18,12 +45,92 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(rows[0]["price"], 21.99)
         self.assertEqual(rows[1]["title"], "Retro Sunset Tee")
 
+    def test_cards_duplicates_prices_images(self):
+        rows = parse_storefront_page(CARDS)
+        by_id = {r["id"]: r for r in rows}
+        self.assertEqual(by_id["Card001"]["image"], "https://cdn.example.com/one.jpg")
+        self.assertEqual(by_id["Card001"]["price"], 19.99)  # duplicate $99.99 ignored
+        self.assertEqual(by_id["Card002"]["image"], "https://cdn.example.com/big.jpg")
+        self.assertIsNone(by_id["NoPrice1"]["price"])
+        self.assertEqual(len([r for r in rows if r["id"] == "Card001"]), 1)
+
+    def test_jsonld_graph_and_ended_skipped(self):
+        rows = parse_storefront_page(JSONLD)
+        ids = {r["id"] for r in rows}
+        self.assertEqual(ids, {"Graph01", "List001"})
+        graph = [r for r in rows if r["id"] == "Graph01"][0]
+        self.assertEqual(graph["image"], "https://cdn.example.com/graph.jpg")
+        self.assertEqual(graph["price"], 22.99)
+
+    def test_prerendered_card_loading_alt_and_foreign_price(self):
+        html_doc = """<a href="/nicolasanna/ancestral-intelligence"><img data-src="https://cdn.example.com/x.jpg" alt="loading animation"><div>Ancestral Intelligence</div><div>Rs3,717.87</div></a>"""
+        rows = parse_storefront_page(html_doc)
+        self.assertEqual(rows[0]["title"], "Ancestral Intelligence")
+        self.assertIsNone(rows[0]["price"])  # never relabel a foreign-currency price as USD
+
+    def test_pagination(self):
+        self.assertEqual(parse_pagination(CARDS, "https://viralstyle.com/store/nicolasanna/Unique-T-Shirt-Designs-Collection"), [2, 34])
+
+    def test_normalize_url(self):
+        self.assertEqual(normalize_url("/c/AbC123/?utm=x"), "https://viralstyle.com/c/AbC123")
+        self.assertEqual(normalize_url("https://evil.example/c/AbC123"), "")
+        self.assertEqual(normalize_url("https://viralstyle.com/store/x/1"), "")
+
     def test_exclusions(self):
-        exclusions = load_json("data/exclusions.json", {})
         rows = parse_storefront_page(FIXTURE)
-        self.assertTrue(is_excluded(rows[2], exclusions))
-        self.assertTrue(is_excluded({"title": "Jesus Saves", "url": "https://viralstyle.com/c/XyZ999"}, exclusions))
-        self.assertFalse(is_excluded(rows[0], exclusions))
+        self.assertTrue(is_excluded(rows[2], EXCLUSIONS))
+        for title in ("Jesus Saves", "Beer Lover", "Weed Leaf", "Kill The Klan", "Pray More"):
+            self.assertTrue(is_excluded({"title": title, "url": "https://viralstyle.com/c/XyZ999"}, EXCLUSIONS), title)
+        for cid in ("Ov6Wp5", "e49nz2", "7E9RP7", "W2PywK", "k5GzZL", "XraDm5", "aOyXP4"):
+            self.assertTrue(is_excluded({"title": "Fine", "url": f"https://viralstyle.com/c/{cid}"}, EXCLUSIONS), cid)
+        self.assertFalse(is_excluded(rows[0], EXCLUSIONS))
+        self.assertFalse(is_excluded({"title": "Christmas Cat", "url": "https://viralstyle.com/c/XyZ998"}, EXCLUSIONS))
+
+class MergeTest(unittest.TestCase):
+    def test_merge_add_update_exclude(self):
+        existing = [{"id": "A1", "title": "Old", "url": "https://viralstyle.com/c/A1", "image": "",
+                     "price": 20.0, "source": "viralstyle-sync", "first_seen": "2026-01-01"}]
+        found = [
+            {"id": "A1", "title": "New Title", "url": "https://viralstyle.com/c/A1/", "image": "https://i/x.jpg", "price": 21.99},
+            {"id": "B2", "title": "Brand New", "url": "https://viralstyle.com/c/B2", "image": "", "price": None},
+            {"id": "Ov6Wp5", "title": "Removed", "url": "https://viralstyle.com/c/Ov6Wp5", "image": "", "price": 1},
+        ]
+        products, stats, seen = merge_products(existing, found, EXCLUSIONS, "2026-12-14")
+        self.assertEqual((stats["added"], stats["updated"], stats["excluded"]), (1, 1, 1))
+        self.assertEqual(len(products), 2)
+        a1 = [p for p in products if p["id"] == "A1"][0]
+        self.assertEqual(a1["title"], "New Title")
+        self.assertEqual(a1["first_seen"], "2026-01-01")
+
+    def test_empty_found_never_wipes(self):
+        existing = [{"id": "A1", "title": "Keep", "url": "https://viralstyle.com/c/A1", "source": "verified-seed"}]
+        products, stats, seen = merge_products(existing, [], EXCLUSIONS, "2026-12-14")
+        self.assertEqual(len(products), 1)
+
+    def test_prune_requires_two_absent_cycles_and_keeps_seed(self):
+        products = [
+            {"url": "https://viralstyle.com/c/A1", "source": "viralstyle-sync"},
+            {"url": "https://viralstyle.com/c/B2", "source": "verified-seed"},
+            {"url": "https://viralstyle.com/c/C3", "source": "viralstyle-sync"},
+        ]
+        kept, streak = prune_absent(products, {"https://viralstyle.com/c/C3"}, {})
+        self.assertEqual(len(kept), 3)
+        kept, streak = prune_absent(kept, {"https://viralstyle.com/c/C3"}, streak)
+        urls = {p["url"] for p in kept}
+        self.assertNotIn("https://viralstyle.com/c/A1", urls)
+        self.assertIn("https://viralstyle.com/c/B2", urls)
+
+class CommonTest(unittest.TestCase):
+    def test_slug_uniqueness(self):
+        taken = set()
+        a = product_slug({"title": "Funny Cat!", "url": "https://viralstyle.com/c/A1"}, taken)
+        b = product_slug({"title": "Funny Cat!", "url": "https://viralstyle.com/c/B2"}, taken)
+        self.assertNotEqual(a, b)
+        self.assertEqual(slugify("Café ☕ Tee"), "cafe-tee")
+
+    def test_categorize(self):
+        self.assertIn("K-Pop & Music", categorize({"title": "Lee Know Stamp Tee"}))
+        self.assertEqual(categorize({"title": "Plain Abstract Lines"}), ["Graphic Tees"])
 
 if __name__ == "__main__":
     unittest.main()

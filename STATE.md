@@ -1,54 +1,75 @@
 # STATE — T-shirts Hub storefront (resumable)
 
-Last updated: 2026-12-14 (build run 1)
+Last updated: 2026-12-14 (build run 2 — best local version pass)
 
 ## Done
-- [x] Project scaffolded at `files/tshirts-hub-store/` (GitHub-repo-ready).
-- [x] `scripts/sync.py`: incremental/resumable public-storefront sync,
-      12 pages/run, 1.5s delay, cursor in `data/sync-state.json`,
-      prune only after 2 complete absent cycles.
-- [x] `scripts/build.py`: static site generator (home, shop w/ search+sort,
-      categories, product pages, sitemap, robots, manifest, search index,
-      Product/Breadcrumb/WebSite JSON-LD, OG/Twitter meta, canonicals).
-- [x] `scripts/validate.py` + `tests/test_parser.py` (2 tests passing).
-- [x] `.github/workflows/sync-and-build.yml`: cron every 6h + manual;
-      tests → sync → build → validate → commit catalog → artifact →
-      optional Cloudflare Pages deploy when secrets exist.
+- [x] Project scaffolded at `files/tshirts-hub-store/` (GitHub-repo-ready),
+      local git commits per milestone.
+- [x] `scripts/sync.py`: incremental/resumable public-storefront sync via
+      prerendered HTML (`?_escaped_fragment_=`; normal SPA shell has no
+      products), up to 90 pages/run, 1.5s delay, 60s timeout, cursor in
+      `data/sync-state.json`. Fetch failure never wipes catalog and never
+      advances cursor; prune only after 2 complete absent cycles; atomic
+      JSON writes. Foreign-currency prices are never stored as USD.
+- [x] LIVE SYNC DONE 2026-12-14: collection has 7 pages; catalog now
+      **77 products** (70 with real ViralStyle mockup images, 6 with verified
+      USD prices, rest price-on-ViralStyle), 3 excluded during sync,
+      cycle_complete=true. This collection is a subset of the ~800 seller
+      campaigns — only campaigns in this public collection sync.
+- [x] `scripts/build.py`: static site — home, shop (search + category
+      filter + sort, aria-live count, empty state), 13 categories,
+      product pages (unique title/meta even for duplicate titles, canonical,
+      OG/Twitter, Product+Breadcrumb JSON-LD, related products), sitemap
+      with per-product lastmod, robots, manifest, search index, skip link,
+      focus styles, reduced-motion, eager hero images, mobile nav fix.
+      404 is noindex.
+- [x] `scripts/validate.py`: exclusions, duplicate URLs/titles/descriptions,
+      canonicals, JSON-LD parse, broken internal links, sitemap targets,
+      robots sitemap line, search-index count, buy links + schema.
+- [x] `tests/test_parser.py`: **12 tests passing** — cards, duplicates,
+      srcset/data-src images, missing/foreign prices, JSON-LD @graph +
+      out-of-stock skip, pagination, URL normalization, all excluded IDs
+      and blocked terms, merge add/update/exclude, empty-found never wipes,
+      prune rules, slug uniqueness, categorization.
+- [x] `.github/workflows/sync-and-build.yml`: **exactly once every
+      24 hours** — cron `17 3 * * *` (03:17 UTC ≈ 04:17 Morocco UTC+1;
+      03:17 during Ramadan UTC+0) + manual trigger. GitHub may delay
+      scheduled runs; configured cadence is 24h. No 6-hour schedule remains.
 - [x] Exclusions enforced: c/Ov6Wp5, c/e49nz2, c/7E9RP7, c/W2PywK,
       c/k5GzZL, Kill The Klan c/XraDm5 + c/aOyXP4, and
       Jesus/prophet/cross/religion/alcohol/weed terms by title/description.
-- [x] Seed catalog: 8 verified products (LK Know, Favorite Child, Grillz,
-      Always Late, Habibi Call Me Senator, LIMITED EDETION,
-      "are you okay…", CANADA'S ALREADY GREAT). LK uses the local verified
-      preview image; others show a branded placeholder until sync fills
-      real mockups.
-- [x] Build verified: 8 products, 4 categories, 16 sitemap URLs,
-      17 HTML files, 248K dist, 0 missing internal links, 0 excluded IDs,
-      local HTTP smoke test 200 for /, /shop/, product page, sitemap.
+- [x] Verified 2026-12-14: build 77 products / 13 categories / 95 sitemap
+      URLs / 96 HTML pages; validate OK (2,257 internal links, 0 broken,
+      0 excluded, 0 duplicate titles/descriptions); local HTTP 200 for /,
+      /shop/, /categories/, /about/, product page, sitemap, robots,
+      search-index; desktop + mobile screenshots reviewed (logo wrap and
+      lazy-image issues fixed).
 
 ## Blocker / not done yet
-- [ ] First LIVE catalog sync (~800 campaigns): the public storefront page
-      could not be fetched from this environment on 2026-12-14, so the
-      catalog is seed-only for now. The sync script is tested against a
-      fixture; the first GitHub Actions run (or any machine with normal
-      web access running `python3 scripts/sync.py`) imports the catalog
-      incrementally — page 1 first for newest, then backfill by cursor
-      across runs until a full cycle completes. Verify parser output on
-      that first run; if ViralStyle markup differs, adjust regexes in
-      `parse_storefront_page` (JSON-LD path is tried first).
 - [ ] Deployment: NOT deployed, NOT indexed. Needs Mohamed's free GitHub
       repo + free Cloudflare Pages project (steps in README.md), then
-      Search Console sitemap submission.
+      Search Console sitemap submission. First GitHub Actions run will
+      re-sync daily; if ViralStyle markup changes, parser tests/fixtures
+      show where to adjust (`parse_storefront_page`).
+- [ ] Prices: prerender localizes currency (Rs seen from this network), so
+      synced products have no stored price. Buy buttons still go to
+      ViralStyle where final USD price is confirmed. If a USD-priced
+      prerender becomes available, parser already stores $ prices.
 - [ ] `base_url` placeholder is https://tshirtshub.pages.dev — update in
       `config.json` if the Pages project name/domain differs.
+- [ ] Catalog scope: only the public collection (~72 campaigns) syncs, not
+      all ~800 seller campaigns. Adding more collections = add their URLs
+      to sync config later if Mohamed creates/uses them.
 
 ## Resume commands
 ```bash
 cd files/tshirts-hub-store
 python3 -m unittest discover -s tests -v
 python3 scripts/sync.py && python3 scripts/build.py && python3 scripts/validate.py
+python3 -m http.server 8765 --directory dist
 ```
 
 ## Rules preserved
 $0 only, no signups/spending by agent, no fake accounts, buy links go to
-ViralStyle, never share excluded campaigns, do not invent product facts.
+ViralStyle, never share excluded campaigns, do not invent product facts,
+sync exactly every 24 hours.

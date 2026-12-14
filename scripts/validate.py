@@ -1,40 +1,113 @@
 #!/usr/bin/env python3
-"""Validate catalog exclusions, generated pages, sitemap and buy links."""
+"""Validate catalog, generated pages, internal links, sitemap, schema, SEO uniqueness."""
 import json, re, sys
 from pathlib import Path
+from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from store_common import ROOT, is_excluded, load_json
 
 def main():
+    cfg = load_json("config.json", {})
+    base = cfg.get("base_url", "").rstrip("/")
     exclusions = load_json("data/exclusions.json", {})
     products = load_json("data/products.json", {"products": []})["products"]
-    errors = []
+    errors, warnings = [], []
+    seen_urls = set()
     for p in products:
         if is_excluded(p, exclusions):
             errors.append(f"excluded product present: {p['url']}")
         if not p.get("title") or not p.get("url", "").startswith("https://viralstyle.com/"):
             errors.append(f"bad product record: {p}")
+        if p.get("url") in seen_urls:
+            errors.append(f"duplicate product url: {p['url']}")
+        seen_urls.add(p.get("url"))
     dist = ROOT / "dist"
-    for name in ("index.html", "shop/index.html", "sitemap.xml", "robots.txt", "search-index.json"):
+    for name in ("index.html", "shop/index.html", "categories/index.html", "about/index.html",
+                 "404.html", "sitemap.xml", "robots.txt", "search-index.json", "manifest.webmanifest",
+                 "assets/style.css", "assets/app.js", "assets/favicon.svg"):
         if not (dist / name).exists():
             errors.append(f"missing dist/{name}")
+    html_files = sorted(dist.rglob("*.html")) if dist.exists() else []
     product_pages = list((dist / "products").glob("*/index.html")) if (dist / "products").exists() else []
     if len(product_pages) != len(products):
         errors.append(f"product pages {len(product_pages)} != products {len(products)}")
+    # Internal links + canonical + titles/descriptions uniqueness + schema parse
+    titles, descs = {}, {}
+    internal_links = 0
+    for page in html_files:
+        text = page.read_text(encoding="utf-8")
+        rel = "/" + str(page.relative_to(dist)).replace("index.html", "").replace("\\", "/")
+        title_m = re.search(r"<title>(.*?)</title>", text, re.S)
+        desc_m = re.search(r'<meta name="description" content="(.*?)"', text)
+        if not title_m or not desc_m:
+            errors.append(f"missing title/description: {rel}")
+        else:
+            for label, value, store in (("title", title_m.group(1), titles), ("description", desc_m.group(1), descs)):
+                if value in store and "404" not in rel:
+                    errors.append(f"duplicate {label}: {rel} and {store[value]}")
+                store[value] = rel
+            if len(desc_m.group(1)) > 170:
+                warnings.append(f"long meta description ({len(desc_m.group(1))}): {rel}")
+        canon_m = re.search(r'<link rel="canonical" href="(.*?)"', text)
+        expected = base + ("/404.html" if rel == "/404.html" else rel)
+        if not canon_m or canon_m.group(1) != expected:
+            errors.append(f"canonical mismatch {rel}: {canon_m.group(1) if canon_m else None} != {expected}")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                json.loads(block)
+            except Exception as e:
+                errors.append(f"invalid JSON-LD in {rel}: {e}")
+        for href in re.findall(r'(?:href|src)="(/[^"#]*)"', text):
+            internal_links += 1
+            target = urlsplit(href).path
+            fs = dist / target.lstrip("/")
+            if target.endswith("/"):
+                fs = fs / "index.html"
+            if not fs.exists():
+                errors.append(f"broken internal link {href} in {rel}")
+        for bad in exclusions.get("campaign_ids", []):
+            if f"/c/{bad}" in text:
+                errors.append(f"excluded id {bad} in {rel}")
+    # Sitemap targets exist
     sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8") if (dist / "sitemap.xml").exists() else ""
-    for bad in exclusions.get("campaign_ids", []):
-        if bad in sitemap:
-            errors.append(f"excluded id in sitemap: {bad}")
+    locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+    if len(locs) != len(set(locs)):
+        errors.append("duplicate sitemap URLs")
+    for loc in locs:
+        if not loc.startswith(base + "/"):
+            errors.append(f"sitemap URL outside base: {loc}")
+            continue
+        target = loc[len(base):]
+        fs = dist / target.lstrip("/")
+        if target.endswith("/"):
+            fs = fs / "index.html"
+        if not fs.exists():
+            errors.append(f"sitemap target missing: {loc}")
+    robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
+    if f"Sitemap: {base}/sitemap.xml" not in robots:
+        errors.append("robots.txt missing sitemap line")
+    # Search index matches catalog
+    if (dist / "search-index.json").exists():
+        index = json.loads((dist / "search-index.json").read_text(encoding="utf-8"))
+        if len(index) != len(products):
+            errors.append(f"search index {len(index)} != products {len(products)}")
     buy_links = 0
     for page in product_pages:
         text = page.read_text(encoding="utf-8")
         if "Buy this design on ViralStyle" not in text or "application/ld+json" not in text:
             errors.append(f"product page missing buy link/schema: {page}")
+        if '"@type": "Product"' not in text or '"@type": "BreadcrumbList"' not in text:
+            errors.append(f"product page missing Product/Breadcrumb schema: {page}")
         buy_links += text.count("Buy this design on ViralStyle")
-    print(f"products={len(products)} product_pages={len(product_pages)} buy_links={buy_links} sitemap_urls={sitemap.count('<loc>')}")
+    print(f"products={len(products)} html_pages={len(html_files)} product_pages={len(product_pages)} "
+          f"buy_links={buy_links} sitemap_urls={len(locs)} internal_links={internal_links} warnings={len(warnings)}")
+    for w in warnings:
+        print("WARN:", w)
     if errors:
-        print("\n".join("ERROR: " + e for e in errors)); return 1
-    print("VALIDATION OK"); return 0
+        print("\n".join("ERROR: " + e for e in errors[:50]))
+        return 1
+    print("VALIDATION OK")
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())
