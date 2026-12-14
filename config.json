@@ -8,7 +8,7 @@
     "request_delay_seconds": 1.0,
     "timeout_seconds": 60,
     "user_agent": "TshirtsHubStoreSync/1.0 (+https://mohamedfinagui.github.io/about/)",
-    "schedule_utc": "03:17 daily",
+    "schedule_utc": "hourly at minute 17",
     "known_batch_per_run": 60
   },
   "tagline": "Funny, viral and quote graphic tees",
