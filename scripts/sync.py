@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Gently sync public ViralStyle storefront products into data/products.json.
 
-Runs once every 24 hours from GitHub Actions. Resumable/incremental: each run
+Runs every hour from GitHub Actions. Resumable/incremental: each run
 re-checks page 1 (newest products) and continues backfill from
 data/sync-state.json. A fetch failure never deletes products and never
 advances the cursor past unfetched pages. Pruning requires two complete
 catalog cycles where a synced product was absent. Stdlib only.
 """
-import argparse, gzip, html, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, gzip, html, http.cookiejar, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -286,6 +286,61 @@ def public_token(cfg):
     data=payload.get("data") or {}
     return data.get("token") or data.get("jwt") or payload.get("jwt") or ""
 
+PINTEREST_BOARD_ID = "860820984966191853"
+PINTEREST_BOARD_URL = "https://www.pinterest.com/TshirtsHub212/t-shirts-hub/"
+
+def parse_pinterest_pins(pins):
+    """ViralStyle campaign candidates from public Pinterest board pin links."""
+    out, seen = [], set()
+    for pin in pins or []:
+        url = normalize_url(html.unescape(str((pin or {}).get("link") or "")).split("?")[0])
+        if not url or url in seen:
+            continue
+        m = re.search(r"viralstyle\.com/c/([A-Za-z0-9]{6})$", url)
+        if m:
+            seen.add(url); out.append(("id", m.group(1))); continue
+        m = re.search(r"viralstyle\.com/nicolasanna/([a-z0-9-]+)$", url)
+        if m:
+            seen.add(url); out.append(("slug", m.group(1)))
+    return out
+
+def discover_pinterest_candidates(cfg, delay):
+    """Page the public board feed (gated=false exposes destination links).
+
+    The 951-pin board is the discovery index for campaigns that are not in
+    the small public ViralStyle collection. Gentle: <=12 requests/run.
+    """
+    ua = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+    jar = http.cookiejar.CookieJar()
+    opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
+    timeout = cfg["sync"]["timeout_seconds"]
+    page = opener.open(urllib.request.Request(PINTEREST_BOARD_URL, headers={"User-Agent": ua}), timeout=timeout).read().decode("utf-8", "replace")
+    app = re.search(r'"appVersion":\s*"([^"]+)"', page).group(1)
+    csrf = next(c.value for c in jar if c.name == "csrftoken")
+    bookmark, pins = "", []
+    for _ in range(12):
+        options = {"add_vase": True, "board_id": PINTEREST_BOARD_ID,
+                   "field_set_key": "react_grid_pin", "filter_section_pins": True,
+                   "gated": False, "is_react": True, "page_size": 100,
+                   "prepend": False, "redux_normalize_feed": True,
+                   "bookmarks": [bookmark]}
+        params = {"source_url": "/TshirtsHub212/t-shirts-hub/",
+                  "data": json.dumps({"options": options, "context": {}})}
+        url = "https://www.pinterest.com/resource/BoardFeedResource/get/?" + urllib.parse.urlencode(params)
+        headers = {"User-Agent": ua, "Accept": "application/json", "x-csrftoken": csrf,
+                   "x-app-version": app, "x-requested-with": "XMLHttpRequest",
+                   "x-pinterest-pws-handler": "www/[username]/[slug].js",
+                   "Referer": PINTEREST_BOARD_URL}
+        payload = json.loads(opener.open(urllib.request.Request(url, headers=headers), timeout=timeout).read())
+        data = (payload.get("resource_response") or {}).get("data") or []
+        pins.extend(data)
+        bookmark = ((payload.get("resource") or {}).get("options", {}).get("bookmarks") or [""])[0]
+        if not data or bookmark == "-end-":
+            break
+        time.sleep(delay)
+    return parse_pinterest_pins(pins), len(pins)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-pages", type=int, default=None)
@@ -344,9 +399,18 @@ def main():
             seen_cycle |= seen
             for k in totals: totals[k] += stats[k]
             time.sleep(delay)
-    # 3) Verify known campaigns from Mohamed's records, rotating daily.
+    # 3) Verify known campaigns from Mohamed's records, rotating hourly.
     #    Each candidate must resolve to an ONLINE nicolasanna campaign.
     candidates = [("slug", x) for x in known.get("slugs", [])] + [("id", x) for x in known.get("campaign_ids", [])]
+    try:
+        pin_candidates, pin_count = discover_pinterest_candidates(cfg, delay)
+        print(f"pinterest board: {pin_count} pins, {len(pin_candidates)} unique ViralStyle destinations")
+        seen_candidates = set(candidates)
+        candidates = pin_candidates + [c for c in candidates if c not in set(pin_candidates)]
+        state["pinterest_pins_last_run"] = pin_count
+        state["pinterest_candidates_last_run"] = len(pin_candidates)
+    except Exception as e:
+        print(f"pinterest discovery failed ({e}); using known candidates only")
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 60)))
     cursor = int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0
     batch = [candidates[(cursor + i) % len(candidates)] for i in range(min(batch_size, len(candidates)))] if candidates else []

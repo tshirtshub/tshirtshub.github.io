@@ -9,6 +9,7 @@ from store_common import ROOT, is_excluded, load_json
 def main():
     cfg = load_json("config.json", {})
     base = cfg.get("base_url", "").rstrip("/")
+    pin_url = cfg.get("pinterest_url", "")
     exclusions = load_json("data/exclusions.json", {})
     products = load_json("data/products.json", {"products": []})["products"]
     errors, warnings = [], []
@@ -48,10 +49,33 @@ def main():
                 store[value] = rel
             if len(desc_m.group(1)) > 170:
                 warnings.append(f"long meta description ({len(desc_m.group(1))}): {rel}")
+            if len(desc_m.group(1)) < 50:
+                warnings.append(f"short meta description ({len(desc_m.group(1))}): {rel}")
         canon_m = re.search(r'<link rel="canonical" href="(.*?)"', text)
-        expected = base + ("/404.html" if rel == "/404.html" else rel)
-        if not canon_m or canon_m.group(1) != expected:
-            errors.append(f"canonical mismatch {rel}: {canon_m.group(1) if canon_m else None} != {expected}")
+        if rel == "/404.html":
+            if canon_m:
+                errors.append("404 page must not declare a canonical")
+            if 'name="robots" content="noindex' not in text:
+                errors.append("404 page must be noindex")
+        elif not canon_m or canon_m.group(1) != base + rel:
+            errors.append(f"canonical mismatch {rel}: {canon_m.group(1) if canon_m else None} != {base + rel}")
+        if text.count("<h1") != 1:
+            errors.append(f"expected exactly one h1 in {rel}, found {text.count('<h1')}")
+        for img in re.findall(r"<img\b[^>]*>", text):
+            if 'alt="' not in img:
+                errors.append(f"img without alt in {rel}: {img[:80]}")
+            if 'width="' not in img or 'height="' not in img:
+                errors.append(f"img without dimensions (layout shift) in {rel}: {img[:80]}")
+        for tag in ('property="og:title"', 'property="og:description"', 'property="og:url"',
+                    'name="twitter:card"', 'rel="preconnect" href="https://assets.viralstyle.com"'):
+            if tag not in text:
+                errors.append(f"missing {tag} in {rel}")
+        if "{''.join" in text or "every 24 hours" in text or "synced daily" in text:
+            errors.append(f"stale/template-leak copy in {rel}")
+        if pin_url and "pinterest.com" in text and pin_url not in text:
+            errors.append(f"Pinterest link is not the configured Created URL in {rel}")
+        if 'href="https://www.pinterest.com/TshirtsHub212/"' in text:
+            errors.append(f"Pinterest link points at profile root, not Created tab, in {rel}")
         for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
             try:
                 json.loads(block)
@@ -83,6 +107,9 @@ def main():
             fs = fs / "index.html"
         if not fs.exists():
             errors.append(f"sitemap target missing: {loc}")
+    for lm in re.findall(r"<lastmod>(.*?)</lastmod>", sitemap):
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
+            errors.append(f"bad sitemap lastmod: {lm}")
     robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
     if f"Sitemap: {base}/sitemap.xml" not in robots:
         errors.append("robots.txt missing sitemap line")
@@ -91,10 +118,23 @@ def main():
         index = json.loads((dist / "search-index.json").read_text(encoding="utf-8"))
         if len(index) != len(products):
             errors.append(f"search index {len(index)} != products {len(products)}")
+        if {r.get("url") for r in index} != {p.get("url") for p in products}:
+            errors.append("search index URLs do not match catalog URLs")
+        for r in index:
+            if not r.get("path", "").startswith("/products/") or not r.get("categories"):
+                errors.append(f"search index record missing path/categories: {r.get('title')}")
+                break
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", "https://www.pinterest.com/TshirtsHub212/", "Shop by category", "Featured designs"):
+    for needle in ("Enter Shop", pin_url, "Shop by category", "Featured designs", "Created on Pinterest",
+                   "updated hourly", 'role="dialog"', 'id="enter-shop"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
+    shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
+    for needle in ('id="search"', 'id="category"', 'id="sort"', 'id="count"', 'aria-live="polite"'):
+        if needle not in shop:
+            errors.append(f"shop page missing {needle}")
+    if shop.count("<option") < 5:
+        errors.append("shop category filter has too few options (template leak?)")
     buy_links = 0
     for page in product_pages:
         text = page.read_text(encoding="utf-8")
@@ -102,6 +142,11 @@ def main():
             errors.append(f"product page missing buy link/schema: {page}")
         if '"@type": "Product"' not in text or '"@type": "BreadcrumbList"' not in text:
             errors.append(f"product page missing Product/Breadcrumb schema: {page}")
+        if 'property="og:type" content="product"' not in text:
+            errors.append(f"product page missing og:type=product: {page}")
+        buy = re.search(r'<a class="btn" href="(https://viralstyle\.com/[^"]+)" rel="nofollow sponsored noopener" target="_blank">Buy this design', text)
+        if not buy:
+            errors.append(f"product page buy link missing/unsafe rel: {page}")
         buy_links += text.count("Buy this design on ViralStyle")
     print(f"products={len(products)} html_pages={len(html_files)} product_pages={len(product_pages)} "
           f"buy_links={buy_links} sitemap_urls={len(locs)} internal_links={internal_links} warnings={len(warnings)}")

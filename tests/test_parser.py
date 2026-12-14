@@ -1,7 +1,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from sync import merge_products, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_storefront_page, prune_absent, slug_from_campaign_html
+from sync import merge_products, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, is_excluded, load_json, product_slug, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -151,6 +151,13 @@ class ApiTest(unittest.TestCase):
         payload["data"]["status"]="ENDED";self.assertIsNone(parse_campaign_api(payload))
         payload["data"]["status"]="ONLINE";payload["data"]["url"]="/other/tee"
         self.assertIsNone(parse_campaign_api(payload))
+
+    def test_pinterest_pins_candidates(self):
+        pins=[{"link":"https://viralstyle.com/c/54VEeD?utm_source=Pinterest&amp;utm_medium=organic"},
+              {"link":"https://viralstyle.com/nicolasanna/habibi-tee?utm_source=Pinterest"},
+              {"link":"https://viralstyle.com/c/54VEeD"},
+              {"link":"https://example.com/c/54VEeD"}]
+        self.assertEqual(parse_pinterest_pins(pins),[("id","54VEeD"),("slug","habibi-tee")])
 
     def test_slug_from_campaign_html(self):
         self.assertEqual(slug_from_campaign_html('<a href="/nicolasanna/habibi-tee">x</a>'),"habibi-tee")

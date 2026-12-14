@@ -32,7 +32,7 @@ def campaign_id(url):
 def is_excluded(product, exclusions):
     url = (product.get("url") or "").lower()
     text = f"{product.get('title','')} {product.get('description','')}".lower()
-    if campaign_id(product.get("url", "")) in set(exclusions.get("campaign_ids", [])):
+    if campaign_id(product.get("url", "")) in set(exclusions.get("campaign_ids", [])) or product.get("alt_id") in set(exclusions.get("campaign_ids", [])):
         return True
     if any(frag in url or frag in text for frag in exclusions.get("url_fragments", [])):
         return True

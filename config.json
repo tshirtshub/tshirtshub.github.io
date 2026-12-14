@@ -5,11 +5,11 @@
   "pinterest_url": "https://www.pinterest.com/TshirtsHub212/_created/",
   "sync": {
     "max_pages_per_run": 90,
-    "request_delay_seconds": 1.0,
+    "request_delay_seconds": 0.4,
     "timeout_seconds": 60,
     "user_agent": "TshirtsHubStoreSync/1.0 (+https://tshirtshub.github.io/about/)",
     "schedule_utc": "hourly at minute 17",
-    "known_batch_per_run": 60
+    "known_batch_per_run": 180
   },
   "tagline": "Funny, viral and quote graphic tees",
   "viralstyle_store_url": "https://viralstyle.com/store/nicolasanna/Unique-T-Shirt-Designs-Collection"

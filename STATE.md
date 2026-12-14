@@ -100,3 +100,54 @@ sync exactly every 24 hours.
   QA 390/768/1440 (external mockup images do not load in headless QA, boxes
   verified aligned). 15 tests pass; build 184 products/12 categories;
   validate OK, 0 warnings.
+
+## Polish pass 2026-12-14 (supersedes daily/base_url notes above)
+- Live base is https://tshirtshub.github.io; Pinterest buttons link to the
+  Created tab https://www.pinterest.com/TshirtsHub212/_created/ and are
+  labelled "Created on Pinterest" (header keeps short "Pinterest").
+- Sync cadence is HOURLY at minute 17 UTC (workflow cron `17 * * * *`);
+  all site copy says "updated hourly" — validate.py now fails on stale
+  "every 24 hours"/"synced daily" copy.
+- BUG FIXED: shop category filter rendered literal Python (missing f-string)
+  so no category options existed; options now populate and validate/tests
+  guard it.
+- Mobile header is two rows (logo + Pinterest, then Shop/Categories/About
+  spread full width, aria-current highlighted) — About no longer hidden.
+  Nav links vertically centred at all widths.
+- Cards strictly even: single-line ellipsis category, fixed 2-line title,
+  nowrap buy button, equal row heights verified at 390/768/1440.
+- Splash: equal-height tiles, Tab focus trap, Esc close, scroll lock,
+  lazy images so returning visitors do not download them.
+- Search: debounced multi-word accent-folded match over
+  title/category/description, pagination hides while filtering and the
+  original grid/count restore on clear; fetch failure keeps server grid.
+- SEO/schema: og:type=product + price meta, Twitter title/desc/image,
+  Organization/WebSite @graph (sameAs Pinterest Created + ViralStyle store),
+  CollectionPage/ItemList on shop/category page 1, Product offers gain
+  availability/condition, rel prev/next on paginated listings, 404 is
+  noindex with NO canonical, sitemap lastmod = catalog freshness (no hourly
+  build-date churn), meta descriptions never truncate mid-phrase.
+- Performance: homepage images 59 -> ~43 (top-8 category tiles, Latest 12
+  deduplicated vs Featured/Trending), one fetchpriority=high, preconnect to
+  assets.viralstyle.com, alt/dimensions on every img enforced by validate.
+- About/404/footer rebuilt: prose measure, steps, Created banner, 3-column
+  footer with bottom bar; 404 has search + category chips.
+- tests/test_build.py added (10 tests: URLs, pin button, card escaping/buy
+  rel, layout canonical/og/aria-current, pagination, CSS/JS hooks).
+- QA 2026-12-14: headless Chromium screenshots + DOM metrics at 390/768/1440
+  for home (+splash), shop, categories, category, product, about, 404 —
+  zero horizontal overflow, even card rows, splash trap/Esc verified,
+  search/filter/sort/?q verified live. External mockup images blocked in QA;
+  boxes/alignment verified, alt text readable as fallback.
+- NOT committed/pushed/deployed in this pass — parent integrates the
+  Pinterest-discovery catalog expansion, then commits/pushes/deploys once.
+  Untouched in this pass: data/products.json, data/known-campaigns.json,
+  scripts/sync.py, config.json (already correct), workflow.
+
+## All-products expansion — 2026-12-14
+
+- Pinterest board destinations are now discovered hourly from the public board feed (board 860820984966191853) and merged with `data/known-campaigns.json` (531 campaign IDs + 328 slugs = 859 candidates from Pinterest, local records, public collection, and search).
+- Full verification run 2026-12-14: collection API 72 products (total_results=75); Pinterest feed 860 pins / 625 unique ViralStyle destinations; before=184, verified_known=777, rejected_known=82, added=337, excluded=23, **total=521 products**, all with image + USD price. Build 521 products / 13 categories / 554 sitemap URLs; validate OK, 0 warnings; 26 tests pass.
+- Why not 822: the seller dashboard total includes ended, excluded, and duplicate campaigns. Public routes checked: collection API caps at its 75-campaign collection; no public seller/all-campaigns endpoint (404/422); marketplace has no seller filter (creator filters HTTP 500) and sampled searches returned 0 nicolasanna hits; no usable sitemap. Remaining undiscovered campaigns are those never pinned/recorded publicly.
+- Smallest user step to close the gap: add all campaigns to a public ViralStyle collection, or paste/export campaign URLs from the signed-in seller dashboard into `data/known-campaigns.json`; hourly sync then verifies owner + ONLINE and publishes automatically.
+- Hourly sync verifies a rotating batch of 180 candidates plus fresh Pinterest destinations and the collection API.
