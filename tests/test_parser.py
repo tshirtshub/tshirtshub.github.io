@@ -8,7 +8,7 @@ from store_common import categorize, content_blocked, is_excluded, load_json, pr
 EXCLUSIONS = load_json("data/exclusions.json", {})
 
 FIXTURE = """
-<a href="/c/AbC123"><img src="https://cdn.example.com/a.jpg" alt="Funny Cat Shirt"></a><span>$21.99</span>
+<a href="/c/ZzTest1"><img src="https://cdn.example.com/a.jpg" alt="Funny Cat Shirt"></a><span>$21.99</span>
 <a href="https://viralstyle.com/nicolasanna/retro-sunset-tee"><img src="https://cdn.example.com/b.jpg" alt=""></a><span>$24.99</span>
 <a href="/c/Ov6Wp5"><img src="https://cdn.example.com/c.jpg" alt="Removed Shirt"></a><span>$21.99</span>
 """
@@ -73,21 +73,21 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(parse_pagination(CARDS, "https://viralstyle.com/store/nicolasanna/Unique-T-Shirt-Designs-Collection"), [2, 34])
 
     def test_normalize_url(self):
-        self.assertEqual(normalize_url("/c/AbC123/?utm=x"), "https://viralstyle.com/c/AbC123")
-        self.assertEqual(normalize_url("https://evil.example/c/AbC123"), "")
+        self.assertEqual(normalize_url("/c/ZzTest1/?utm=x"), "https://viralstyle.com/c/ZzTest1")
+        self.assertEqual(normalize_url("https://evil.example/c/ZzTest1"), "")
         self.assertEqual(normalize_url("https://viralstyle.com/store/x/1"), "")
 
     def test_exclusions(self):
         rows = parse_storefront_page(FIXTURE)
         self.assertTrue(is_excluded(rows[2], EXCLUSIONS))
         for title in ("Jesus Saves", "Kill The Klan", "Pray More", "Christmas Cat", "Gay Pride"):
-            self.assertTrue(is_excluded({"title": title, "url": "https://viralstyle.com/c/XyZ999"}, EXCLUSIONS), title)
+            self.assertTrue(is_excluded({"title": title, "url": "https://viralstyle.com/c/ZzTest9"}, EXCLUSIONS), title)
         for cid in ("Ov6Wp5", "e49nz2", "7E9RP7", "W2PywK", "k5GzZL", "XraDm5", "aOyXP4",
                     "1ayn0w", "PKxWre", "vZX3la", "VKEoRW"):
             self.assertTrue(is_excluded({"title": "Fine", "url": f"https://viralstyle.com/c/{cid}"}, EXCLUSIONS), cid)
         self.assertFalse(is_excluded(rows[0], EXCLUSIONS))
-        self.assertFalse(is_excluded({"title": "Beer Lover", "url": "https://viralstyle.com/c/XyZ998"}, EXCLUSIONS))
-        self.assertFalse(is_excluded({"title": "Weed Leaf", "url": "https://viralstyle.com/c/XyZ997"}, EXCLUSIONS))
+        self.assertFalse(is_excluded({"title": "Beer Lover", "url": "https://viralstyle.com/c/ZzTest8"}, EXCLUSIONS))
+        self.assertFalse(is_excluded({"title": "Weed Leaf", "url": "https://viralstyle.com/c/ZzTest7"}, EXCLUSIONS))
 
 class MergeTest(unittest.TestCase):
     def test_merge_add_update_exclude(self):
@@ -158,7 +158,7 @@ class ApiTest(unittest.TestCase):
 
     def test_campaign_api_mug_and_cap_variants(self):
         payload={"data":{"status":"ONLINE","name":"Design","url":"/nicolasanna/design",
-            "alternate_url":"/c/AbC123","description":"","products":[
+            "alternate_url":"/c/ZzTest1","description":"","products":[
             {"name":"Unisex Cotton Tee","product_group":"Apparel","selling_price":21.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/tee.jpg"}]},
             {"name":"White Coffee Mug","product_group":"Drinkware","selling_price":14.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/mug.jpg"}]},
             {"name":"Curved Bill Hat","product_group":"Hats","selling_price":25.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/cap.jpg"}]}]}}
