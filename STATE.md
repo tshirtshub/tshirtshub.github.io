@@ -313,3 +313,16 @@ sync exactly every 24 hours.
 - Gaps: sitemap not yet submitted to Search Console; catalog 500 of 822
   dashboard campaigns (undiscovered set needs dashboard URL export or
   public collection); Caps & Hats 0 publishable; Holidays theme thin.
+
+## Sync schedule fix — 2026-12-15 ~15:45 UTC
+- GitHub schedule finally fired on its own: run 49565789653, event
+  `schedule`, created 14:40:23 UTC, success, committed catalog sync
+  1a40b48 (500 products). Earlier :17 slots were dropped/delayed by
+  GitHub (new repo/workflow registration lag), not a config error:
+  default branch master, workflow on master, Actions enabled, workflow
+  active, cron syntax valid.
+- Added backup cron `47 * * * *` in the same workflow (no external
+  service/account/token): a dropped :17 slot is caught 30 min later.
+  Incremental sync ~1 min, concurrency group prevents overlap.
+- Proven: schedule event fires and succeeds. Waiting: confirm both
+  :17 and :47 slots fire over the next hours; GitHub may still delay.

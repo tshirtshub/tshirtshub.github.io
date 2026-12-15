@@ -2,7 +2,8 @@ name: Sync ViralStyle catalog and build storefront
 
 on:
   schedule:
-    - cron: "17 * * * *"   # hourly at minute 17 UTC (re-registered 2026-12-15; GitHub may delay scheduled runs)
+    - cron: "17 * * * *"   # hourly at minute 17 UTC (GitHub may delay scheduled runs)
+    - cron: "47 * * * *"   # backup slot 30 min later: GitHub dropped/delayed early slots on 2026-12-15, so a missed :17 is caught at :47 instead of waiting a full hour. Sync is incremental (~1 min) and concurrency prevents overlap.
   workflow_dispatch:
 
 permissions:
