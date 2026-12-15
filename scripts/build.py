@@ -77,13 +77,22 @@ section{padding:40px 0}
 .section-head h2{margin:0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;margin:24px 0 8px;align-items:end}
-.toolbar label{display:grid;gap:6px;font-weight:800;font-size:.86rem;color:var(--muted)}
-.toolbar .reset{min-height:48px}
+.toolbar{display:grid;gap:14px;margin:24px 0 8px;padding:20px;background:linear-gradient(180deg,rgba(26,33,50,.96),rgba(17,22,36,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.filter-row{display:grid;grid-template-columns:132px minmax(0,1fr);gap:12px;align-items:start}
+.filter-label{font-weight:900;color:var(--text);padding-top:9px}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.filter-chip{flex:0 0 auto;scroll-snap-align:start;display:inline-flex;align-items:center;gap:7px;min-height:42px;border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:var(--panel);color:var(--muted);font:inherit;font-weight:800;cursor:pointer;transition:transform .16s,background .16s,color .16s,border-color .16s,box-shadow .16s}
+.filter-chip small{color:inherit;opacity:.72;font-size:.78rem}
+.filter-chip:hover{transform:translateY(-2px);color:var(--text);border-color:var(--accent)}
+.filter-chip:focus-visible,.toolbar .reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.filter-chip.active{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#171300;box-shadow:0 10px 24px rgba(255,92,57,.28)}
+.filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.toolbar .reset{min-height:44px}
 .load-more{display:flex;justify-content:center;padding:20px 0 8px}
 .load-more[hidden]{display:none}
-.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px;font-weight:700}
-#count{margin:8px 0 0;min-height:1.55em;font-weight:700}
+#count{margin:0;min-height:1.55em;font-weight:800;color:var(--text)}
+.grid.filtering .card{animation:card-in .34s ease both;animation-delay:calc(var(--i,0)*18ms)}
+@keyframes card-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .chip{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);font-weight:700;font-size:.92rem}
 .chip:hover{color:var(--text);border-color:var(--accent)}
@@ -166,9 +175,7 @@ html{scroll-padding-top:132px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 section{padding:28px 0}
-.toolbar{grid-template-columns:minmax(0,1fr)}
-.toolbar .reset{width:100%}
-.toolbar select{width:100%}
+.toolbar{padding:16px}.filter-row{grid-template-columns:minmax(0,1fr);gap:4px}.filter-label{padding-top:0}.filter-actions{align-items:stretch;flex-direction:column}.toolbar .reset{width:100%}
 .card .body{padding:12px;gap:6px}
 .card .buy{font-size:.86rem;padding:11px 6px}
 .cat{font-size:.68rem;letter-spacing:.03em}
@@ -224,26 +231,26 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
-const sort=document.querySelector('#sort'),priceSel=document.querySelector('#price'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
+const state={category:'',price:'',type:'',sort:'new'},
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
 function card(p){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
-const typeSelEl=document.querySelector('#product-type');const wanted=typeSelEl?typeSelEl.value:'';if(wanted&&types.includes(wanted))types.sort((a,b)=>(a===wanted?-1:b===wanted?1:0));const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
+const wanted=state.type;if(wanted&&types.includes(wanted))types.sort((a,b)=>(a===wanted?-1:b===wanted?1:0));const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
 const media=`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
 const ended=p.status&&p.status!=='ONLINE';
-return `<article class="card"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(types.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
+return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(types.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
 let filteredRows=[],shownCount=48;
-function renderFiltered(){grid.innerHTML=filteredRows.slice(0,shownCount).map(card).join('')||
-'<div class="note"><strong>No designs match.</strong><br>Use Reset filters to see every design again.</div>';
+function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering');void grid.offsetWidth;grid.classList.add('filtering');grid.innerHTML=filteredRows.slice(0,shownCount).map(card).join('')||
+'<div class="note"><strong>No designs match.</strong><br>Use Clear all filters to see every design again.</div>';
 if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
 if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
 function apply(){if(!grid||!catalog.length)return;
-const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new',priceVal=priceSel?priceSel.value:'';
+const catVal=state.category,typeVal=state.type,sortVal=state.sort,priceVal=state.price;
 if(!catVal&&!typeVal&&!priceVal&&sortVal==='new'){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
 filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal))&&(!priceVal||(p.price&&p.price>=Number(priceVal.split('-')[0])&&p.price<=Number(priceVal.split('-')[1]))));
@@ -252,11 +259,10 @@ if(sortVal==='price-high')filteredRows=[...filteredRows].sort((a,b)=>(b.price??-
 if(sortVal==='title')filteredRows=[...filteredRows].sort((a,b)=>a.title.localeCompare(b.title));
 shownCount=48;renderFiltered();}
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
-if(resetBtn)resetBtn.addEventListener('click',()=>{if(cat)cat.value='';if(typeSel)typeSel.value='';if(sort)sort.value='new';if(priceSel)priceSel.value='';apply();});
-if(sort)sort.addEventListener('change',apply);
-if(priceSel)priceSel.addEventListener('change',apply);
-if(cat)cat.addEventListener('change',apply);
-if(typeSel)typeSel.addEventListener('change',apply);
+function syncChips(){document.querySelectorAll('.filter-chip').forEach(chip=>{const active=state[chip.dataset.group]===chip.dataset.value;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active?'true':'false');});}
+document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{const group=chip.dataset.group;state[group]=state[group]===chip.dataset.value&&group!=='sort'?'':chip.dataset.value;if(group==='sort'&&!state.sort)state.sort='new';syncChips();apply();}));
+if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.price='';state.type='';state.sort='new';syncChips();apply();});
+syncChips();
 """
 
 def esc(x): return html.escape(str(x or ""), quote=True)
@@ -355,16 +361,25 @@ def pagination(base_path, page, total_pages):
     return '<nav class="pagination" id="pagination" aria-label="Pages">' + "".join(links) + "</nav>"
 
 def catalog_toolbar(products, categories, types, catalog, total_pages):
-    options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
-    type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
-    catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
-    return f"""<div class="toolbar"><label>Categories<select id="category"><option value="">All categories</option>{options}</select></label>
-<label>Prices<select id="price"><option value="">All prices</option><option value="0-20">Under $20</option><option value="20-25">$20–$25</option><option value="25-35">$25–$35</option><option value="35-999">$35+</option></select></label>
-<label>Design type<select id="product-type"><option value="">All design types</option>{type_options}</select></label>
-<label>Sort by<select id="sort"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
-<option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></label>
-<button class="btn secondary reset" id="reset-filters" type="button">Reset filters</button></div>
-<p id="count" class="muted" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total_pages}</p>
+    catalog = catalog or []
+    def count_for(group, value):
+        if not value: return len(catalog)
+        if group == "category": return sum(value in x.get("categories", []) for x in catalog)
+        if group == "type": return sum(value in product_types(x) for x in catalog)
+        lo, hi = map(float, value.split("-"))
+        return sum(bool(x.get("price")) and lo <= float(x["price"]) <= hi for x in catalog)
+    def chips(group, items):
+        return "".join(
+            f'<button class="filter-chip{" active" if not value or (group=="sort" and value=="new") else ""}" type="button" data-group="{group}" data-value="{esc(value)}" aria-pressed="{"true" if not value or (group=="sort" and value=="new") else "false"}">{esc(label)}' +
+            (f'<small>{count_for(group, value)}</small>' if group != "sort" else "") + '</button>'
+            for label, value in items)
+    catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in catalog], ensure_ascii=False).replace("</", "<\\/")
+    return f"""<div class="toolbar" aria-label="Design filters">
+<div class="filter-row"><span class="filter-label">Categories</span><div class="filter-chips" id="category" role="group" aria-label="Categories">{chips("category", [("All categories", "")] + [(c, c) for c in (categories or [])])}</div></div>
+<div class="filter-row"><span class="filter-label">Prices</span><div class="filter-chips" id="price" role="group" aria-label="Prices">{chips("price", [("All prices", ""), ("Under $20", "0-20"), ("$20–$25", "20-25"), ("$25–$35", "25-35"), ("$35+", "35-999")])}</div></div>
+<div class="filter-row"><span class="filter-label">Design type</span><div class="filter-chips" id="product-type" role="group" aria-label="Design type">{chips("type", [("All design types", "")] + [(t, t) for t in (types or [])])}</div></div>
+<div class="filter-row"><span class="filter-label">Sort by</span><div class="filter-chips" id="sort" role="group" aria-label="Sort by">{chips("sort", [("Newest first", "new"), ("Price: low to high", "price-low"), ("Price: high to low", "price-high"), ("Title A–Z", "title")])}</div></div>
+<div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total_pages}</p><button class="btn secondary reset" id="reset-filters" type="button">Clear all filters</button></div></div>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
 
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type=""):

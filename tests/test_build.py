@@ -87,7 +87,7 @@ class RenderTest(unittest.TestCase):
 
     def test_js_splash_trap_and_filters_no_search(self):
         for needle in ("tshirtsHubEntered", "Escape", "'Tab'", "originalGrid",
-                       "catalog-data", "product-type"):
+                       "catalog-data", "filter-chip"):
             self.assertIn(needle, build.JS)
         for bad in ("search-index.json", "#search", "SearchAction"):
             self.assertNotIn(bad, build.JS)
@@ -127,7 +127,7 @@ class RedesignTest(unittest.TestCase):
                    "product_type":"Hoodies","product_types":["Hoodies"],"status":"ONLINE",
                    "images":{"Hoodies":"https://i/h.jpg"}}]
         html=build.catalog_toolbar(products,["Funny & Quotes"],["Hoodies","Mugs"],products,1)
-        for needle in ('id="product-type"','value="Hoodies"','value="Mugs"','id="category"',
+        for needle in ('id="product-type"','data-value="Hoodies"','data-value="Mugs"','id="category"',
                        'id="catalog-data"','Showing 1 of 1 designs'):
             self.assertIn(needle,html)
 
