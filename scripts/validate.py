@@ -140,7 +140,7 @@ def main():
             if bad in text:
                 errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", pin_url, "1 · Product type", "2 · Design theme", "3 · Price", "All designs", "My Pins",
+    for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Price", "Welcome to", "All designs", "My Pins",
                    "updated hourly", 'role="dialog"', 'id="enter-shop"', 'id="catalog-data"',
                    'id="product-type"', 'id="category"', 'id="load-more"', f"of {len(products)} designs"):
         if needle not in home:
@@ -157,7 +157,7 @@ def main():
             errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
     for needle in ('id="product-type"', 'id="category"', 'id="price"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
-                   'id="reset-filters"', 'id="load-more"', 'Clear all filters', 'Load more designs', 'of '):
+                   'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs', 'of '):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
@@ -165,7 +165,7 @@ def main():
         errors.append("shop type filter does not filter by available product_types")
     if "no-image" in app_js or any("no-image" in page.read_text(encoding="utf-8") for page in html_files):
         errors.append("placeholder no-image card present (final rules require real images)")
-    if shop.count("filter-chip") < 5:
+    if shop.count("<option") < 5 or "filter-chip" in shop:
         errors.append("shop category filter has too few options (template leak?)")
     buy_links = 0
     for page in product_pages:
