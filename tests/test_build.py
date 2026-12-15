@@ -82,12 +82,12 @@ class RenderTest(unittest.TestCase):
     def test_css_mobile_nav_and_card_consistency_hooks(self):
         for needle in ("@media(max-width:640px)", ".nav nav{order:3",
                        "text-overflow:ellipsis", ".card .buy{margin-top:auto",
-                       ".pagination[hidden]{display:none}", "prefers-reduced-motion"):
+                       ".pagination[hidden]{display:none}", "prefers-reduced-motion", "tee-drift", ".dd-menu", "border:1px solid var(--line);border-radius:999px"):
             self.assertIn(needle, build.CSS)
 
     def test_js_splash_trap_and_filters_no_search(self):
         for needle in ("showSplash", "Escape", "'Tab'", "originalGrid",
-                       "catalog-data", "filterSelects"):
+                       "catalog-data", "filterDropdowns", "dd-menu"):
             self.assertIn(needle, build.JS)
         for bad in ("search-index.json", "#search", "SearchAction"):
             self.assertNotIn(bad, build.JS)
@@ -131,7 +131,7 @@ class RedesignTest(unittest.TestCase):
                    "product_type":"Hoodies","product_types":["Hoodies"],"status":"ONLINE",
                    "images":{"Hoodies":"https://i/h.jpg"}}]
         html=build.catalog_toolbar(products,["Funny & Quotes"],["Hoodies","Mugs"],products,1)
-        for needle in ('id="product-type"','<option value="Hoodies">Hoodies</option>','<option value="Mugs">Mugs</option>','id="category"',
+        for needle in ('id="product-type"','data-value="Hoodies">Hoodies</button>','data-value="Mugs">Mugs</button>','id="category"','dd-menu','aria-haspopup="listbox"',
                        'id="catalog-data"','Showing 1 of 1 designs'):
             self.assertIn(needle,html)
 

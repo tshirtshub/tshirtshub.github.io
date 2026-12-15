@@ -163,13 +163,16 @@ def main():
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
     if "product_types" not in app_js or ".includes(typeVal)" not in app_js:
         errors.append("shop type filter does not filter by available product_types")
+    splash_sub = re.search(r'class="splash-sub"[^>]*>([^<]*)<', home)
+    if splash_sub and any(ch.isdigit() for ch in splash_sub.group(1)):
+        errors.append("welcome splash must not show a product count (sync changes it)")
     if "localStorage" in app_js or "showSplash()" not in app_js:
         errors.append("welcome splash must show on every load without stored entered state")
     if "/assets/app.js?v=" not in home or "/assets/style.css?v=" not in home:
         errors.append("homepage assets are not cache-busted")
     if "no-image" in app_js or any("no-image" in page.read_text(encoding="utf-8") for page in html_files):
         errors.append("placeholder no-image card present (final rules require real images)")
-    if shop.count("<option") < 5 or "filter-chip" in shop:
+    if shop.count("dd-option") < 5 or "filter-chip" in shop:
         errors.append("shop category filter has too few options (template leak?)")
     buy_links = 0
     for page in product_pages:

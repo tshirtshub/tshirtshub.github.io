@@ -18,7 +18,9 @@ CSS = r"""
 :root{--bg:#0a0c11;--bg2:#0e1119;--panel:#141926;--card:#171d2b;--text:#f5f7fc;--muted:#a7b1c6;--accent:#ffc933;--accent2:#ff5c39;--violet:#7c5cff;--line:#262f45;--radius:18px;--pin:#d60020;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(900px 520px at 8% -6%,rgba(255,201,51,.10),transparent 60%),radial-gradient(900px 560px at 96% 2%,rgba(124,92,255,.12),transparent 60%),radial-gradient(800px 520px at 50% 108%,rgba(255,92,57,.08),transparent 60%),var(--bg);background-attachment:fixed;color:var(--text);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-160px;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 24 24' fill='none' stroke='%23ffc933' stroke-opacity='0.055' stroke-width='0.8'%3E%3Cpath d='M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0z'/%3E%3C/svg%3E");background-size:140px 140px;animation:tee-drift 60s linear infinite}
+@keyframes tee-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(140px,140px,0)}}
 body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block;color:#3c4454;font-size:.85rem;line-height:1.35}
@@ -42,9 +44,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.9);backdrop-fi
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1200;font-size:.92rem;font-weight:900;box-shadow:0 8px 22px rgba(255,92,57,.35)}
 .logo span{color:var(--accent)}
 .nav nav{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted);font-weight:700}
-.nav nav a{padding:10px 15px;border-radius:999px;line-height:1}
-.nav nav a:hover{color:var(--text);background:var(--panel)}
-.nav nav a[aria-current="page"]{color:#171300;background:var(--accent)}
+.nav nav a{padding:10px 18px;border:1px solid var(--line);border-radius:999px;line-height:1;background:rgba(20,25,38,.65);transition:border-color .15s,background .15s,color .15s}
+.nav nav a:hover{color:var(--text);background:var(--panel);border-color:var(--accent)}
+.nav nav a[aria-current="page"]{color:#171300;background:var(--accent);border-color:transparent}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900;padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;line-height:1.2;text-align:center;box-shadow:0 10px 26px rgba(255,176,46,.25);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,176,46,.35)}
 .btn.secondary{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none}
@@ -78,10 +80,20 @@ section{padding:40px 0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
 .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:20px 0 8px;padding:16px;background:linear-gradient(180deg,rgba(26,33,50,.96),rgba(17,22,36,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
-.toolbar label{display:grid;gap:7px;font-size:.82rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.toolbar select{width:100%;min-height:52px;border:1px solid #33405e;border-radius:999px;background-color:#0f1422;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%;background-size:7px 7px;background-repeat:no-repeat;color:var(--text);font:inherit;font-size:1rem;font-weight:800;padding:12px 42px 12px 18px;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation}
-.toolbar select:active{border-color:var(--accent)}
-.toolbar select:focus-visible,.toolbar .reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.toolbar .field{display:grid;gap:7px}
+.toolbar .field-label{font-size:.82rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dd{position:relative}
+.dd-btn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #33405e;border-radius:999px;background:#0f1422;color:var(--text);font:inherit;font-size:1rem;font-weight:800;padding:12px 18px;cursor:pointer;touch-action:manipulation;text-align:left;transition:border-color .15s}
+.dd-btn:hover,.dd.open .dd-btn{border-color:var(--accent)}
+.dd-btn:focus-visible,.toolbar .reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.dd-chev{color:var(--accent);font-size:.85rem;transition:transform .18s;flex:0 0 auto}
+.dd.open .dd-chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;max-height:min(330px,60dvh);overflow:auto;padding:8px;background:linear-gradient(180deg,#1a2132,#11172a);border:1px solid #33405e;border-radius:18px;box-shadow:0 26px 60px rgba(0,0,0,.55);animation:dd-in .16s ease both}
+.dd-menu[hidden]{display:none}
+@keyframes dd-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dd-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation}
+.dd-option:hover,.dd-option:focus-visible{background:var(--panel);color:var(--text);outline:none}
+.dd-option[aria-selected="true"]{background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900}
 .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 2px}
 .toolbar .reset{min-height:52px;padding:12px 22px;border-radius:999px;touch-action:manipulation}
 .load-more{display:flex;justify-content:center;padding:20px 0 8px}
@@ -186,8 +198,8 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 .logo{font-size:1.18rem}
 .logo-mark{width:34px;height:34px}
 .nav .pin-btn{margin-left:auto;padding:9px 14px;font-size:.92rem}
-.nav nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
-.nav nav a{padding:10px 8px}
+.nav nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;gap:8px;padding-top:6px}
+.nav nav a{flex:1;text-align:center;padding:11px 8px}
 }
 @media(max-width:430px){
 .wrap{width:calc(100% - 24px)}
@@ -253,9 +265,23 @@ filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeV
 shownCount=48;renderFiltered();}
 const loadMoreBtn=loadMore?loadMore.querySelector('button'):null;
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;(loadMoreBtn||loadMore).addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
-const filterSelects={type:document.querySelector('#product-type'),category:document.querySelector('#category')};
-Object.entries(filterSelects).forEach(([group,sel])=>{if(!sel)return;const onFilter=()=>{state[group]=sel.value;apply();};sel.addEventListener('change',onFilter);sel.addEventListener('input',onFilter);});
-if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.type='';Object.values(filterSelects).forEach(sel=>{if(sel)sel.value='';});apply();});
+const filterDropdowns=[...document.querySelectorAll('.dd[data-group]')];
+function closeDropdown(dd){dd.classList.remove('open');const m=dd.querySelector('.dd-menu'),b=dd.querySelector('.dd-btn');if(m)m.hidden=true;if(b)b.setAttribute('aria-expanded','false');}
+function openDropdown(dd){filterDropdowns.forEach(o=>{if(o!==dd)closeDropdown(o);});dd.classList.add('open');const m=dd.querySelector('.dd-menu'),b=dd.querySelector('.dd-btn');if(m)m.hidden=false;if(b)b.setAttribute('aria-expanded','true');}
+function setDropdown(dd,value,label){state[dd.dataset.group]=value;const v=dd.querySelector('.dd-value');if(v)v.textContent=label;dd.querySelectorAll('.dd-option').forEach(o=>o.setAttribute('aria-selected',o.dataset.value===value?'true':'false'));}
+filterDropdowns.forEach(dd=>{const btn=dd.querySelector('.dd-btn'),menu=dd.querySelector('.dd-menu'),options=[...dd.querySelectorAll('.dd-option')];
+btn.addEventListener('click',()=>{dd.classList.contains('open')?closeDropdown(dd):openDropdown(dd);});
+btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openDropdown(dd);const sel=options.find(o=>o.getAttribute('aria-selected')==='true')||options[0];if(sel)sel.focus();}});
+options.forEach((opt,i)=>{opt.addEventListener('click',()=>{setDropdown(dd,opt.dataset.value,opt.textContent.trim());closeDropdown(dd);btn.focus();apply();});
+opt.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();(options[i+1]||options[0]).focus();}
+else if(e.key==='ArrowUp'){e.preventDefault();(options[i-1]||options[options.length-1]).focus();}
+else if(e.key==='Home'){e.preventDefault();options[0].focus();}
+else if(e.key==='End'){e.preventDefault();options[options.length-1].focus();}
+else if(e.key==='Escape'){closeDropdown(dd);btn.focus();}
+else if(e.key==='Tab'){closeDropdown(dd);}});});
+dd.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){closeDropdown(dd);btn.focus();}});});
+document.addEventListener('click',e=>{filterDropdowns.forEach(dd=>{if(!dd.contains(e.target))closeDropdown(dd);});});
+if(resetBtn)resetBtn.addEventListener('click',()=>{filterDropdowns.forEach(dd=>{const first=dd.querySelector('.dd-option');setDropdown(dd,'',first?first.textContent.trim():'All');closeDropdown(dd);});apply();});
 """
 
 CSS_V=hashlib.sha256(CSS.encode()).hexdigest()[:10]
@@ -358,12 +384,19 @@ def pagination(base_path, page, total_pages):
 
 def catalog_toolbar(products, categories, types, catalog, total_pages):
     catalog = catalog or []
-    def options(items):
-        return "".join(f'<option value="{esc(value)}">{esc(label)}</option>' for label, value in items)
+    def dropdown(dd_id, group, label, items):
+        opts = "".join(
+            f'<button type="button" class="dd-option" role="option" aria-selected="{"true" if i == 0 else "false"}" data-value="{esc(value)}">{esc(text)}</button>'
+            for i, (text, value) in enumerate(items))
+        return (f'<div class="field"><span class="field-label" id="{dd_id}-label">{label}</span>'
+                f'<div class="dd" id="{dd_id}" data-group="{group}">'
+                f'<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="{dd_id}-label">'
+                f'<span class="dd-value">{esc(items[0][0])}</span><span class="dd-chev" aria-hidden="true">▾</span></button>'
+                f'<div class="dd-menu" role="listbox" aria-labelledby="{dd_id}-label" hidden>{opts}</div></div></div>')
     catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in catalog], ensure_ascii=False).replace("</", "<\\/")
     return f"""<div class="toolbar" aria-label="Design filters">
-<label>Product type<select id="product-type">{options([("All products", "")] + [(t, t) for t in (types or [])])}</select></label>
-<label>Design theme<select id="category">{options([("All themes", "")] + [(c, c) for c in (categories or [])])}</select></label>
+{dropdown("product-type", "type", "Product type", [("All products", "")] + [(t, t) for t in (types or [])])}
+{dropdown("category", "category", "Design theme", [("All themes", "")] + [(c, c) for c in (categories or [])])}
 <button class="btn secondary reset" id="reset-filters" type="button">Clear</button></div>
 <div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs</p></div>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
@@ -479,7 +512,7 @@ def main():
     splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
 <div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
 <h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
-<p class="splash-sub" id="splash-desc">{len(products)} funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
+<p class="splash-sub" id="splash-desc">Funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
 <div class="splash-imgs">{''.join(f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
 <p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
