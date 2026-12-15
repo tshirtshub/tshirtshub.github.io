@@ -127,6 +127,12 @@ class RedesignTest(unittest.TestCase):
         self.assertIn("pageshow", build.JS)
         self.assertNotIn("localStorage", build.JS)
         html = build.layout("T", "D", "/", "<h1>x</h1>")
+        self.assertIn('id="splash"', html)
+        self.assertIn("Enter Shop", html)
+        contact = build.layout("T", "D", "/contact/", "<h1>x</h1>")
+        self.assertIn('id="splash"', contact)
+        self.assertLess(contact.find('id="splash"'), contact.find("<header>"))
+        self.assertIn(">Home</a>", contact)
         self.assertIn("/assets/app.js?v=", html)
         self.assertIn("/assets/style.css?v=", html)
 

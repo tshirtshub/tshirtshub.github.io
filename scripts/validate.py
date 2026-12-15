@@ -186,6 +186,12 @@ def main():
             errors.append(f"visible product count must not show in {rel_page} (sync changes it)")
     if "localStorage" in app_js or "showSplash()" not in app_js:
         errors.append("welcome splash must show on every load without stored entered state")
+    for rel_page in ("index.html", "contact/index.html", "shop/index.html"):
+        txt = (dist / rel_page).read_text(encoding="utf-8") if (dist / rel_page).exists() else ""
+        if 'id="splash"' not in txt or 'id="enter-shop"' not in txt or "Welcome to" not in txt:
+            errors.append(f"welcome splash must be first on {rel_page}")
+        if txt.find('id="splash"') > txt.find("<header>"):
+            errors.append(f"welcome splash must precede header on {rel_page}")
     if "/assets/app.js?v=" not in home or "/assets/style.css?v=" not in home:
         errors.append("homepage assets are not cache-busted")
     if "no-image" in app_js or any("no-image" in page.read_text(encoding="utf-8") for page in html_files):

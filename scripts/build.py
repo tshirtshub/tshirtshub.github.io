@@ -250,6 +250,13 @@ footer .logo{font-size:1.24rem}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:18px}
 .rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.rule h3{margin:0 0 8px}.rule p{margin:0}
 .spec{display:inline-flex;border:1px solid rgba(255,201,51,.7);background:rgba(255,201,51,.12);color:var(--accent);border-radius:999px;padding:8px 14px;font-weight:900;margin:6px 6px 0 0}
+.nav{gap:14px}.nav nav{gap:8px}.nav nav a{padding:10px 15px;min-height:44px}
+.splash-banner{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin:24px 0;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.splash-actions .btn,.splash-actions .pin-btn{min-width:min(220px,100%);min-height:54px}
+.contact-card{display:flex;flex-direction:column}.contact-card .btn{margin-top:auto;width:100%;min-height:50px}
+.chips{justify-content:flex-start}.chip{min-height:42px;padding:9px 16px}
+.toolbar .reset{min-width:112px}
+@media(max-width:760px){.nav nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.nav nav a{padding:10px 3px;font-size:.84rem}.splash-actions .btn,.splash-actions .pin-btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -383,8 +390,26 @@ def pin_btn(label="Pinterest"):
     return (f'<a class="pin-btn" href="{esc(PIN_URL)}" target="_blank" rel="noopener" '
             f'aria-label="{esc(label)} (opens in a new tab)">{PIN_ICON}{esc(label)}</a>')
 
+
+def splash_html(path, images=None):
+    enter_label = "Enter Shop \u2192" if path == "/" else "Enter \u2192"
+    if images:
+        media = '<div class="splash-imgs">' + ''.join(
+            f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">'
+            for x in images) + '</div>'
+    else:
+        media = f'<img class="splash-banner" loading="eager" decoding="async" width="1200" height="630" src="/assets/og-image.jpg" alt="{esc(BRAND)} graphic t-shirt designs">'
+    return f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
+<div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
+<h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
+<p class="splash-sub" id="splash-desc">Funny, viral, quote and streetwear designs \u2014 tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
+{media}
+<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">{enter_label}</button>{pin_btn("My Pins")}</div>
+<p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
+</div></div>"""
+
 def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large",
-           og_type="website", canonical=True, extra_head=""):
+           og_type="website", canonical=True, extra_head="", splash_images=None):
     canon = BASE + path
     og_image = og_image or (BASE + "/assets/og-image.jpg")
     is_banner = og_image.endswith("/assets/og-image.jpg")
@@ -412,8 +437,8 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
-<body><a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
-<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a><a href="/contact/"{current("/contact/")}>Contact</a></nav>{pin_btn("My Pins")}</div></header>
+<body>{splash_html(path, splash_images)}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
+<nav aria-label="Main"><a href="/"{ ' aria-current="page"' if path == "/" else ""}>Home</a><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a><a href="/contact/"{current("/contact/")}>Contact</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
@@ -587,15 +612,7 @@ def main():
          "sameAs": [PIN_URL] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}}]}
-    splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
-<div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
-<h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
-<p class="splash-sub" id="splash-desc">Funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
-<div class="splash-imgs">{''.join(f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
-<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
-<p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
-</div></div>"""
-    home = f"""{splash}<div class="wrap">
+    home = f"""<div class="wrap">
 <section id="all-designs" style="padding-top:28px"><span class="kicker">Updated hourly</span>
 <h1 style="margin:8px 0 6px">All designs</h1>
 <p class="muted prose" style="margin:0">Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
@@ -605,7 +622,7 @@ def main():
 </section></div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
                                        f"Shop funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
-                                       "/", home, home_schema, "")))
+                                       "/", home, home_schema, "", splash_images=splash_imgs)))
     urls += listing_pages("/shop/", "All Graphic Designs",
                           f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
                           products, "Filter by product type or design theme, then buy securely on ViralStyle.",
