@@ -40,7 +40,12 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/products.json data/sync-state.json data/known-campaigns.json data/exclusions.json
           git diff --cached --quiet || git commit -m "Sync ViralStyle catalog"
-          git push
+          # A manual push can land while this run is syncing (2026-12-15 17:51 UTC
+          # run failed exactly this way); rebase onto it and retry instead of failing.
+          for attempt in 1 2 3; do
+            git push && break
+            git pull --rebase origin master
+          done
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
