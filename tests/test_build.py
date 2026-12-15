@@ -132,10 +132,10 @@ class RedesignTest(unittest.TestCase):
                    "images":{"Hoodies":"https://i/h.jpg"}}]
         html=build.catalog_toolbar(products,["Funny & Quotes"],["Hoodies","Mugs"],products,1)
         for needle in ('id="product-type"','data-value="Hoodies">Hoodies</button>','data-value="Mugs">Mugs</button>','id="category"','dd-menu','aria-haspopup="listbox"',
-                       'id="catalog-data"','Showing 1 of 1 designs'):
+                       'id="catalog-data"','All designs'):
             self.assertIn(needle,html)
 
     def test_shop_load_more_and_reset_js(self):
-        for needle in ("load-more", "reset-filters", "shownCount+=48", "found — showing"):
+        for needle in ("load-more", "reset-filters", "shownCount+=48", "Matching designs"):
             self.assertIn(needle, build.JS)
         self.assertNotIn("showing first 96", build.JS)

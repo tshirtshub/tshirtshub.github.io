@@ -45,9 +45,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.9);backdrop-fi
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1200;font-size:.92rem;font-weight:900;box-shadow:0 8px 22px rgba(255,92,57,.35)}
 .logo span{color:var(--accent)}
 .nav nav{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted);font-weight:700}
-.nav nav a{padding:10px 18px;border:2px solid rgba(255,201,51,.75);border-radius:999px;line-height:1;background:rgba(13,17,28,.88);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.06);transition:border-color .15s,background .15s,color .15s,transform .15s}
-.nav nav a:hover{color:#171300;background:var(--accent);border-color:#ffe08a;transform:translateY(-1px)}
-.nav nav a[aria-current="page"]{color:#171300;background:linear-gradient(135deg,var(--accent),#ffb02e);border-color:#ffe08a;box-shadow:0 8px 22px rgba(255,176,46,.35)}
+.nav nav a,.nav nav a:link,.nav nav a:visited{display:inline-flex;align-items:center;justify-content:center;opacity:1;visibility:visible;padding:10px 18px;border:2px solid rgba(255,201,51,.85);border-radius:999px;line-height:1;background:rgba(13,17,28,.92);color:#f5f7fc;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transition:border-color .15s,background .15s,color .15s}
+.nav nav a:hover,.nav nav a:focus,.nav nav a:focus-visible,.nav nav a:active{opacity:1;visibility:visible;color:#171300;background:var(--accent);border-color:#ffe08a}
+.nav nav a[aria-current="page"],.nav nav a[aria-current="page"]:link,.nav nav a[aria-current="page"]:visited,.nav nav a[aria-current="page"]:hover,.nav nav a[aria-current="page"]:focus,.nav nav a[aria-current="page"]:active{opacity:1;visibility:visible;color:#171300;background:linear-gradient(135deg,var(--accent),#ffb02e);border:2px solid #ffe08a;box-shadow:0 8px 22px rgba(255,176,46,.35)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900;padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;line-height:1.2;text-align:center;box-shadow:0 10px 26px rgba(255,176,46,.25);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,176,46,.35)}
 .btn.secondary{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none}
@@ -259,7 +259,7 @@ function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering'
 '<div class="note"><strong>No designs match.</strong><br>Use Clear to see every design again.</div>';
 if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
-if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
+if(count)count.textContent=filteredRows.length?'Matching designs':'No matching designs';}
 function apply(){if(!grid||!catalog.length)return;
 const catVal=state.category,typeVal=state.type;
 if(!catVal&&!typeVal){grid.innerHTML=originalGrid;
@@ -401,7 +401,7 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
 {dropdown("product-type", "type", "Product type", [("All products", "")] + [(t, t) for t in (types or [])])}
 {dropdown("category", "category", "Design theme", [("All themes", "")] + [(c, c) for c in (categories or [])])}
 <button class="btn secondary reset" id="reset-filters" type="button">Clear</button></div>
-<div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs</p></div>
+<div class="filter-actions"><p id="count" role="status" aria-live="polite">All designs</p></div>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
 
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type=""):
@@ -412,7 +412,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
         toolbar = ""
         if base_path == "/shop/" and page == 1:
             toolbar = catalog_toolbar(products, categories, types, catalog, total)
-        count_line = "" if toolbar else f'<p class="muted">Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + len(chunk)} of {len(products)} designs — page {page} of {total}</p>'
+        count_line = ""
         load_more = '<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>' if base_path == "/shop/" and page == 1 else ""
         body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}{count_line}
 <div class="grid" id="grid">{''.join(card(p, image_type=image_type) for p in chunk)}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
@@ -495,7 +495,7 @@ def main():
             img = next((x["image"] for x in items if x.get("image")), "")
             tiles += (f'<a class="cat-tile" href="/categories/{slugify(c)}/">'
                       + (f'<img loading="lazy" decoding="async" width="600" height="450" src="{esc(img)}" alt="{esc(c)} t-shirt designs">' if img else "")
-                      + f'<span>{esc(c)}<small>{len(items)} design{"s" if len(items)!=1 else ""}</small></span></a>')
+                      + f'<span>{esc(c)}</span></a>')
         return tiles
     def type_tiles(limit=None):
         tiles = ""
@@ -504,7 +504,7 @@ def main():
                        next((x["image"] for x in items if x.get("image")), ""))
             tiles += (f'<a class="cat-tile" href="/types/{slugify(t)}/">'
                       + (f'<img loading="lazy" decoding="async" width="600" height="450" src="{esc(img)}" alt="{esc(t)} designs">' if img else "")
-                      + f'<span>{esc(t)}<small>{len(items)} design{"s" if len(items)!=1 else ""}</small></span></a>')
+                      + f'<span>{esc(t)}</span></a>')
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": BRAND, "url": BASE + "/",
@@ -521,7 +521,7 @@ def main():
 <p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
 </div></div>"""
     home = f"""{splash}<div class="wrap">
-<section id="all-designs" style="padding-top:28px"><span class="kicker">{len(products)} designs · updated hourly</span>
+<section id="all-designs" style="padding-top:28px"><span class="kicker">Updated hourly</span>
 <h1 style="margin:8px 0 6px">All designs</h1>
 <p class="muted prose" style="margin:0">Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
@@ -529,7 +529,7 @@ def main():
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section></div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
-                                       f"Shop {len(products)} funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
+                                       f"Shop funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
                                        "/", home, home_schema, "")))
     urls += listing_pages("/shop/", "All Graphic Designs",
                           f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
@@ -544,11 +544,11 @@ def main():
     for cat, items in sorted(cats.items()):
         urls += listing_pages(f"/categories/{slugify(cat)}/", f"{cat} T-Shirts",
                               f"Shop {cat.lower()} graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
-                              items, f"{len(items)} {cat.lower()} design{'s' if len(items) != 1 else ''} in the collection.")
+                              items, f"Browse {cat.lower()} designs in the collection.")
     for typ, items in ordered_types:
         urls += listing_pages(f"/types/{slugify(typ)}/", typ,
                               f"Shop {typ.lower()} designs at {BRAND}. Secure checkout on ViralStyle.",
-                              items, f"{len(items)} {typ.lower()} design{'s' if len(items) != 1 else ''} in the collection.", image_type=typ)
+                              items, f"Browse {typ.lower()} designs in the collection.", image_type=typ)
     from collections import Counter
     title_counts = Counter(p["title"].strip().lower() for p in products)
     for p in products:
@@ -614,7 +614,7 @@ def main():
 <div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
 </div>
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
-<p style="margin-top:26px"><a class="btn" href="/shop/">Shop all {len(products)} designs</a></p></section></div>"""
+<p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     urls.append(write_page("/about/", layout(f"About | {BRAND}", f"About {BRAND} and how buying graphic tees through ViralStyle works.", "/about/", about)))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>
 <p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>

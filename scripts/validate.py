@@ -131,7 +131,7 @@ def main():
         page = dist / "types" / slugify(typ) / "index.html"
         if not page.exists():
             errors.append(f"missing product-type page: {typ}")
-        elif f"{count} " not in page.read_text(encoding="utf-8"):
+        elif f"Browse {typ.lower()} designs" not in page.read_text(encoding="utf-8"):
             errors.append(f"product-type page count mismatch: {typ} expected {count}")
     for page in html_files:
         text = page.read_text(encoding="utf-8")
@@ -142,7 +142,7 @@ def main():
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
     for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Welcome to", "All designs", "My Pins",
                    "updated hourly", 'role="dialog"', 'id="enter-shop"', 'id="catalog-data"',
-                   'id="product-type"', 'id="category"', 'id="load-more"', f"of {len(products)} designs"):
+                   'id="product-type"', 'id="category"', 'id="load-more"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
     home_catalog = re.search(r'id="catalog-data">(.*?)</script>', home, re.S)
@@ -157,7 +157,7 @@ def main():
             errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
     for needle in ('id="product-type"', 'id="category"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
-                   'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs', 'of '):
+                   'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs'):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
@@ -166,6 +166,10 @@ def main():
     splash_sub = re.search(r'class="splash-sub"[^>]*>([^<]*)<', home)
     if splash_sub and any(ch.isdigit() for ch in splash_sub.group(1)):
         errors.append("welcome splash must not show a product count (sync changes it)")
+    for rel_page in ("index.html", "shop/index.html", "categories/index.html", "about/index.html"):
+        txt = (dist / rel_page).read_text(encoding="utf-8") if (dist / rel_page).exists() else ""
+        if re.search(r"\b\d+ designs\b|Showing \d+ of \d+|Shop all \d+", txt):
+            errors.append(f"visible product count must not show in {rel_page} (sync changes it)")
     if "localStorage" in app_js or "showSplash()" not in app_js:
         errors.append("welcome splash must show on every load without stored entered state")
     if "/assets/app.js?v=" not in home or "/assets/style.css?v=" not in home:
