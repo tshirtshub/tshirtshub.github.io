@@ -111,7 +111,7 @@ def real_image_url(url):
     url=str(url or "").strip()
     low=url.lower()
     return url if url.startswith("https://") and not any(x in low for x in (
-        "shirt_render","icon-thumbnails","placeholder","blank")) and not ("pinimg.com" in low and low.split("?")[0].endswith(".gif")) else ""
+        "shirt_render","icon-thumbnails","placeholder","blank","c70e68423d5764448692ce57d5146f67")) and not ("pinimg.com" in low and low.split("?")[0].endswith(".gif")) else ""
 
 def product_image(product):
     """Main real image, falling back to a real per-type mockup."""
@@ -253,13 +253,20 @@ def clean_products(products, exclusions):
         ri,rj=find(i),find(j)
         if ri!=rj:parent[rj]=ri
     def types_overlap(i,j):
-        return bool(set(product_types(candidates[i])) & set(product_types(candidates[j])))
+        a,b=set(product_types(candidates[i])),set(product_types(candidates[j]))
+        return bool(a & b) or "Other Products" in a or "Other Products" in b
     token_sets=[design_tokens(p) for p in candidates]
     meaningful=[normalize_title(p.get("title","")) not in GENERIC_TITLES and len(tokens)>=2
                 for p,tokens in zip(candidates,token_sets)]
     by_core={}
     for i,tokens in enumerate(token_sets):
         if meaningful[i]:by_core.setdefault(tuple(sorted(tokens)),[]).append(i)
+    by_title={}
+    for i,p in enumerate(candidates):
+        by_title.setdefault(normalize_title(p.get("title","")),[]).append(i)
+    for group in by_title.values():
+        if len(group)>1 and any(candidates[i].get("source")!="pinterest-board" for i in group):
+            for j in group[1:]:union(group[0],j)
     for group in by_core.values():
         for j in group[1:]:
             if types_overlap(group[0],j):union(group[0],j)

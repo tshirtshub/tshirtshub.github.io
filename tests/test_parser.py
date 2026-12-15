@@ -227,9 +227,9 @@ class CleanCatalogTest(unittest.TestCase):
         kept, removed = clean_products(products, {})
         self.assertEqual([p["title"] for p in kept],
                          ["Shirt", "Tuck Frump Political Humor", "Limited edition",
-                          "Limited edition", "FUCK TRUMP Beer Weed", "Good Design Quote"])
+                          "FUCK TRUMP Beer Weed", "Good Design Quote"])
         self.assertEqual(sorted(r for _, r in removed),
-                         ["duplicate-design", "no-real-image", "religion-or-lgbtq", "religion-or-lgbtq"])
+                         ["duplicate-design", "duplicate-design", "no-real-image", "religion-or-lgbtq", "religion-or-lgbtq"])
     def test_pinterest_products_primary_route(self):
         pins=[{"link":"https://viralstyle.com/c/54VEeD?utm_source=Pinterest",
                "title":"Habibi Tee","description":"desc",
