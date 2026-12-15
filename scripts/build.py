@@ -245,13 +245,13 @@ if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===
 function apply(){if(!grid||!catalog.length)return;
 const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new';
 if(!catVal&&!typeVal&&sortVal==='new'){grid.innerHTML=originalGrid;
-if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=true;return;}
+if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
 filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
 if(sortVal==='price-low')filteredRows=[...filteredRows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
 if(sortVal==='price-high')filteredRows=[...filteredRows].sort((a,b)=>(b.price??-1)-(a.price??-1));
 if(sortVal==='title')filteredRows=[...filteredRows].sort((a,b)=>a.title.localeCompare(b.title));
 shownCount=48;renderFiltered();}
-if(loadMore)loadMore.addEventListener('click',()=>{shownCount+=48;renderFiltered();});
+if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
 if(resetBtn)resetBtn.addEventListener('click',()=>{if(cat)cat.value='';if(typeSel)typeSel.value='';if(sort)sort.value='new';apply();});
 if(sort)sort.addEventListener('change',apply);
 if(cat)cat.addEventListener('change',apply);
@@ -353,6 +353,18 @@ def pagination(base_path, page, total_pages):
         links.append(f'<a{cur} href="{href}" aria-label="Page {n}">{n}</a>')
     return '<nav class="pagination" id="pagination" aria-label="Pages">' + "".join(links) + "</nav>"
 
+def catalog_toolbar(products, categories, types, catalog, total_pages):
+    options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
+    type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
+    catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
+    return f"""<div class="toolbar"><label>Product type<select id="product-type"><option value="">All product types</option>{type_options}</select></label>
+<label>Category<select id="category"><option value="">All categories</option>{options}</select></label>
+<label>Sort by<select id="sort"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
+<option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></label>
+<button class="btn secondary reset" id="reset-filters" type="button">Reset filters</button></div>
+<p id="count" class="muted" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total_pages}</p>
+<script type="application/json" id="catalog-data">{catalog_json}</script>"""
+
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type=""):
     urls, total = [], max(1, math.ceil(len(products) / PAGE_SIZE))
     for page in range(1, total + 1):
@@ -360,16 +372,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
         path = base_path if page == 1 else f"{base_path}page/{page}/"
         toolbar = ""
         if base_path == "/shop/" and page == 1:
-            options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
-            type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
-            catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
-            toolbar = f"""<div class="toolbar"><label>Product type<select id="product-type"><option value="">All product types</option>{type_options}</select></label>
-<label>Category<select id="category"><option value="">All categories</option>{options}</select></label>
-<label>Sort by<select id="sort"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
-<option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></label>
-<button class="btn secondary reset" id="reset-filters" type="button">Reset filters</button></div>
-<p id="count" class="muted" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total}</p>
-<script type="application/json" id="catalog-data">{catalog_json}</script>"""
+            toolbar = catalog_toolbar(products, categories, types, catalog, total)
         count_line = "" if toolbar else f'<p class="muted">Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + len(chunk)} of {len(products)} designs — page {page} of {total}</p>'
         load_more = '<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>' if base_path == "/shop/" and page == 1 else ""
         body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}{count_line}
@@ -489,8 +492,11 @@ def main():
 <div class="wrap">
 <section><div class="section-head"><div><span class="kicker">Start here</span><h2>Shop by product type</h2></div><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
 <section><div class="section-head"><div><span class="kicker">Themes</span><h2>Shop by category</h2></div><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
-<section><div class="section-head"><div><span class="kicker">Hand-picked</span><h2>Featured designs</h2></div><a href="/shop/">Shop all →</a></div><div class="grid">{''.join(card(p) for p in featured)}</div></section>
-<section><div class="section-head"><div><span class="kicker">Fresh</span><h2>Latest designs</h2></div><a href="/shop/">See every design →</a></div><div class="grid">{''.join(card(p) for p in latest)}</div></section>
+<section id="all-designs"><div class="section-head"><div><span class="kicker">Full catalog</span><h2>All designs</h2></div><a href="/shop/">Open shop →</a></div>
+{catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
+<div class="grid" id="grid">{''.join(card(p) for p in products[:PAGE_SIZE])}</div>
+<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
+{pagination("/shop/", 1, max(1, math.ceil(len(products) / PAGE_SIZE)))}</section>
 <section><h2>How buying works</h2><div class="steps">
 <div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at T-shirts Hub.</p></div>
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>

@@ -240,6 +240,15 @@ def slug_from_campaign_html(page_html):
     m = re.search(r"(?:viralstyle\.com)?/nicolasanna/([A-Za-z0-9-]+)", text)
     return m.group(1).rstrip(".") if m else ""
 
+def campaign_page_reason(page_html):
+    """Copyright/ended marker in a prerendered campaign page, else ''."""
+    text = clean(page_html).lower()
+    if "copyright violation" in text and "removed due to potentially infringing" in text:
+        return "copyright-removed"
+    if "campaign ended" in text:
+        return "broken-or-ended-link"
+    return ""
+
 def merge_products(existing, found, exclusions, today):
     """Merge found products into existing list. Returns (products, stats, seen_urls)."""
     by_url = {}
@@ -531,7 +540,8 @@ def main():
             for k in totals: totals[k] += stats[k]
             time.sleep(delay)
     # 3) Verify known campaigns from Mohamed's records, rotating hourly.
-    #    Each candidate must resolve to an ONLINE nicolasanna campaign.
+    #    Each candidate must resolve to an ONLINE nicolasanna campaign;
+    #    copyright-removed/broken/ended links are dropped and blacklisted.
     candidates = [("slug", x) for x in known.get("slugs", [])] + [("id", x) for x in known.get("campaign_ids", [])]
     missing_type_slugs = []
     for p in products:
@@ -548,7 +558,10 @@ def main():
         except Exception as e:
             print(f"marketplace discovery failed ({e}); continuing")
     excluded_slugs = set(exclusions.get("excluded_slugs", []))
-    candidates = [c for c in candidates if not (c[0] == "slug" and c[1] in excluded_slugs)]
+    excluded_ids = set(exclusions.get("campaign_ids", []))
+    candidates = [c for c in candidates if not (
+        (c[0] == "slug" and c[1] in excluded_slugs) or
+        (c[0] == "id" and c[1] in excluded_ids))]
     candidates = missing_type_slugs + [c for c in candidates if c not in set(missing_type_slugs)]
     # Fast incremental verification: cache every candidate result for
     # verify_cache_days; each hour verify only (a) new/unknown candidates,
@@ -558,9 +571,9 @@ def main():
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 120)))
     cache_days = float(cfg["sync"].get("verify_cache_days", 7))
     now_ts = time.time()
-    if state.get("rules_version") != 4:
+    if state.get("rules_version") != 5:
         state["candidate_cache"] = {}
-        state["rules_version"] = 4
+        state["rules_version"] = 5
     cache = {k: v for k, v in (state.get("candidate_cache") or {}).items()
              if now_ts - float(v.get("ts", 0)) < 30 * 86400}
     catalog_slugs = {product_slug_from_url(p.get("url", "")) for p in products}
@@ -568,15 +581,25 @@ def main():
     def cand_key(c): return f"{c[0]}:{c[1]}"
     def cache_fresh(c):
         v = cache.get(cand_key(c))
-        return bool(v and now_ts - float(v.get("ts", 0)) < cache_days * 86400)
+        # Catalog buy links are rechecked daily (120/hour covers the whole
+        # catalog in a few runs); non-catalog candidates use the cache TTL.
+        ttl = min(cache_days, 1) if in_catalog(c) else cache_days
+        return bool(v and now_ts - float(v.get("ts", 0)) < ttl * 86400)
     def in_catalog(c):
         return c[1] in catalog_slugs if c[0] == "slug" else c[1] in catalog_alt
-    new_cands = [c for c in candidates if not in_catalog(c) and not cache_fresh(c)]
-    stale_cands = [c for c in candidates if in_catalog(c) and not cache_fresh(c)]
-    # Stalest first: oldest cache timestamp (uncached = 0) first.
+    # One candidate per catalog product (its own buy-link form first), so
+    # slug+short-ID duplicates never waste the hourly verification batch.
+    catalog_cands = []
+    for prod in products:
+        slug = product_slug_from_url(prod.get("url", ""))
+        cand = ("slug", slug) if slug else ("id", campaign_id(prod.get("url", "")))
+        if cand[1] and cand not in catalog_cands:
+            catalog_cands.append(cand)
+    stale_cands = [c for c in catalog_cands if not cache_fresh(c)]
     stale_cands.sort(key=lambda c: float((cache.get(cand_key(c)) or {}).get("ts", 0)))
-    batch = (missing_type_slugs + new_cands + stale_cands)[:batch_size]
-    batch = list(dict.fromkeys(batch))
+    new_cands = [c for c in dict.fromkeys(candidates)
+                 if not in_catalog(c) and not cache_fresh(c)]
+    batch = list(dict.fromkeys(missing_type_slugs + stale_cands + new_cands))[:batch_size]
     print(f"verify plan: candidates={len(candidates)} new={len(new_cands)} stale={len(stale_cands)} "
           f"cached_fresh={len(candidates)-len(new_cands)-len(stale_cands)} batch={len(batch)}")
     if batch and not token:
@@ -584,39 +607,63 @@ def main():
         except Exception as e: print(f"public token failed ({e}); known verification skipped")
     checked = 0
     removed_ended = 0
-    def drop_existing(kind, value):
+    def drop_existing(kind, value, slug=""):
         nonlocal products, removed_ended
-        kept = [p for p in products if not (
-            (kind == "slug" and product_slug_from_url(p.get("url", "")) == value) or
-            (kind == "id" and p.get("alt_id") == value))]
+        def matches(p):
+            return ((kind == "slug" and product_slug_from_url(p.get("url", "")) == value) or
+                    (kind == "id" and value in {p.get("alt_id"), campaign_id(p.get("url", ""))}) or
+                    (slug and product_slug_from_url(p.get("url", "")) == slug))
+        kept = [p for p in products if not matches(p)]
         removed_ended += len(products) - len(kept)
         products = kept
+        # Never re-add a copyright-removed/broken campaign from Pinterest,
+        # the collection, or known-campaign discovery.
+        if kind == "id":
+            exclusions["campaign_ids"] = sorted(set(exclusions.get("campaign_ids", [])) | {value})
+        for dead_slug in {value if kind == "slug" else "", slug} - {""}:
+            exclusions["excluded_slugs"] = sorted(set(exclusions.get("excluded_slugs", [])) | {dead_slug})
     def verify_one(kind, value):
-        """Returns (status, product_or_None); status: ok/rejected/ended/ratelimit/error."""
+        """Returns (status, product_or_None, slug).
+
+        ok = ONLINE nicolasanna campaign with a working buy link.
+        copyright/broken/excluded = remove from catalog and blacklist.
+        ratelimit/error = transient, keep catalog and retry next hour.
+        """
         if kind == "id" and value in set(exclusions.get("campaign_ids", [])):
-            return ("excluded", None)
+            return ("excluded", None, "")
+        if kind == "slug" and value in set(exclusions.get("excluded_slugs", [])):
+            return ("excluded", None, value)
         slug = value if kind == "slug" else ""
         try:
             if kind == "id":
-                slug = slug_from_campaign_html(fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg))
+                page = fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg)
+                reason = campaign_page_reason(page)
+                if reason:
+                    return (reason, None, slug_from_campaign_html(page))
+                slug = slug_from_campaign_html(page)
                 if not slug:
-                    return ("ended", None)
+                    return ("broken-or-ended-link", None, "")
             payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
+            data = payload.get("data") or {}
+            if data.get("copyright_violation"):
+                return ("copyright-removed", None, slug)
             prod = parse_campaign_api(payload)
             if not prod:
-                return ("ended", None)  # pin product, if any, stays listed
+                return ("broken-or-ended-link", None, slug)
+            if str(prod.get("status") or "").upper() != "ONLINE":
+                return ("broken-or-ended-link", None, slug)
             reason = quality_reason(prod, exclusions)
-            if reason and reason != "no-real-image":
-                return ("excluded", None)
-            return ("ok", prod)
+            if reason:
+                return (reason, None, slug)
+            return ("ok", prod, slug)
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
-                return ("ended", None)  # no placeholder; pin image may remain
+                return ("broken-or-ended-link", None, slug)
             if e.code in (403, 429):
-                return ("ratelimit", None)
-            return ("error", None)
+                return ("ratelimit", None, slug)
+            return ("error", None, slug)
         except Exception:
-            return ("error", None)
+            return ("error", None, slug)
     if batch and token:
         workers = max(1, min(16, int(cfg["sync"].get("parallel_workers", 8))))
         t0 = time.time()
@@ -624,7 +671,7 @@ def main():
             futures = {pool.submit(verify_one, k, v): (k, v) for k, v in batch}
             for fut in as_completed(futures):
                 kind, value = futures[fut]
-                status, prod = fut.result()
+                status, prod, slug = fut.result()
                 checked += 1
                 if status == "ok":
                     cache[cand_key((kind, value))] = {"ts": now_ts, "status": "ok"}
@@ -632,12 +679,12 @@ def main():
                     prod["last_verified"] = today
                     products, stats, seen = merge_products(products, [prod], exclusions, today)
                     for k in totals: totals[k] += stats[k]
-                elif status in ("ended", "excluded"):
+                elif status in ("copyright-removed", "broken-or-ended-link", "excluded",
+                                "religion-or-lgbtq", "no-real-image"):
                     cache[cand_key((kind, value))] = {"ts": now_ts, "status": status}
                     rejected_known += 1
-                    if status == "excluded":
-                        totals["excluded"] += 1
-                        drop_existing(kind, value)
+                    totals["excluded"] += 1
+                    drop_existing(kind, value, slug)
                 elif status == "ratelimit":
                     print("known verification hit HTTP 403/429; remaining results kept, cache not poisoned")
                     rejected_known += 1
@@ -651,7 +698,7 @@ def main():
         from collections import Counter
         print(f"clean catalog final: removed {len(final_removed)} {dict(Counter(r for _, r in final_removed))}")
     if cycle_complete:
-        seen_cycle = set()  # ended/absent campaigns stay listed per 2026-12-15 order
+        seen_cycle = set()
     state.update({"next_page": 1, "seen_in_cycle": sorted(seen_cycle),
                   "last_run": datetime.now(timezone.utc).isoformat(),
                   "cycle_complete": cycle_complete, "fetched_pages_last_run": fetched,
@@ -668,6 +715,7 @@ def main():
         save_json("data/products.json", {"generated_at": datetime.now(timezone.utc).isoformat(),
                                         "source": "viralstyle-public-api+known-campaign-verification", "products": products})
         save_json("data/sync-state.json", state)
+        save_json("data/exclusions.json", exclusions)
         known_slugs = sorted(set(known.get("slugs", [])) | {product_slug_from_url(p.get("url", "")) for p in products} - {""})
         if known_slugs != known.get("slugs", []):
             known["slugs"] = known_slugs

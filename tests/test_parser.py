@@ -2,7 +2,7 @@ import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import sync
-from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
+from sync import campaign_page_reason, merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, content_blocked, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -82,7 +82,8 @@ class ParserTest(unittest.TestCase):
         self.assertTrue(is_excluded(rows[2], EXCLUSIONS))
         for title in ("Jesus Saves", "Kill The Klan", "Pray More", "Christmas Cat", "Gay Pride"):
             self.assertTrue(is_excluded({"title": title, "url": "https://viralstyle.com/c/XyZ999"}, EXCLUSIONS), title)
-        for cid in ("Ov6Wp5", "e49nz2", "7E9RP7", "W2PywK", "k5GzZL", "XraDm5", "aOyXP4"):
+        for cid in ("Ov6Wp5", "e49nz2", "7E9RP7", "W2PywK", "k5GzZL", "XraDm5", "aOyXP4",
+                    "1ayn0w", "PKxWre", "vZX3la", "VKEoRW"):
             self.assertTrue(is_excluded({"title": "Fine", "url": f"https://viralstyle.com/c/{cid}"}, EXCLUSIONS), cid)
         self.assertFalse(is_excluded(rows[0], EXCLUSIONS))
         self.assertFalse(is_excluded({"title": "Beer Lover", "url": "https://viralstyle.com/c/XyZ998"}, EXCLUSIONS))
@@ -173,6 +174,14 @@ class ApiTest(unittest.TestCase):
               {"link":"https://example.com/c/54VEeD"}]
         self.assertEqual(parse_pinterest_pins(pins),[("id","54VEeD"),("slug","habibi-tee")])
 
+    def test_campaign_page_reason(self):
+        self.assertEqual(campaign_page_reason(
+            "<h1>Copyright Violation</h1><h5>This campaign has been removed due to "
+            "potentially infringing content.</h5>"), "copyright-removed")
+        self.assertEqual(campaign_page_reason("<h1>Campaign Ended</h1>"),
+                         "broken-or-ended-link")
+        self.assertEqual(campaign_page_reason("<button>ADD TO BAG</button>"), "")
+
     def test_slug_from_campaign_html(self):
         self.assertEqual(slug_from_campaign_html('<a href="/nicolasanna/habibi-tee">x</a>'),"habibi-tee")
 
@@ -244,13 +253,15 @@ class CleanCatalogTest(unittest.TestCase):
             self._p("Gay Pride", "gay-pride"),
             self._p("FUCK TRUMP Beer Weed", "fuck-trump-beer-weed"),
             self._p("Good Design Quote", "good-design"),
+            {**self._p("Ended Design", "ended-design"), "status": "FAILED"},
         ]
         kept, removed = clean_products(products, {})
         self.assertEqual([p["title"] for p in kept],
                          ["Shirt", "Tuck Frump Political Humor", "Limited edition",
                           "FUCK TRUMP Beer Weed", "Good Design Quote"])
         self.assertEqual(sorted(r for _, r in removed),
-                         ["duplicate-design", "duplicate-design", "no-real-image", "religion-or-lgbtq", "religion-or-lgbtq"])
+                         ["broken-or-ended-link", "duplicate-design", "duplicate-design",
+                          "no-real-image", "religion-or-lgbtq", "religion-or-lgbtq"])
     def test_pinterest_products_primary_route(self):
         pins=[{"link":"https://viralstyle.com/c/54VEeD?utm_source=Pinterest",
                "title":"Habibi Tee","description":"desc",

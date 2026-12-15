@@ -121,6 +121,16 @@ class RedesignTest(unittest.TestCase):
         self.assertIn('name="twitter:image:alt"', html)
         self.assertIn('rel="apple-touch-icon"', html)
 
+    def test_catalog_toolbar_full_catalog(self):
+        products=[{"title":"A","url":"https://viralstyle.com/c/A1","image":"https://i/a.jpg",
+                   "price":21.99,"path":"/products/a/","categories":["Funny & Quotes"],
+                   "product_type":"Hoodies","product_types":["Hoodies"],"status":"ONLINE",
+                   "images":{"Hoodies":"https://i/h.jpg"}}]
+        html=build.catalog_toolbar(products,["Funny & Quotes"],["Hoodies","Mugs"],products,1)
+        for needle in ('id="product-type"','value="Hoodies"','value="Mugs"','id="category"',
+                       'id="catalog-data"','Showing 1 of 1 designs'):
+            self.assertIn(needle,html)
+
     def test_shop_load_more_and_reset_js(self):
         for needle in ("load-more", "reset-filters", "shownCount+=48", "found — showing"):
             self.assertIn(needle, build.JS)

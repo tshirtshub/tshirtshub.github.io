@@ -9,7 +9,7 @@
     "timeout_seconds": 60,
     "user_agent": "TshirtsHubStoreSync/1.0 (+https://tshirtshub.github.io/about/)",
     "schedule_utc": "hourly at minute 17",
-    "known_batch_per_run": 120,
+    "known_batch_per_run": 240,
     "parallel_workers": 8,
     "verify_cache_days": 7
   },

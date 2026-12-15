@@ -282,3 +282,17 @@ sync exactly every 24 hours.
   mockup; Pinterest feed page_size raised to 250. Remaining gap to 822
   needs seller-dashboard URL export or public collection with all
   campaigns; any mug/cap in that undiscovered set will import then.
+
+- Copyright/broken-link audit 2026-12-15: checked all 497 catalog buy links
+  (page + campaign API status/owner/copyright/title/image/price; images
+  HTTP-checked). Removed 6: Texas Eagle Emblem (API 410), No Mood For Love
+  c/1ayn0w (no campaign slug/product), Eco Recycling Shield c/PKxWre
+  (Copyright Violation page), Related chivalry, I'm So Old Bathroom and
+  I AM A RAT (FAILED / Campaign Ended, cannot buy). Known copyright IDs
+  Ov6Wp5/e49nz2/7E9RP7/W2PywK/k5GzZL were already absent. Sync now drops and
+  blacklists copyright/404/410/ended/FAILED/no-image campaigns in
+  data/exclusions.json (workflow commits it), rechecks catalog links daily
+  stalest-first at 240/hour. Homepage now shows full All designs catalog
+  after splash (48 + Load more/pagination + type/category filters), not
+  Featured/Latest. Final catalog 491 ONLINE (T-Shirts 479, Hoodies 188,
+  Long Sleeve 144, Sweatshirts 93, Other 18, Tank Tops 3, Mugs 1, Caps 0).

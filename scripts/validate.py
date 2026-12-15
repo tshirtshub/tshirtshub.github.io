@@ -140,10 +140,14 @@ def main():
             if bad in text:
                 errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", pin_url, "Shop by product type", "Shop by category", "Featured designs", "My Pins",
-                   "updated hourly", 'role="dialog"', 'id="enter-shop"'):
+    for needle in ("Enter Shop", pin_url, "Shop by product type", "Shop by category", "All designs", "My Pins",
+                   "updated hourly", 'role="dialog"', 'id="enter-shop"', 'id="catalog-data"',
+                   'id="product-type"', 'id="category"', 'id="load-more"', f"of {len(products)} designs"):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
+    home_catalog = re.search(r'id="catalog-data">(.*?)</script>', home, re.S)
+    if not home_catalog or len(json.loads(home_catalog.group(1))) != len(products):
+        errors.append("homepage catalog-data does not contain every product")
     for needle in (f'property="og:image" content="{base}/assets/og-image.jpg"',
                    'property="og:image:type" content="image/jpeg"',
                    'property="og:image:width" content="1200"',

@@ -188,15 +188,15 @@ def product_slug_from_url(url):
     return m.group(1) if m else ""
 
 # --- Inclusion filter (2026-12-15 final rules) ---------------------------
-# Include everything with a real image (ended, generic, profanity,
+# Include everything ONLINE with a real image (generic, profanity,
 # politics, alcohol/weed) EXCEPT religion, LGBTQ themes, copyright IDs,
-# no-image products and duplicates.
+# broken/ended links, no-image products and duplicates.
 CONTENT_BLOCKED = {
     # religion / occult / religious holidays and symbols
     "jesus", "christ", "christian", "church", "cross", "bible", "god",
     "allah", "muhammad", "prophet", "quran", "mosque", "synagogue",
     "torah", "rabbi", "pope", "pray", "prayer", "satan", "demon",
-    "witch", "occult", "halloween", "christmas", "santa", "easter",
+    "witch", "occult", "ouija", "halloween", "christmas", "santa", "easter",
     "heaven", "hell", "angel", "faith", "religion", "religious",
     "fallopians", "swastika", "klan",
     # LGBTQ themes
@@ -219,6 +219,8 @@ def quality_reason(product, exclusions):
         return "excluded"
     if content_blocked(product):
         return "religion-or-lgbtq"
+    if str(product.get("status") or "ONLINE").upper() != "ONLINE":
+        return "broken-or-ended-link"
     if not product_image(product):
         return "no-real-image"
     return ""
@@ -236,9 +238,9 @@ def _keep_rank(product):
 def clean_products(products, exclusions):
     """Apply final rules and remove duplicate designs.
 
-    Kept: every product with a real image, including ended, generic-title,
+    Kept: every ONLINE product with a real image, including generic-title,
     offensive, political, alcohol and weed designs. Removed: religion,
-    LGBTQ, copyright/excluded slugs, no-real-image, exact duplicate URLs,
+    LGBTQ, copyright/excluded slugs, broken/ended links, no-real-image,
     and duplicate designs (identical core tokens or >=0.8 Jaccard /
     >=0.9 containment for meaningful titles). Generic titles such as
     "Nice shirt" are not treated as duplicates of each other because the

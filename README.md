@@ -21,16 +21,17 @@ combines every legitimate public source available:
    clicking Buy opens that pin's exact ViralStyle destination.
 2. **ViralStyle campaign API** enriches pin/known products with exact title,
    USD price, status, product types and per-type mockup images. Richer API
-   data wins; pin data fills gaps, so a pin product stays listed even if the
-   campaign API no longer returns it.
+   data wins; pin data fills gaps. Copyright-removed, 404/410, ended/FAILED
+   or otherwise broken buy links are removed and blacklisted in
+   `data/exclusions.json`, so hourly sync never re-adds them.
 3. **Collection API + known campaigns + marketplace scan** add candidates
    beyond the board. Exclusions (`data/exclusions.json`) always apply.
 4. Prerendered storefront HTML remains as fallback if the API fails.
 
 **Final catalog rules (enforced every sync, build and validate):** include
-everything with a real image — old/ended/FAILED, generic titles, offensive,
-political, alcohol and weed designs included. Exclude only religion-related,
-LGBTQ/mithliya, copyright-removed IDs, products without a real image
+every ONLINE product with a real image — generic titles, offensive,
+political, alcohol and weed designs included. Exclude religion-related,
+LGBTQ/mithliya, copyright-removed/broken/ended links, products without a real image
 (including blank mockups and Pinterest loading-GIF placeholders), and
 duplicate designs. No placeholder cards are rendered. A product type is
 only filterable when that type's own mockup image exists, so Hoodies, Mugs
@@ -44,8 +45,9 @@ stored as USD.
 - Entry splash with real product mockups and an **Enter Shop** button
   (remembered in `localStorage`, Esc closes, Tab is trapped in the dialog,
   background scroll locks, content remains crawlable and visible without JS).
-- Landing page: hero collage, product-type tiles, category tiles, Featured /
-  Latest grids, how-buying-works, Pinterest banner.
+- Landing page: hero collage, product-type tiles, category tiles, then the
+  full **All designs** catalog grid (first 48, Load more + pagination,
+  type/category/sort filters), how-buying-works, Pinterest banner.
 - Prominent Pinterest button (header, hero, splash, banner, product, footer)
   labelled **My Pins**, linking to the Created tab in a new tab.
 - Shop: labelled product-type/category/sort filters, obvious **Reset
@@ -93,9 +95,9 @@ Google Search Console.
 
 ## Catalog coverage
 
-504 products (2026-12-15 final rules; available-as counts with matching
-mockups: T-Shirts 487, Hoodies 193, Long Sleeve 149, Sweatshirts 94,
-Other Products 22, Tank Tops 3, Mugs 1, Caps & Hats 0 discovered).
+491 products (2026-12-15 copyright/broken-link audit; available-as counts
+with matching mockups: T-Shirts 479, Hoodies 188, Long Sleeve 144,
+Sweatshirts 93, Other Products 18, Tank Tops 3, Mugs 1, Caps & Hats 0).
 Discovery: 860 Pinterest pins → 625 pin products/destinations, merged with
 ViralStyle API, collection, known campaigns and marketplace scan; full
 verification checked 1,089 candidates. The seller dashboard total (822)
@@ -106,5 +108,5 @@ publicly discoverable; adding campaigns to a public ViralStyle collection
 appear here automatically on the next hourly sync, subject to final rules.
 
 **Fast sync:** Pinterest pins are merged every hour; API verification is
-diffed against a 7-day cache, rechecking only new/unknown candidates plus
-the stalest catalog slice (120/hour), 8-way bounded parallel.
+diffed against a cache, rechecking catalog buy links daily in stalest-first
+240/hour batches (8-way bounded parallel), then new candidates.
