@@ -214,6 +214,33 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 .section-head a{white-space:normal;text-align:right}
 .topbar{font-size:.78rem}
 }
+.kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.prose h2{margin-top:30px}
+.prose p:last-child{margin-bottom:0}
+.nav nav{gap:8px}
+.nav nav a{min-height:44px}
+.topbar{line-height:1.45}
+.card h3 a{transition:color .15s}
+.card h3 a:hover{color:var(--accent)}
+.card:focus-within{border-color:#46536f;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.grid>.note{grid-column:1/-1;text-align:center;padding:34px 20px;font-size:1.02rem}
+.dd-option[aria-selected="true"]::after{content:"✓";font-weight:900;margin-left:12px}
+.dd-menu{scrollbar-width:thin;scrollbar-color:#3a4767 transparent}
+.dd-menu::-webkit-scrollbar{width:8px}
+.dd-menu::-webkit-scrollbar-thumb{background:#3a4767;border-radius:99px}
+.load-more .btn{min-width:min(320px,100%);padding:15px 30px}
+#count{display:inline-flex;align-items:center;gap:9px}
+#count::before{content:"";width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 4px rgba(46,230,107,.16);flex:0 0 auto}
+.crumbs a{font-weight:700}
+.product .cat{display:inline-block;padding:2px 0}
+.product .cat:hover{color:var(--accent)}
+.cat-tile:focus-visible{outline-offset:3px}
+footer .logo{font-size:1.24rem}
+.foot-bottom span:first-child{color:var(--text);font-weight:800}
+.splash-card .logo{justify-content:center}
+.chips .chip{background:rgba(20,25,38,.72)}
+@media(max-width:760px){.card h3{font-size:.95rem}.filter-actions{margin-top:12px}}
+@media(max-width:430px){.topbar{padding:6px 10px}.nav nav a{font-size:.94rem}.card .body{padding:11px}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -469,9 +496,9 @@ def main():
         for typ in p["product_types"]:
             types.setdefault(typ, []).append(p)
     ordered_types = [(t, types[t]) for t in PRODUCT_TYPE_ORDER if t in types]
-    chips = "".join(f'<a class="chip" href="/categories/{slugify(c)}/">{esc(c)} ({len(v)})</a>'
+    chips = "".join(f'<a class="chip" href="/categories/{slugify(c)}/">{esc(c)}</a>'
                     for c, v in sorted(cats.items(), key=lambda kv: -len(kv[1])))
-    type_chips = "".join(f'<a class="chip" href="/types/{slugify(t)}/">{esc(t)} ({len(v)})</a>'
+    type_chips = "".join(f'<a class="chip" href="/types/{slugify(t)}/">{esc(t)}</a>'
                          for t, v in ordered_types)
     ranked = sorted([p for p in products if real_image(p)],
                     key=lambda p: (0 if "front" in p["image"] else 1, 0 if p.get("price") else 1))
@@ -533,11 +560,11 @@ def main():
                                        "/", home, home_schema, "")))
     urls += listing_pages("/shop/", "All Graphic Designs",
                           f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
-                          products, "Filter by product type or category, sort by price, and buy securely on ViralStyle.",
+                          products, "Filter by product type or design theme, then buy securely on ViralStyle.",
                           sorted(cats), [t for t, _ in ordered_types], products)
     cat_body = f"""<div class="wrap"><section><h1>Product Types &amp; Categories</h1><p class="muted prose">Shop by the actual product — hoodies, mugs, caps and more where available — or by design theme.</p>
 <h2>Shop by product type</h2><div class="cat-grid">{type_tiles()}</div></section>
-<section><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section></div>"""
+<section style="padding-top:8px"><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section></div>"""
     urls.append(write_page("/categories/", layout(f"Categories | {BRAND}",
                                                   f"Browse {BRAND} product types and categories, from t-shirts and hoodies to mugs and caps where available.",
                                                   "/categories/", cat_body)))

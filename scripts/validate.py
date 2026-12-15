@@ -166,9 +166,9 @@ def main():
     splash_sub = re.search(r'class="splash-sub"[^>]*>([^<]*)<', home)
     if splash_sub and any(ch.isdigit() for ch in splash_sub.group(1)):
         errors.append("welcome splash must not show a product count (sync changes it)")
-    for rel_page in ("index.html", "shop/index.html", "categories/index.html", "about/index.html"):
+    for rel_page in ("index.html", "shop/index.html", "categories/index.html", "about/index.html", "404.html"):
         txt = (dist / rel_page).read_text(encoding="utf-8") if (dist / rel_page).exists() else ""
-        if re.search(r"\b\d+ designs\b|Showing \d+ of \d+|Shop all \d+", txt):
+        if re.search(r"\b\d+ designs\b|Showing \d+ of \d+|Shop all \d+|class=\"chip\"[^>]*>[^<]*\(\d+\)|sort by price", txt):
             errors.append(f"visible product count must not show in {rel_page} (sync changes it)")
     if "localStorage" in app_js or "showSplash()" not in app_js:
         errors.append("welcome splash must show on every load without stored entered state")
