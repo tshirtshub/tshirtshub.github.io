@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-15T06:16:28.543701+00:00",
+  "last_run": "2026-12-15T06:24:21.267642+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -679,264 +679,264 @@
   "known_cursor": 0,
   "known_candidates": 1056,
   "known_checked_last_run": 240,
-  "known_verified_last_run": 240,
-  "known_rejected_last_run": 0,
+  "known_verified_last_run": 197,
+  "known_rejected_last_run": 43,
   "pinterest_pins_last_run": 867,
   "pinterest_candidates_last_run": 632,
-  "marketplace_cursor": 816,
+  "marketplace_cursor": 864,
   "marketplace_pages_last_run": [
     0,
-    768
+    816
   ],
   "removed_ended_last_run": 0,
-  "clean_removed_last_run": 42,
+  "clean_removed_last_run": 71,
   "candidate_cache": {
     "slug:we-didnt-even-kiss": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:are-you-okay-absolutely-not-bdhut-im-funn": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:women-dont-owe-you-shit": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:we-the-people-means-everyone": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:the-shirt-of-today": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:three-snails-and-a-moon": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:train-station": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:roses-are-red-kamalas-not-black": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:reated-chivalry": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:roll-for-concentration": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:talarico-for-texas": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:sorry-cant-baseball-bye": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:strokin": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:roll-for-0-p-emotional-damage": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:r2d2": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:pink-floyd-wish-you-here-t-shirt": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:muffin": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:nice-shirtfj": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:make-america-minneapolis": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:my-tolerance-for-people-lasts-this-long": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:pbs-is-punk": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:no-balance": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:limited-edition3": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:limited-edition": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:im-coming-to-the-cottage": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:if-yall-had-just-listened-to-black-wome": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:im-that-crazy-hispanic-fan": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-want-to-cry-but-have-sht-to-do": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-have-3-dollars": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-support-womens-rights-wrongs": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-like-coffee": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-forget-what-eight-was-for": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-have-otsd": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:i-dont-care-how-many-girls-make-him-lau": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:he-wasnt-shot-he-didnt-win-hes-on-t": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:grantifa": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obayhma-united-states": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:gen-x-lots-of-memories-no-evidence": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:gulf-of-mexico-kennedy-center-lake-onta": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:eeat-the-rich": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:fuckmy-biscuit": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:dr-jermaine-johnson-governor": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:excuse-my-bay-area-attitude": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:dont-come-in-right-now-im-trying-to-f": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:connor-storrie-on-top-of-me-t-shirt-hea": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:black-engineer": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:cat-carrying-shirt": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:ancestral-intelligence": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:connor-storrie-mumford-sons": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:crockett-texas-tough": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:blood-stains-are-red": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:alan": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:terrible-things-are-happening-outside": {
-      "ts": 1797315364.504406,
+      "ts": 1797315835.3904107,
       "status": "ok"
     },
     "slug:ight-aids-not-people-vintage-anti-stigm": {
@@ -3073,6 +3073,718 @@
     },
     "id:ypp436": {
       "ts": 1797315364.504406,
+      "status": "ok"
+    },
+    "id:XrQKMP": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:wyXBnV": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:9AEZGQ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:KJ3nWR": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:7E9xa4": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:AGZD60": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:m4vDbE": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:8LbDz0": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:disappointments-all-of-you": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:9AE2Yo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:lw8Ryw": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:lw8a7Q": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:YEJZZp": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:aOyq9q": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:XrrLDB": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:0YYbyK": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:crazy-bestie-protective-quote-bold-typo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:contains-aftermarket-parts-funny-knee-r": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:nJlR3w": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:pG96KJ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:8LbEVo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:zpp5kK": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:W2PqMa": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:EOOGJD": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:x22Db2": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:call-me-new-england-massive-huguetits-f": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:JxamRZ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:6v61ZE": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:GkkEDO": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:8LbRxM": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:1ay80A": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:544xX9": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:Gkkr5L": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:7EERqx": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:GkkE3M": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:bold-quotes-retro-graphics-and-iconic-st": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:blue-was-never-my-color-funny-meme": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:544w0X": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:PKx5PJ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:nJlWA0": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:54Ve41": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:bMqO2R": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:0YYZOY": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:e44Q9m": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:k55MZL": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:oLvx0r": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:1aaEbR": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:rnmQ2L": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:AGZKnQ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:zp6Qaz": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:YEJAnk": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:zp64VX": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:zp6QEB": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:0YYbRL": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:m4vZRw": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:0YlbqY": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:RqqE7b": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:7EEl0b": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:anatomy-of-a-bumblebee-funny-insect-grap": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:AGZB7m": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:zppwOz": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:k5Gzew": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:vZXpAK": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:vZX7aV": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:a-penny-for-your-thought-funny-quote-te": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:rnmOQa": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:JxaDZQ": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:QEl884": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:wyyLaO": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:lk-know-stamp-distressed-red-streetwear": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:m4v2o0": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:qJJQLl": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:BAArmV": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:anti-fascist-street-art-stencil": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:4ZZxPM": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:x22wMO": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:aOy62a": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:nJl17r": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:54VEeD": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:QEloG4": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:KJ3kzZ": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:funny-halloween-trump-supporter-politica": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:festive-as-fck-funny-christmas-cat": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:YEJOxQ": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:m4vP2w": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:angel-reese-2026-dpoy-basketball-design": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:m4vP1O": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:XrQK45": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:nice-ish-christmas-tree-funny-holiday-ts": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:better-a-witch-than-a-nazi-anti-hate-st": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:hold-on-im-texting-my-dad-ouija-board-g": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:rnmQ1k": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:hellfire-gym-demon-skull-hardcore-fitne": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:santa-got-that-christmas-smile": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:KJ3bkZ": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:i-dont-need-santa-funny-christmas": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:544y7D": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:VKKAY4": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:XrQDkB": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:XrrJ2K": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:e49Qlb": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:AGZK5J": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:aOy8aM": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:PKx1ED": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:zp65rl": {
+      "ts": 1797315835.3904107,
+      "status": "broken-or-ended-link"
+    },
+    "id:9AE2GP": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:BAL3Lo": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:YEJABQ": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:Z4mVlA": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:GkJoKe": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:8LbPpo": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:LZWokm": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:-middle-earth-chiking-club": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:Fuckng": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:Hblimited-edition": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:a-stupid-person-elected-by-stupid-people": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:GkJoWO": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:abolish-ice": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:RqLE8k": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:VKEnnM": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "id:m4vPLO": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:abort-abbott": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:always-late-but-pretty-sure-worth-the-wa": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:aja-wilson-shirt": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "id:k5G2rl": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:apologies-accepted-access-denied-funny-s": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:amaze": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:authenticity-over-approval-black-cat-fun": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:anti-trump": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:bang-chans": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:basketball-victory-duo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:baseball-inspired-math-6-4-3-2-double-pl": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:basketball-legends-all-stars-vintage-des": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:be-careful-who-you-trust-salt-and-sugar": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:be-the-light-inspirational-quote-peace-": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:believe-in-kindness-colorful-diversity": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:be-your-own-superhero-vibrant-comic-bo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:benito-bowl": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:big-fan-of-human-rights": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:big-colab": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:blue-sky-santa-fe-retro-southwestern-de": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:blizzard": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:coffee-and-chaos-gothic-demon-girl-skul": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:bruh-english-bulldog-funny-dog-lover-gr": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:cat-tee": {
+      "ts": 1797315835.3904107,
+      "status": "broken-or-ended-link"
+    },
+    "slug:cancer-fighter-pink-ribbon-strength-and": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:canada": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:chicken-game-funny-cartoon-chicken-humor": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:champions": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:contains-aftermarket-parts-tee-design": {
+      "ts": 1797315835.3904107,
+      "status": "broken-or-ended-link"
+    },
+    "slug:colorful-hockey-team-logo-design": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:caucasians": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:cool-mum-est-2026-australian-heeler-s": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:cookies": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:demon-cat": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:cough-cough-flavorful": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:cute-cartoon-character-wheel-design": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:creepy-puppet-horror-night-design": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:crazy-is-my-superpower-funny-pink-graff": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:darmok-and-jalad-retro-sci-fi-inspired-v": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-scare-me-i-poop-easily-funny-hall": {
+      "ts": 1797315835.3904107,
+      "status": "excluded"
+    },
+    "slug:die-mad-about-it-funny-skull-retro-gra": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:cowboy-bebop-or-something": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dear-eyelashes-wishbones-pennies-dandeli": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:donny-the-quicker-fucker-upper-funny-pol": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-care-didnt-ask-funny-hyunjin-mem": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-flatter-yourself-funny-short-perso": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-complain-adjust-motivational-quo": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-test-me-funny-quote": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-tell-hongjoong-graphic-design": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-use-ai-to-make-art-funny-artist-h": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dont-worry-nobodys-doing-me-either-fu": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:duck-fuke": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:dump-him-funny-sassy-girl-power-retro-ty": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:elect-black-women-bold-empowerment-and-v": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:electrical-engineer-dancing-skeleton-fun": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:emotional-support-drinking-buddy-funny-d": {
+      "ts": 1797315835.3904107,
+      "status": "ok"
+    },
+    "slug:emmigrants-are-not-criminals-but-the-pre": {
+      "ts": 1797315835.3904107,
       "status": "ok"
     }
   },
