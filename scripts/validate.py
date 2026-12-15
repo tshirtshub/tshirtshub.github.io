@@ -141,7 +141,7 @@ def main():
         page = dist / "types" / slugify(typ) / "index.html"
         if not page.exists():
             errors.append(f"missing product-type page: {typ}")
-        elif f"Browse {typ.lower()} designs" not in page.read_text(encoding="utf-8"):
+        elif f"Browse graphic {typ.lower()}" not in page.read_text(encoding="utf-8"):
             errors.append(f"product-type page count mismatch: {typ} expected {count}")
     for page in html_files:
         text = page.read_text(encoding="utf-8")

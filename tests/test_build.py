@@ -168,3 +168,14 @@ class RedesignTest(unittest.TestCase):
         for needle in ("load-more", "reset-filters", "shownCount+=48", "Matching designs"):
             self.assertIn(needle, build.JS)
         self.assertNotIn("showing first 96", build.JS)
+
+
+class SeoTest(unittest.TestCase):
+    def test_layout_og_locale_and_footer_internal_links(self):
+        html = build.layout("Funny T-Shirts | T-shirts Hub", "Shop funny tees.", "/", "<h1>Funny</h1>")
+        self.assertIn('property="og:locale" content="en_US"', html)
+        self.assertIn('href="/types/t-shirts/"', html)
+        self.assertIn("Graphic t-shirts", html)
+
+    def test_card_alt_includes_product_type(self):
+        self.assertIn("graphic hoodies design", build.card(PRODUCT))

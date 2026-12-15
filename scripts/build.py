@@ -425,7 +425,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 {f'<link rel="canonical" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
-<meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">
+<meta property="og:locale" content="en_US"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canon)}"><meta property="og:image" content="{esc(og_image)}">
 <meta property="og:image:alt" content="{esc(BRAND + ' store banner with graphic t-shirts' if is_banner else title)}">
@@ -444,7 +444,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a><a href="/contact/">Contact &amp; custom designs</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/about/">About &amp; how buying works</a><a href="/contact/">Contact &amp; custom designs</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
@@ -458,7 +458,7 @@ def card(p, eager=False, image_type=""):
     types = product_types(p)
     if image_type in types:
         types = [image_type] + [t for t in types if t != image_type]
-    media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">' 
+    media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"] + " graphic " + types[0].lower() + " design")}">' 
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     ended = str(p.get("status") or "ONLINE").upper() != "ONLINE"
     status = f'<span class="status ended">{esc(p.get("status"))}</span>' if ended else ""
@@ -519,12 +519,16 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
         page_desc = desc if page == 1 else f"{desc} Page {page} of {total}."
         schema = None
         if page == 1:
-            schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": page_title,
+            schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": page_title,
                       "description": page_desc, "url": BASE + path,
+                      "isPartOf": {"@type": "WebSite", "name": BRAND, "url": BASE + "/"},
                       "mainEntity": {"@type": "ItemList", "numberOfItems": len(products),
                                      "itemListElement": [{"@type": "ListItem", "position": i + 1,
                                                           "url": BASE + p["path"], "name": p["title"]}
-                                                         for i, p in enumerate(chunk)]}}
+                                                         for i, p in enumerate(chunk)]}},
+                      {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                          {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                          {"@type": "ListItem", "position": 2, "name": title, "item": BASE + base_path}]}]
         extra = ""
         if page > 1:
             prev = base_path if page == 2 else f"{base_path}page/{page - 1}/"
@@ -609,38 +613,46 @@ def main():
     home_schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": BRAND, "url": BASE + "/",
          "logo": BASE + "/assets/icon-512.png",
-         "sameAs": [PIN_URL] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
+         "sameAs": [PIN_URL, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}}]}
     home = f"""<div class="wrap">
 <section id="all-designs" style="padding-top:28px"><span class="kicker">Updated hourly</span>
-<h1 style="margin:8px 0 6px">All designs</h1>
-<p class="muted prose" style="margin:0">Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
+<h1 style="margin:8px 0 6px">Funny &amp; Viral Graphic T-Shirts</h1>
+<p class="muted prose" style="margin:0">All designs in one place: unique funny t-shirts, quote tees, streetwear graphics, hoodies, sweatshirts, mugs and more. Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
 <div class="grid" id="grid">{''.join(card(p, eager=i<8) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
-</section></div>"""
-    urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
-                                       f"Shop funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
+</section>
+<section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
+<p class="muted prose">Looking for a funny gift tee, a bold quote shirt, a retro graphic or a streetwear design? Start with a product type, then narrow by theme. New designs are added hourly and every design checks out securely on ViralStyle, where you choose size and colour.</p>
+<div class="chips">{type_chips}</div><div class="chips">{chips}</div></section></div>"""
+    urls.append(write_page("/", layout(f"Funny & Viral Graphic T-Shirts, Hoodies & Gifts | {BRAND}",
+                                       f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs hourly, secure checkout on ViralStyle.",
                                        "/", home, home_schema, "", splash_images=splash_imgs)))
-    urls += listing_pages("/shop/", "All Graphic Designs",
-                          f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
-                          products, "Filter by product type or design theme, then buy securely on ViralStyle.",
+    urls += listing_pages("/shop/", "Graphic T-Shirts, Hoodies & Unique Gifts",
+                          f"Browse funny graphic t-shirts, hoodies, sweatshirts and unique gift designs at {BRAND}. Filter by product and theme, buy securely on ViralStyle.",
+                          products, "Every design in the store: funny tees, quote shirts, retro and streetwear graphics. Filter by product type or design theme, then buy securely on ViralStyle.",
                           sorted(cats), [t for t, _ in ordered_types], products)
     cat_body = f"""<div class="wrap"><section><h1>Product Types &amp; Categories</h1><p class="muted prose">Shop by the actual product — hoodies, mugs, caps and more where available — or by design theme.</p>
 <h2>Shop by product type</h2><div class="cat-grid">{type_tiles()}</div></section>
 <section style="padding-top:8px"><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section></div>"""
-    urls.append(write_page("/categories/", layout(f"Categories | {BRAND}",
+    cat_schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "T-Shirt Categories & Product Types",
+                   "description": f"Browse {BRAND} graphic t-shirt categories and product types.", "url": BASE + "/categories/"},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                      {"@type": "ListItem", "position": 2, "name": "Categories", "item": BASE + "/categories/"}]}]
+    urls.append(write_page("/categories/", layout(f"T-Shirt Categories & Product Types | {BRAND}",
                                                   f"Browse {BRAND} product types and categories, from t-shirts and hoodies to mugs and caps where available.",
-                                                  "/categories/", cat_body)))
+                                                  "/categories/", cat_body, cat_schema)))
     for cat, items in sorted(cats.items()):
         urls += listing_pages(f"/categories/{slugify(cat)}/", f"{cat} T-Shirts",
-                              f"Shop {cat.lower()} graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
-                              items, f"Browse {cat.lower()} designs in the collection.")
+                              f"Shop {cat.lower()} graphic t-shirts and hoodies at {BRAND}. Unique prints, secure checkout on ViralStyle.",
+                              items, f"Browse {cat.lower()} t-shirt and hoodie designs — funny, bold and gift-ready graphics, updated hourly.")
     for typ, items in ordered_types:
-        urls += listing_pages(f"/types/{slugify(typ)}/", typ,
-                              f"Shop {typ.lower()} designs at {BRAND}. Secure checkout on ViralStyle.",
-                              items, f"Browse {typ.lower()} designs in the collection.", image_type=typ)
+        urls += listing_pages(f"/types/{slugify(typ)}/", f"Graphic {typ}",
+                              f"Shop graphic {typ.lower()} with funny, viral and quote designs at {BRAND}. Secure checkout on ViralStyle.",
+                              items, f"Browse graphic {typ.lower()}: funny, viral, retro and streetwear designs, updated hourly.", image_type=typ)
     from collections import Counter
     title_counts = Counter(p["title"].strip().lower() for p in products)
     for p in products:
@@ -664,16 +676,16 @@ def main():
         if len(related) < 4:
             related += [x for x in products if x is not p and x not in related][:4 - len(related)]
         image = real_image(p)
-        img = f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">' 
+        img = f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"] + " graphic " + p["product_type"].lower() + " design")}">' 
         desc = p["_desc"]
         schema = [{"@context": "https://schema.org", "@type": "Product", "name": p["title"],
                    "description": desc, "url": BASE + p["path"], "brand": {"@type": "Brand", "name": BRAND},
                    **({"image": p["image"] if p["image"].startswith("http") else BASE + p["image"]} if p.get("image") else {}),
-                   "category": p["product_type"],
+                   "category": p["product_type"], "sku": str(p.get("alt_id") or p["id"]),
                    **({"offers": {"@type": "Offer", "url": p["url"], "priceCurrency": p.get("currency", "USD"),
                                   "price": f"{float(p['price']):.2f}",
                                   "availability": "https://schema.org/InStock" if str(p.get("status") or "ONLINE").upper() == "ONLINE" else "https://schema.org/OutOfStock",
-                                  "itemCondition": "https://schema.org/NewCondition"}} if p.get("price") else {})},
+                                  "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": BRAND}}} if p.get("price") else {})},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                       {"@type": "ListItem", "position": 2, "name": p["product_type"],
@@ -707,7 +719,10 @@ def main():
 </div>
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
-    urls.append(write_page("/about/", layout(f"About | {BRAND}", f"About {BRAND} and how buying graphic tees through ViralStyle works.", "/about/", about)))
+    about_schema = {"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "url": BASE + "/about/",
+                    "mainEntity": {"@type": "Organization", "name": BRAND, "url": BASE + "/",
+                                   "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_URL]}}
+    urls.append(write_page("/about/", layout(f"About {BRAND} – Graphic Tee Store", f"About {BRAND}, the funny and viral graphic t-shirt store, and how buying tees and hoodies through ViralStyle works.", "/about/", about, about_schema)))
 
     contact = f"""<div class="wrap"><section><div class="prose"><span class="kicker">Custom design requests</span>
 <h1>Contact {BRAND}</h1>
