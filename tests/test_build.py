@@ -100,7 +100,7 @@ if __name__ == "__main__":
 
 class RedesignTest(unittest.TestCase):
     def test_splash_versioned_key_and_force_param(self):
-        self.assertIn("tshirtsHubEnteredV2", build.JS)
+        self.assertIn("tshirtsHubEnteredV3", build.JS)
         self.assertIn("forceSplash", build.JS)
 
     def test_no_placeholder_cards_and_type_filter(self):

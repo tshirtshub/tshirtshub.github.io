@@ -77,7 +77,7 @@ section{padding:40px 0}
 .section-head h2{margin:0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin:24px 0 8px;align-items:end}
+.toolbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;margin:24px 0 8px;align-items:end}
 .toolbar label{display:grid;gap:6px;font-weight:800;font-size:.86rem;color:var(--muted)}
 .toolbar .reset{min-height:48px}
 .load-more{display:flex;justify-content:center;padding:20px 0 8px}
@@ -205,12 +205,12 @@ html{scroll-behavior:auto}
 
 JS = r"""
 const splash=document.querySelector('#splash');
-if(splash){let entered=false;try{entered=localStorage.getItem('tshirtsHubEnteredV2')==='1'}catch(e){}
+if(splash){let entered=false;try{entered=localStorage.getItem('tshirtsHubEnteredV3')==='1'}catch(e){}
 const forceSplash=new URLSearchParams(location.search).has('splash');
 if(forceSplash||!entered){splash.hidden=false;document.body.classList.add('locked');
 const enter=splash.querySelector('#enter-shop');if(enter)enter.focus();
 const close=()=>{splash.hidden=true;document.body.classList.remove('locked');
-try{localStorage.setItem('tshirtsHubEnteredV2','1')}catch(e){}
+try{localStorage.setItem('tshirtsHubEnteredV3','1')}catch(e){}
 const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
 if(enter)enter.addEventListener('click',close);
 splash.addEventListener('keydown',e=>{
@@ -224,7 +224,7 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
-const sort=document.querySelector('#sort'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
+const sort=document.querySelector('#sort'),priceSel=document.querySelector('#price'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -243,17 +243,18 @@ if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
 if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
 function apply(){if(!grid||!catalog.length)return;
-const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new';
-if(!catVal&&!typeVal&&sortVal==='new'){grid.innerHTML=originalGrid;
+const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new',priceVal=priceSel?priceSel.value:'';
+if(!catVal&&!typeVal&&!priceVal&&sortVal==='new'){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
-filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
+filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal))&&(!priceVal||(p.price&&p.price>=Number(priceVal.split('-')[0])&&p.price<=Number(priceVal.split('-')[1]))));
 if(sortVal==='price-low')filteredRows=[...filteredRows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
 if(sortVal==='price-high')filteredRows=[...filteredRows].sort((a,b)=>(b.price??-1)-(a.price??-1));
 if(sortVal==='title')filteredRows=[...filteredRows].sort((a,b)=>a.title.localeCompare(b.title));
 shownCount=48;renderFiltered();}
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
-if(resetBtn)resetBtn.addEventListener('click',()=>{if(cat)cat.value='';if(typeSel)typeSel.value='';if(sort)sort.value='new';apply();});
+if(resetBtn)resetBtn.addEventListener('click',()=>{if(cat)cat.value='';if(typeSel)typeSel.value='';if(sort)sort.value='new';if(priceSel)priceSel.value='';apply();});
 if(sort)sort.addEventListener('change',apply);
+if(priceSel)priceSel.addEventListener('change',apply);
 if(cat)cat.addEventListener('change',apply);
 if(typeSel)typeSel.addEventListener('change',apply);
 """
@@ -357,8 +358,9 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
     options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
     type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
     catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
-    return f"""<div class="toolbar"><label>Product type<select id="product-type"><option value="">All product types</option>{type_options}</select></label>
-<label>Category<select id="category"><option value="">All categories</option>{options}</select></label>
+    return f"""<div class="toolbar"><label>Categories<select id="category"><option value="">All categories</option>{options}</select></label>
+<label>Prices<select id="price"><option value="">All prices</option><option value="0-20">Under $20</option><option value="20-25">$20–$25</option><option value="25-35">$25–$35</option><option value="35-999">$35+</option></select></label>
+<label>Design type<select id="product-type"><option value="">All design types</option>{type_options}</select></label>
 <label>Sort by<select id="sort"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
 <option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></label>
 <button class="btn secondary reset" id="reset-filters" type="button">Reset filters</button></div>
@@ -475,8 +477,8 @@ def main():
          "publisher": {"@type": "Organization", "name": BRAND}}]}
     splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc" hidden>
 <div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
-<h2 id="splash-title">Graphic tees people <span class="grad">actually ask for.</span></h2>
-<p class="splash-sub" id="splash-desc">{len(products)} funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Updated hourly, bought securely on ViralStyle.</p>
+<h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
+<p class="splash-sub" id="splash-desc">{len(products)} funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
 <div class="splash-imgs">{''.join(f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
 <p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
