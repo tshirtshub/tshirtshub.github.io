@@ -326,3 +326,15 @@ sync exactly every 24 hours.
   Incremental sync ~1 min, concurrency group prevents overlap.
 - Proven: schedule event fires and succeeds. Waiting: confirm both
   :17 and :47 slots fire over the next hours; GitHub may still delay.
+
+## Newest-first ordering — 2026-12-15 ~17:53 UTC
+- Pinterest board feed order is newest pin first (no created_at exposed).
+  Sync stores pin_position + sort_at (discovery/new-pin timestamp);
+  homepage/shop/category grids sort newest synced/pinned first. A product
+  newly pinned since last sync (seen_pin_urls diff) jumps to the front.
+- Verified live: first cards = newest board pins in order (Gridiron
+  Bound, Crazy Bestie, Toni Centered, Every Time You Punch a Nazi,
+  Everyone's Reality Is Different Giraffe). Catalog 511 after sync.
+- How Mohamed can tell sync worked: new pin appears as first card on
+  homepage within the next hourly sync (:17/:47 UTC, GitHub may delay);
+  scheduled run proven 2026-12-15 14:40 UTC success.
