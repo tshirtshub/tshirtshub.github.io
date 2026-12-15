@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, campaign_id, is_excluded, load_json, product_type_from_name, save_json
+from store_common import ROOT, campaign_id, clean_products, is_excluded, load_json, product_slug_from_url, product_type_from_name, quality_reason, save_json
 
 CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[A-Za-z0-9-]+)/?)["\']', re.I)
 IMG_TAG_RE = re.compile(r'<img\b[^>]*>', re.I)
@@ -323,6 +323,32 @@ def parse_pinterest_pins(pins):
             seen.add(url); out.append(("slug", m.group(1)))
     return out
 
+def parse_marketplace_hits(payload):
+    """nicolasanna campaign slugs from a public marketplace API page."""
+    out=[]
+    for hit in ((payload.get("data") or {}).get("hits") or []):
+        if hit.get("creator_slug") != "nicolasanna":
+            continue
+        slug = product_slug_from_url(normalize_url(hit.get("uri", ""))) or str(hit.get("campaign_slug") or "")
+        if slug and ("slug", slug) not in out:
+            out.append(("slug", slug))
+    return out
+
+def discover_marketplace_candidates(cfg, token, state, delay):
+    """Scan newest + one rotating marketplace page (no seller filter exists)."""
+    found, pages = [], []
+    cursor = int(state.get("marketplace_cursor", 0)) % 4200
+    for frm in dict.fromkeys([0, cursor]):
+        query = urllib.parse.quote(f"from={frm}&size=48&sort=age:DESC", safe="=&[]:")
+        payload = fetch_json(f"{API_BASE}/public/marketplace?{query}", cfg, token)
+        hits = parse_marketplace_hits(payload)
+        found.extend(c for c in hits if c not in found)
+        pages.append(frm)
+        time.sleep(delay)
+    state["marketplace_cursor"] = (cursor + 48) % 4200
+    state["marketplace_pages_last_run"] = pages
+    return found
+
 def discover_pinterest_candidates(cfg, delay):
     """Page the public board feed (gated=false exposes destination links).
 
@@ -373,6 +399,10 @@ def main():
     known = load_json("data/known-campaigns.json", {"campaign_ids": [], "slugs": []})
     products = catalog.get("products", [])
     before = len(products)
+    products, pre_removed = clean_products(products, exclusions)
+    if pre_removed:
+        from collections import Counter
+        print(f"clean catalog: removed {len(pre_removed)} problem/duplicate products {dict(Counter(r for _, r in pre_removed))}")
     today = datetime.now(timezone.utc).date().isoformat()
     delay = float(cfg["sync"].get("request_delay_seconds", 1.5))
     totals = {"added": 0, "updated": 0, "excluded": 0}
@@ -435,6 +465,15 @@ def main():
         state["pinterest_candidates_last_run"] = len(pin_candidates)
     except Exception as e:
         print(f"pinterest discovery failed ({e}); using known candidates only")
+    if token:
+        try:
+            market_candidates = discover_marketplace_candidates(cfg, token, state, delay)
+            print(f"marketplace: {len(market_candidates)} nicolasanna candidates on scanned pages")
+            candidates = market_candidates + [c for c in candidates if c not in set(market_candidates)]
+        except Exception as e:
+            print(f"marketplace discovery failed ({e}); continuing")
+    excluded_slugs = set(exclusions.get("excluded_slugs", []))
+    candidates = [c for c in candidates if not (c[0] == "slug" and c[1] in excluded_slugs)]
     candidates = missing_type_slugs + [c for c in candidates if c not in set(missing_type_slugs)]
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 60)))
     cursor = 0 if missing_type_slugs else (int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0)
@@ -443,6 +482,14 @@ def main():
         try: token = public_token(cfg)
         except Exception as e: print(f"public token failed ({e}); known verification skipped")
     checked = 0
+    removed_ended = 0
+    def drop_existing(kind, value):
+        nonlocal products, removed_ended
+        kept = [p for p in products if not (
+            (kind == "slug" and product_slug_from_url(p.get("url", "")) == value) or
+            (kind == "id" and p.get("alt_id") == value))]
+        removed_ended += len(products) - len(kept)
+        products = kept
     for kind, value in batch:
         if not token: break
         checked += 1
@@ -453,17 +500,21 @@ def main():
                     rejected_known += 1; totals["excluded"] += 1; continue
                 slug = slug_from_campaign_html(fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg))
                 if not slug:
-                    rejected_known += 1; continue
+                    rejected_known += 1; drop_existing(kind, value); continue
                 time.sleep(delay)
             payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
             prod = parse_campaign_api(payload)
             if not prod:
-                rejected_known += 1; continue
+                rejected_known += 1; drop_existing(kind, value); continue
+            if quality_reason(prod, exclusions):
+                rejected_known += 1; drop_existing(kind, value); continue
             discovered += 1; verified_known += 1
             products, stats, seen = merge_products(products, [prod], exclusions, today)
             for k in totals: totals[k] += stats[k]
         except urllib.error.HTTPError as e:
             rejected_known += 1
+            if e.code in (404, 410):
+                drop_existing(kind, value)
             if e.code in (403, 429):
                 print(f"known verification stopped on HTTP {e.code}; cursor preserved at checked={checked}")
                 break
@@ -472,6 +523,10 @@ def main():
         time.sleep(delay)
     if candidates and checked:
         state["known_cursor"] = (cursor + checked) % len(candidates)
+    products, final_removed = clean_products(products, exclusions)
+    if final_removed:
+        from collections import Counter
+        print(f"clean catalog final: removed {len(final_removed)} {dict(Counter(r for _, r in final_removed))}")
     if cycle_complete:
         products, streak = prune_absent(products, seen_cycle, state.get("absent_streak", {}))
         state["absent_streak"] = streak
@@ -480,17 +535,22 @@ def main():
                   "last_run": datetime.now(timezone.utc).isoformat(),
                   "cycle_complete": cycle_complete, "fetched_pages_last_run": fetched,
                   "known_candidates": len(candidates), "known_checked_last_run": checked,
-                  "known_verified_last_run": verified_known, "known_rejected_last_run": rejected_known})
+                  "known_verified_last_run": verified_known, "known_rejected_last_run": rejected_known,
+                  "removed_ended_last_run": removed_ended, "clean_removed_last_run": len(pre_removed) + len(final_removed)})
     print(f"before={before} discovered={discovered} verified_known={verified_known} rejected_known={rejected_known} "
           f"added={totals['added']} updated={totals['updated']} excluded={totals['excluded']} total={len(products)} "
           f"known_cursor={state.get('known_cursor',0)}/{len(candidates)} cycle_complete={cycle_complete}")
-    if fetched == 0 and verified_known == 0:
+    if fetched == 0 and verified_known == 0 and not pre_removed and not final_removed and not removed_ended:
         print("Nothing fetched; catalog left untouched.")
         return 2
     if not args.dry_run:
         save_json("data/products.json", {"generated_at": datetime.now(timezone.utc).isoformat(),
                                         "source": "viralstyle-public-api+known-campaign-verification", "products": products})
         save_json("data/sync-state.json", state)
+        known_slugs = sorted(set(known.get("slugs", [])) | {product_slug_from_url(p.get("url", "")) for p in products} - {""})
+        if known_slugs != known.get("slugs", []):
+            known["slugs"] = known_slugs
+            save_json("data/known-campaigns.json", known)
     return 0
 
 if __name__ == "__main__":

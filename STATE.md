@@ -191,3 +191,35 @@ sync exactly every 24 hours.
 - 33 tests pass; build 543 products / 593 sitemap URLs; validate OK.
   Screenshot QA 390/768/1440 (headless cannot load ViralStyle mockups
   through the sandbox proxy; layout/placeholder/alignment verified).
+
+## Clean catalog + share preview — 2026-12-15
+- User screenshots showed blank white hoodie "Shirt", duplicate
+  "are you okay…" placeholder cards, confusing shop counts.
+- Image audit: all 536 image URLs HTTP 200; 7 no-image; visual contact-sheet
+  audit of all 543 found blank Shirt + blank CANADA'S ALREADY GREAT hoodie,
+  weed (I like dogs), alcohol (Gods Drunkest Driver, Drinking Buddy),
+  Jesus-figure PENDEJOS, swastika-figure Anti Fascist, Pope-quote Woke,
+  Fallopians fake-verse — all excluded by slug/term.
+- `clean_products` in store_common enforces every sync/build/validate:
+  real image, proper non-generic title, price, known type, nicolasanna link,
+  exclusions, duplicate design/title dedupe (core-token + fuzzy).
+  Sync also drops verified-ended (not ONLINE/404) and scans marketplace
+  newest + rotating page hourly (0 nicolasanna found on scanned pages;
+  creator filters return HTTP 500, no seller endpoint).
+- Sync 2026-12-15: before=543, clean removed 48 + final 8 duplicates,
+  added 15, verified_known=153, rejected=27, **total=495 clean**
+  (T-Shirts 467, Hoodies 17, Long Sleeve 6, Sweatshirts 2, Mugs 2,
+  Tank Tops 1; no caps etc. in clean catalog).
+- Shop simplified: labelled filters, Reset filters, "Showing 48 of 495 —
+  page 1 of 11", Load more while filtering, no placeholder cards
+  (image-error fallback = store banner). Homepage marquee/trending removed.
+- Share preview: assets/og-image.jpg 1200×630 logo+shirts banner, default
+  og/twitter image with type/dimensions/alt; product pages use mockup;
+  icon-192/512 + apple-touch-icon + manifest icons.
+- 37 tests pass; build 495 products/543 sitemap URLs; validate OK.
+  Screenshot QA 390/1440 home splash/shop/categories/hoodies aligned
+  (external mockups blocked in headless QA, branded fallback shown;
+  image URLs verified by HTTP audit).
+- Remaining gap to 822: ended/excluded/duplicate/generic/no-image plus
+  never-pinned/recorded campaigns are not publicly discoverable. Close it
+  via public collection with all campaigns or dashboard URL export.

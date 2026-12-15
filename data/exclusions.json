@@ -1,1 +1,64 @@
-{"blocked_terms":["jesus","christ","christian","bible","prayer","pray","god","satan","cross","church","prophet","muhammad","allah","quran","mosque","synagogue","rabbi","torah","beer","wine","vodka","whiskey","alcohol","drunk","weed","cannabis","marijuana","420"],"campaign_ids":["Ov6Wp5","e49nz2","7E9RP7","W2PywK","k5GzZL","XraDm5","aOyXP4"],"url_fragments":["kill-the-klan","kill the klan"]}
+{
+  "blocked_terms": [
+    "420",
+    "alcohol",
+    "allah",
+    "beer",
+    "bible",
+    "cannabis",
+    "christ",
+    "christian",
+    "church",
+    "cross",
+    "drinking",
+    "drunk",
+    "drunkest",
+    "fallopians",
+    "god",
+    "jesus",
+    "marijuana",
+    "mosque",
+    "muhammad",
+    "pope",
+    "pray",
+    "prayer",
+    "prophet",
+    "quran",
+    "rabbi",
+    "satan",
+    "swastika",
+    "synagogue",
+    "torah",
+    "vodka",
+    "weed",
+    "whiskey",
+    "wine"
+  ],
+  "campaign_ids": [
+    "Ov6Wp5",
+    "e49nz2",
+    "7E9RP7",
+    "W2PywK",
+    "k5GzZL",
+    "XraDm5",
+    "aOyXP4"
+  ],
+  "url_fragments": [
+    "kill-the-klan",
+    "kill the klan"
+  ],
+  "excluded_slugs": [
+    "shirt",
+    "canadas-already-great",
+    "i-like-dogs",
+    "gods-drunkest-driver-funny-vintage-quot",
+    "emotional-support-drinking-buddy-funny-d",
+    "pendejos-all-for-you",
+    "anti-fascist-street-art-stencil",
+    "woke-is-no-insult-compassion-grace-jus",
+    "he-who-hath-not-a-uterus-should-shut-the",
+    "funny-sarcastic-quote-tee-bucket-list-huY",
+    "gen-z",
+    "emmigrants-are-not-criminals-but-the-pre"
+  ]
+}

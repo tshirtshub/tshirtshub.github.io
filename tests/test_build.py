@@ -47,9 +47,8 @@ class RenderTest(unittest.TestCase):
         self.assertIn('loading="lazy"', html)
         self.assertIn('width="600" height="600"', html)
 
-    def test_card_without_image_or_price_keeps_alignment_hooks(self):
-        html = build.card({**PRODUCT, "image": "", "price": None})
-        self.assertIn("placeholder", html)
+    def test_card_without_price_keeps_alignment_hooks(self):
+        html = build.card({**PRODUCT, "price": None})
         self.assertIn('<span class="price" aria-hidden="true"></span>', html)
 
     def test_price_and_meta_desc(self):
@@ -104,11 +103,23 @@ class RedesignTest(unittest.TestCase):
         self.assertIn("tshirtsHubEnteredV2", build.JS)
         self.assertIn("forceSplash", build.JS)
 
-    def test_generic_render_image_becomes_title_placeholder(self):
-        html = build.card({**PRODUCT, "image": "https://assets.viralstyle.com/product-images/icon-thumbnails/shirt_render_large.png"})
-        self.assertIn("placeholder", html)
-        self.assertIn("ph-title", html)
-        self.assertNotIn("shirt_render", html)
+    def test_no_placeholder_cards(self):
+        self.assertNotIn("placeholder", build.CSS)
+        self.assertNotIn("placeholder", build.JS)
 
     def test_image_error_fallback_js(self):
         self.assertIn("dataset.fallback", build.JS)
+        self.assertIn("/assets/og-image.jpg", build.JS)
+
+    def test_default_og_banner_meta(self):
+        html = build.layout("Shop | T-shirts Hub", "Browse.", "/shop/", "<h1>Shop</h1>")
+        self.assertIn('property="og:image" content="https://tshirtshub.github.io/assets/og-image.jpg"', html)
+        self.assertIn('property="og:image:width" content="1200"', html)
+        self.assertIn('property="og:image:height" content="630"', html)
+        self.assertIn('name="twitter:image:alt"', html)
+        self.assertIn('rel="apple-touch-icon"', html)
+
+    def test_shop_load_more_and_reset_js(self):
+        for needle in ("load-more", "reset-filters", "shownCount+=48", "found — showing"):
+            self.assertIn(needle, build.JS)
+        self.assertNotIn("showing first 96", build.JS)

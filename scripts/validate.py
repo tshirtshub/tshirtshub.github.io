@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import PRODUCT_TYPE_ORDER, ROOT, is_excluded, load_json, product_type, slugify
+from store_common import PRODUCT_TYPE_ORDER, ROOT, clean_products, is_excluded, load_json, product_type, slugify
 
 def main():
     cfg = load_json("config.json", {})
@@ -14,6 +14,9 @@ def main():
     products = load_json("data/products.json", {"products": []})["products"]
     errors, warnings = [], []
     seen_urls = set()
+    kept, removed = clean_products(products, exclusions)
+    if len(kept) != len(products):
+        errors.append(f"catalog not clean: {len(removed)} problem/duplicate products, e.g. {[(x.get('title'), r) for x, r in removed[:5]]}")
     for p in products:
         if is_excluded(p, exclusions):
             errors.append(f"excluded product present: {p['url']}")
@@ -25,7 +28,8 @@ def main():
     dist = ROOT / "dist"
     for name in ("index.html", "shop/index.html", "categories/index.html", "about/index.html",
                  "404.html", "sitemap.xml", "robots.txt", "manifest.webmanifest",
-                 "assets/style.css", "assets/app.js", "assets/favicon.svg"):
+                 "assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/og-image.jpg",
+                 "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"):
         if not (dist / name).exists():
             errors.append(f"missing dist/{name}")
     html_files = sorted(dist.rglob("*.html")) if dist.exists() else []
@@ -67,10 +71,12 @@ def main():
             if 'width="' not in img or 'height="' not in img:
                 errors.append(f"img without dimensions (layout shift) in {rel}: {img[:80]}")
         for tag in ('property="og:title"', 'property="og:description"', 'property="og:url"',
-                    'name="twitter:card"', 'rel="preconnect" href="https://assets.viralstyle.com"'):
+                    'property="og:image"', 'property="og:image:alt"', 'name="twitter:card"',
+                    'name="twitter:image"', 'name="twitter:image:alt"',
+                    'rel="preconnect" href="https://assets.viralstyle.com"'):
             if tag not in text:
                 errors.append(f"missing {tag} in {rel}")
-        if "{''.join" in text or "every 24 hours" in text or "synced daily" in text:
+        if "{''.join" in text or "every 24 hours" in text or "synced daily" in text or "placeholder" in text or "showing first 96" in text:
             errors.append(f"stale/template-leak copy in {rel}")
         if pin_url and "pinterest.com" in text and pin_url not in text:
             errors.append(f"Pinterest link is not the configured Created URL in {rel}")
@@ -135,8 +141,16 @@ def main():
                    "updated hourly", 'role="dialog"', 'id="enter-shop"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
+    for needle in (f'property="og:image" content="{base}/assets/og-image.jpg"',
+                   'property="og:image:type" content="image/jpeg"',
+                   'property="og:image:width" content="1200"',
+                   'property="og:image:height" content="630"',
+                   f'name="twitter:image" content="{base}/assets/og-image.jpg"'):
+        if needle not in home:
+            errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
-    for needle in ('id="product-type"', 'id="category"', 'id="sort"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"'):
+    for needle in ('id="product-type"', 'id="category"', 'id="sort"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
+                   'id="reset-filters"', 'id="load-more"', 'Reset filters', 'Load more designs', 'of '):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     if shop.count("<option") < 5:

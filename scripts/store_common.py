@@ -106,3 +106,127 @@ def product_type(product):
     """Stored API type, else Other Products (never guessed from title)."""
     value = str((product or {}).get("product_type") or "").strip()
     return value if value in PRODUCT_TYPE_ORDER else "Other Products"
+
+# --- Clean-catalog rules (2026-12-15) -------------------------------------
+# Only clean, sellable products may enter the catalog/site: real mockup
+# image, proper non-generic title, USD price, known product type, working
+# nicolasanna buy link, not excluded, and no duplicate design/title.
+GENERIC_TITLES = {
+    "shirt", "t shirt", "tee", "hoodie", "sweatshirt", "mug", "cap", "hat",
+    "nice shirt", "nice shirt2", "my shirt", "good shirt", "my best shirt",
+    "shirt of today", "limited edition", "limited edetion", "limited",
+    "design", "graphic design", "new design", "product", "untitled",
+}
+TITLE_FILLER = {
+    "funny", "quote", "tee", "t", "shirt", "design", "graphic", "humor",
+    "humour", "vintage", "retro", "sarcastic", "sarcasm", "gift", "hoodie",
+    "sweatshirt", "mug", "tank", "top", "long", "sleeve", "unisex",
+    "cotton", "premium", "classic", "style", "apparel", "wear", "political",
+    "statement", "couples", "his", "hers", "the",
+    "a", "an", "and", "for", "with", "of", "to", "in", "on",
+}
+
+def normalize_title(text):
+    text = unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", text).strip()
+
+def design_tokens(product):
+    return {t for t in normalize_title(product.get("title", "")).split()
+            if t not in TITLE_FILLER}
+
+def product_slug_from_url(url):
+    m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)", url or "")
+    return m.group(1) if m else ""
+
+def quality_reason(product, exclusions):
+    """Return '' if clean/sellable, else the removal reason."""
+    if is_excluded(product, exclusions):
+        return "excluded"
+    if product_slug_from_url(product.get("url", "")) in set(exclusions.get("excluded_slugs", [])):
+        return "excluded-image-or-blank"
+    title = normalize_title(product.get("title", ""))
+    if len(title) < 3 or title in GENERIC_TITLES or not design_tokens(product):
+        return "generic-title"
+    image = str(product.get("image") or "")
+    if not image.startswith("https://") or "shirt_render" in image or "icon-thumbnails" in image or "placeholder" in image.lower():
+        return "no-real-image"
+    try:
+        if not product.get("price") or float(product["price"]) <= 0:
+            return "no-price"
+    except (TypeError, ValueError):
+        return "no-price"
+    if product_type(product) == "Other Products":
+        return "unknown-product-type"
+    if not product_slug_from_url(product.get("url", "")):
+        return "bad-buy-link"
+    return ""
+
+def _keep_rank(product):
+    type_rank = PRODUCT_TYPE_ORDER.index(product_type(product)) if product_type(product) in PRODUCT_TYPE_ORDER else 99
+    return (type_rank, float(product.get("price") or 999),
+            0 if "front" in str(product.get("image", "")) else 1,
+            -len(normalize_title(product.get("title", ""))))
+
+def clean_products(products, exclusions):
+    """Filter problem products and dedupe same design/title.
+
+    Returns (kept, removed) where removed is [(product, reason), ...].
+    Duplicate detection: identical core design tokens, or token
+    Jaccard/containment >= 0.8 for titles with >=3 core tokens.
+    """
+    removed, candidates = [], []
+    for p in products:
+        reason = quality_reason(p, exclusions)
+        if reason:
+            removed.append((p, reason))
+        else:
+            candidates.append(p)
+    parent = list(range(len(candidates)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    def union(i, j):
+        ri, rj = find(i), find(j)
+        if ri != rj:
+            parent[rj] = ri
+    token_sets = [design_tokens(p) for p in candidates]
+    by_core = {}
+    for i, tokens in enumerate(token_sets):
+        by_core.setdefault(tuple(sorted(tokens)), []).append(i)
+    for group in by_core.values():
+        for j in group[1:]:
+            union(group[0], j)
+    # Fuzzy pass only within a shared-token index to stay fast.
+    index = {}
+    for i, tokens in enumerate(token_sets):
+        for t in tokens:
+            index.setdefault(t, []).append(i)
+    compared = set()
+    for ids in index.values():
+        if len(ids) > 60:
+            continue
+        for a_pos in range(len(ids)):
+            for b_pos in range(a_pos + 1, len(ids)):
+                i, j = ids[a_pos], ids[b_pos]
+                if (i, j) in compared or find(i) == find(j):
+                    continue
+                compared.add((i, j))
+                a, b = token_sets[i], token_sets[j]
+                if min(len(a), len(b)) < 3:
+                    continue
+                inter = len(a & b)
+                if inter and (inter / len(a | b) >= 0.8 or inter / min(len(a), len(b)) >= 0.9):
+                    union(i, j)
+    groups = {}
+    for i in range(len(candidates)):
+        groups.setdefault(find(i), []).append(i)
+    kept = []
+    for group in groups.values():
+        group.sort(key=lambda i: _keep_rank(candidates[i]))
+        kept.append(candidates[group[0]])
+        for i in group[1:]:
+            removed.append((candidates[i], "duplicate-design"))
+    order = {id(p): n for n, p in enumerate(products)}
+    kept.sort(key=lambda p: order.get(id(p), 0))
+    return kept, removed

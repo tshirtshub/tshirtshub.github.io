@@ -1,6 +1,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import sync
 from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
@@ -203,3 +204,28 @@ class UppercaseSlugTest(unittest.TestCase):
     def test_generic_render_image_rejected(self):
         self.assertEqual(normalize_image(
             "https://assets.viralstyle.com/product-images/icon-thumbnails/shirt_render_large.png"), "")
+
+class CleanCatalogTest(unittest.TestCase):
+    def _p(self, title, slug, price=21.99, image="https://assets.viralstyle.com/x-front.jpg", typ="T-Shirts"):
+        return {"title": title, "url": f"https://viralstyle.com/nicolasanna/{slug}",
+                "image": image, "price": price, "product_type": typ, "description": ""}
+    def test_clean_removes_generic_no_image_and_duplicates(self):
+        from store_common import clean_products
+        products = [
+            self._p("Shirt", "shirt"),
+            self._p("Are You Okay Funny", "are-you-okay", image=""),
+            self._p("Tuck Frump Political Humor", "tuck-frump-political-humor"),
+            self._p("TUCK FRUMP", "tuck-frump", price=25.99),
+            self._p("Limited edition", "limited-edition"),
+            self._p("I like dogs", "i-like-dogs"),
+            self._p("Good Design Quote", "good-design"),
+        ]
+        kept, removed = clean_products(products, {"excluded_slugs": ["i-like-dogs"]})
+        self.assertEqual([p["title"] for p in kept],
+                         ["Tuck Frump Political Humor", "Good Design Quote"])
+        self.assertEqual(len(removed), 5)
+    def test_marketplace_hits_only_nicolasanna(self):
+        payload = {"data": {"hits": [
+            {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},
+            {"creator_slug": "other", "uri": "/other/tee", "campaign_slug": "tee"}]}}
+        self.assertEqual(sync.parse_marketplace_hits(payload), [("slug", "habibi-tee")])

@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, is_excluded, load_json, product_slug, product_type, slugify
+from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, clean_products, load_json, product_slug, product_type, slugify
 
 CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
@@ -72,16 +72,16 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.9);backdrop-fi
 .stat{background:rgba(20,25,38,.72);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .stat strong{display:block;font-size:1.45rem;line-height:1.1;letter-spacing:-.02em}
 .stat span{color:var(--muted);font-size:.82rem;font-weight:700}
-.marquee{border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
-.marquee-track{display:flex;gap:38px;width:max-content;animation:scrollx 34s linear infinite;color:var(--muted);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;white-space:nowrap}
-.marquee-track b{color:var(--accent)}
-@keyframes scrollx{to{transform:translateX(-50%)}}
 section{padding:40px 0}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:8px}
 .section-head h2{margin:0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin:24px 0 8px;align-items:end}
+.toolbar label{display:grid;gap:6px;font-weight:800;font-size:.86rem;color:var(--muted)}
+.toolbar .reset{min-height:48px}
+.load-more{display:flex;justify-content:center;padding:20px 0 8px}
+.load-more[hidden]{display:none}
 .toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px;font-weight:700}
 #count{margin:8px 0 0;min-height:1.55em;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
@@ -93,10 +93,6 @@ section{padding:40px 0}
 .thumb{aspect-ratio:1;background:#f4f4f5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
 .card:hover .thumb img{transform:scale(1.045)}
-.placeholder{width:100%;height:100%;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:radial-gradient(420px 260px at 20% 0%,rgba(255,201,51,.35),transparent 60%),radial-gradient(420px 300px at 90% 100%,rgba(124,92,255,.4),transparent 60%),linear-gradient(150deg,#232c44,#11172a);color:#fff;font-weight:900;text-align:center;padding:24px}
-.placeholder .ph-mark{font-size:.78rem;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
-.placeholder .ph-title{font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.placeholder small{color:var(--muted);font-size:.8rem;font-weight:700}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:1rem;line-height:1.35;height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .cat{color:var(--muted);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
@@ -125,10 +121,6 @@ section{padding:40px 0}
 .cat-tile:hover{transform:translateY(-4px);border-color:#46536f}
 .cat-tile:hover img{transform:scale(1.05)}
 .cat-tile span{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:900;line-height:1.3;font-size:1.05rem}
-.cat-tile .placeholder{position:absolute;inset:0;padding:18px 18px 64px}
-.cat-tile .placeholder small,.cat-tile .placeholder .ph-mark{display:none}
-.cat-tile .placeholder .ph-title{font-size:1rem}
-.hero-collage .placeholder{width:100%;height:100%}
 .cat-tile small{display:block;color:var(--accent);font-weight:800;margin-top:2px;font-size:.85rem}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:18px}
 .step{background:linear-gradient(180deg,#171e2e,var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -173,6 +165,7 @@ html{scroll-padding-top:132px}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 section{padding:28px 0}
 .toolbar{grid-template-columns:minmax(0,1fr)}
+.toolbar .reset{width:100%}
 .toolbar select{width:100%}
 .card .body{padding:12px;gap:6px}
 .card .buy{font-size:.86rem;padding:11px 6px}
@@ -228,33 +221,33 @@ if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
 else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}}
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
-const d=document.createElement('div');d.className='placeholder';
-const mark=document.createElement('span');mark.className='ph-mark';mark.textContent='T-shirts Hub';
-const title=document.createElement('span');title.className='ph-title';title.textContent=img.alt||'Graphic design';
-const small=document.createElement('small');small.textContent='See the full preview on ViralStyle';
-d.append(mark,title,small);img.replaceWith(d);},true);
+img.src='/assets/og-image.jpg';},true);
 const sort=document.querySelector('#sort'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
-grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),
+grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
-function placeholder(p){return `<div class="placeholder"><span class="ph-mark">T-shirts Hub</span><span class="ph-title">${esc(p.title)}</span><small>See the full preview on ViralStyle</small></div>`;}
-function card(p){const img=p.image?`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(p.image)}" alt="${esc(p.title)}">`:placeholder(p);
+function card(p){const img=`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(p.image)}" alt="${esc(p.title)}">`;
 return `<article class="card"><a class="thumb" href="${esc(p.path)}">${img}</a><div class="body"><span class="cat">${esc(p.product_type)} · ${esc(p.categories[0]||'Graphic Designs')}</span><h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">Buy on ViralStyle</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
+let filteredRows=[],shownCount=48;
+function renderFiltered(){grid.innerHTML=filteredRows.slice(0,shownCount).map(card).join('')||
+'<div class="note"><strong>No designs match.</strong><br>Use Reset filters to see every design again.</div>';
+if(pager)pager.hidden=true;
+if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
+if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
 function apply(){if(!grid||!catalog.length)return;
 const catVal=cat?cat.value:'',typeVal=typeSel?typeSel.value:'',sortVal=sort?sort.value:'new';
 if(!catVal&&!typeVal&&sortVal==='new'){grid.innerHTML=originalGrid;
-if(count)count.textContent=originalCount;if(pager)pager.hidden=false;return;}
-let rows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||p.product_type===typeVal));
-if(sortVal==='price-low')rows=[...rows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
-if(sortVal==='price-high')rows=[...rows].sort((a,b)=>(b.price??-1)-(a.price??-1));
-if(sortVal==='title')rows=[...rows].sort((a,b)=>a.title.localeCompare(b.title));
-grid.innerHTML=rows.slice(0,96).map(card).join('')||
-'<div class="note"><strong>No designs match.</strong><br>Try another product type or category.</div>';
-if(pager)pager.hidden=true;
-if(count)count.textContent=rows.length+' design'+(rows.length===1?'':'s')+(rows.length>96?' (showing first 96)':'');}
+if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=true;return;}
+filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||p.product_type===typeVal));
+if(sortVal==='price-low')filteredRows=[...filteredRows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+if(sortVal==='price-high')filteredRows=[...filteredRows].sort((a,b)=>(b.price??-1)-(a.price??-1));
+if(sortVal==='title')filteredRows=[...filteredRows].sort((a,b)=>a.title.localeCompare(b.title));
+shownCount=48;renderFiltered();}
+if(loadMore)loadMore.addEventListener('click',()=>{shownCount+=48;renderFiltered();});
+if(resetBtn)resetBtn.addEventListener('click',()=>{if(cat)cat.value='';if(typeSel)typeSel.value='';if(sort)sort.value='new';apply();});
 if(sort)sort.addEventListener('change',apply);
 if(cat)cat.addEventListener('change',apply);
 if(typeSel)typeSel.addEventListener('change',apply);
@@ -284,6 +277,8 @@ def pin_btn(label="Pinterest"):
 def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large",
            og_type="website", canonical=True, extra_head=""):
     canon = BASE + path
+    og_image = og_image or (BASE + "/assets/og-image.jpg")
+    is_banner = og_image.endswith("/assets/og-image.jpg")
     schema_html = ""
     if schema:
         schema_html = '<script type="application/ld+json">' + json.dumps(schema, ensure_ascii=False) + "</script>"
@@ -296,12 +291,15 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 {f'<link rel="canonical" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:url" content="{esc(canon)}">{f'<meta property="og:image" content="{esc(og_image)}"><meta property="og:image:alt" content="{esc(title)}">' if og_image else ''}
+<meta property="og:url" content="{esc(canon)}"><meta property="og:image" content="{esc(og_image)}">
+<meta property="og:image:alt" content="{esc(BRAND + ' store banner with graphic t-shirts' if is_banner else title)}">
+{f'<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' if is_banner else ''}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(desc)}">{f'<meta name="twitter:image" content="{esc(og_image)}">' if og_image else ''}
+<meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{esc(og_image)}">
+<meta name="twitter:image:alt" content="{esc(BRAND + ' store banner with graphic t-shirts' if is_banner else title)}">
 <meta name="theme-color" content="#0f1115"><meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">{extra_head}{schema_html}</head>
 <body><a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
@@ -315,19 +313,13 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js" defer></script></body></html>"""
 
-def placeholder_html(p):
-    return (f'<div class="placeholder"><span class="ph-mark">T-shirts Hub</span>'
-            f'<span class="ph-title">{esc(p["title"])}</span>'
-            f'<small>See the full preview on ViralStyle</small></div>')
-
 def real_image(p):
     img = p.get("image") or ""
     return "" if ("icon-thumbnails" in img or "shirt_render" in img) else img
 
 def card(p, eager=False):
     image = real_image(p)
-    img = (f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">'
-           if image else placeholder_html(p))
+    img = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">'
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     return f"""<article class="card"><a class="thumb" href="{p['path']}">{img}</a><div class="body">
 <span class="cat">{esc(p['product_type'])} · {esc(p['categories'][0])}</span><h3><a href="{p['path']}">{esc(p['title'])}</a></h3>{price}
@@ -361,14 +353,17 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
             options = "".join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in (categories or []))
             type_options = "".join(f'<option value="{esc(t)}">{esc(t)}</option>' for t in (types or []))
             catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type")} for x in (catalog or [])], ensure_ascii=False).replace("</", "<\\/")
-            toolbar = f"""<div class="toolbar"><select id="product-type" aria-label="Filter by product type"><option value="">All product types</option>{type_options}</select>
-<select id="category" aria-label="Filter by category"><option value="">All categories</option>{options}</select>
-<select id="sort" aria-label="Sort designs"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
-<option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></div>
-<p id="count" class="muted" role="status" aria-live="polite">{len(products)} designs</p>
+            toolbar = f"""<div class="toolbar"><label>Product type<select id="product-type"><option value="">All product types</option>{type_options}</select></label>
+<label>Category<select id="category"><option value="">All categories</option>{options}</select></label>
+<label>Sort by<select id="sort"><option value="new">Newest first</option><option value="price-low">Price: low to high</option>
+<option value="price-high">Price: high to low</option><option value="title">Title A–Z</option></select></label>
+<button class="btn secondary reset" id="reset-filters" type="button">Reset filters</button></div>
+<p id="count" class="muted" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total}</p>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
-        body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}
-<div class="grid" id="grid">{''.join(card(p) for p in chunk)}</div>{pagination(base_path, page, total)}</section></div>"""
+        count_line = "" if toolbar else f'<p class="muted">Showing {(page - 1) * PAGE_SIZE + 1}–{(page - 1) * PAGE_SIZE + len(chunk)} of {len(products)} designs — page {page} of {total}</p>'
+        load_more = '<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>' if base_path == "/shop/" and page == 1 else ""
+        body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}{count_line}
+<div class="grid" id="grid">{''.join(card(p) for p in chunk)}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
         page_title = title if page == 1 else f"{title} – Page {page}"
         page_desc = desc if page == 1 else f"{desc} Page {page} of {total}."
         schema = None
@@ -392,7 +387,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
 def main():
     exclusions = load_json("data/exclusions.json", {})
     catalog = load_json("data/products.json", {"products": []})
-    products = [p for p in catalog.get("products", []) if not is_excluded(p, exclusions)]
+    products, _removed = clean_products(catalog.get("products", []), exclusions)
     taken = set()
     for p in products:
         p["slug"] = product_slug(p, taken)
@@ -437,7 +432,7 @@ def main():
     featured = with_images[:8]
     trending = with_images[8:16] or featured
     shown = {id(x) for x in featured + trending}
-    latest = [x for x in products if id(x) not in shown][:12] or products[:12]
+    latest = [x for x in products if id(x) not in shown][:8] or products[:8]
     hero_imgs = with_images[:4]
     splash_imgs = with_images[:3]
     def cat_tiles(limit=None):
@@ -459,7 +454,7 @@ def main():
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": BRAND, "url": BASE + "/",
-         "logo": BASE + "/assets/favicon.svg",
+         "logo": BASE + "/assets/icon-512.png",
          "sameAs": [PIN_URL] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}}]}
@@ -471,8 +466,6 @@ def main():
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
 <p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
 </div></div>"""
-    marquee = "".join(f"<span>{esc(t)}</span><b>✦</b>" for t, _ in ordered_types) + "".join(
-        f"<span>{esc(c)}</span><b>✦</b>" for c, _ in sorted(cats.items(), key=lambda kv: -len(kv[1]))[:6])
     home = f"""{splash}<div class="hero"><div class="wrap hero-grid"><div>
 <span class="eyebrow"><i></i>{len(products)} designs · updated hourly</span>
 <h1>Graphic tees people <span class="grad">actually ask for.</span></h1>
@@ -481,12 +474,10 @@ def main():
 <div class="stats"><div class="stat"><strong>{len(products)}</strong><span>designs</span></div><div class="stat"><strong>{len(ordered_types)}</strong><span>product types</span></div><div class="stat"><strong>{len(cats)}</strong><span>categories</span></div><div class="stat"><strong>Hourly</strong><span>catalog updates</span></div></div>
 </div><div class="hero-collage">{''.join(f'<a href="{x["path"]}"><img loading="{"eager" if i == 0 else "lazy"}" {"fetchpriority=high " if i == 0 else ""}decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}"></a>' for i, x in enumerate(hero_imgs))}</div>
 </div></div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}{marquee}</div></div>
 <div class="wrap">
 <section><div class="section-head"><div><span class="kicker">Start here</span><h2>Shop by product type</h2></div><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
 <section><div class="section-head"><div><span class="kicker">Themes</span><h2>Shop by category</h2></div><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
 <section><div class="section-head"><div><span class="kicker">Hand-picked</span><h2>Featured designs</h2></div><a href="/shop/">Shop all →</a></div><div class="grid">{''.join(card(p) for p in featured)}</div></section>
-<section><div class="section-head"><div><span class="kicker">Popular</span><h2>Trending now</h2></div><a href="/shop/">More designs →</a></div><div class="grid">{''.join(card(p) for p in trending)}</div></section>
 <section><div class="section-head"><div><span class="kicker">Fresh</span><h2>Latest designs</h2></div><a href="/shop/">See every design →</a></div><div class="grid">{''.join(card(p) for p in latest)}</div></section>
 <section><h2>How buying works</h2><div class="steps">
 <div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at T-shirts Hub.</p></div>
@@ -497,7 +488,7 @@ def main():
 </div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
                                        f"Shop {len(products)} funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
-                                       "/", home, home_schema, hero_imgs[0]["image"] if hero_imgs else "")))
+                                       "/", home, home_schema, "")))
     urls += listing_pages("/shop/", "All Graphic Designs",
                           f"Browse every {BRAND} design by product type and category. Buy securely on ViralStyle.",
                           products, "Filter by product type or category, sort by price, and buy securely on ViralStyle.",
@@ -539,8 +530,7 @@ def main():
         if len(related) < 4:
             related += [x for x in products if x is not p and x not in related][:4 - len(related)]
         image = real_image(p)
-        img = (f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">'
-               if image else placeholder_html(p))
+        img = f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">'
         desc = p["_desc"]
         schema = [{"@context": "https://schema.org", "@type": "Product", "name": p["title"],
                    "description": desc, "url": BASE + p["path"], "brand": {"@type": "Brand", "name": BRAND},
@@ -604,7 +594,7 @@ def main():
          "description": CFG.get("tagline", "Funny, viral and quote graphic tees"),
          "categories": ["shopping", "fashion"], "start_url": "/", "display": "standalone",
          "background_color": "#0f1115", "theme_color": "#0f1115",
-         "icons": [{"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2), encoding="utf-8")
+         "icons": [{"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}, {"src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2), encoding="utf-8")
     print(f"products={len(products)} types={len(ordered_types)} categories={len(cats)} pages={len(urls)} dist={DIST}")
 
 if __name__ == "__main__":
