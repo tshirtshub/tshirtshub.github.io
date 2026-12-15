@@ -291,7 +291,7 @@ function apply(){if(!grid||!catalog.length)return;
 const catVal=state.category,typeVal=state.type;
 if(!catVal&&!typeVal){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
-filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
+filteredRows=catalog.filter(p=>(!catVal||p.categories[0]===catVal)&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
 shownCount=48;renderFiltered();}
 const loadMoreBtn=loadMore?loadMore.querySelector('button'):null;
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;(loadMoreBtn||loadMore).addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}

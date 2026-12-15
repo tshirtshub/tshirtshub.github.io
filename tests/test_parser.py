@@ -135,7 +135,27 @@ class CommonTest(unittest.TestCase):
         self.assertIn("Entertainment", categorize({"title": "Lee Know Stamp Tee"}))
         self.assertIn("Animals", categorize({"title": "Funny Cat Shirt"}))
         self.assertIn("Occupations", categorize({"title": "Nurse Life"}))
-        self.assertEqual(categorize({"title": "Plain Abstract Lines"}), ["Funny & Quotes"])
+        self.assertEqual(categorize({"title": "Plain Abstract Lines"}), ["Interests"])
+
+    def test_categorize_single_primary_theme_no_mixing(self):
+        # Exactly one theme, specific beats generic, word boundaries only,
+        # and description sales boilerplate never creates a theme.
+        cases = [
+            ({"title": "Retro Purple Cat Cute Cartoon Tee Design"}, "Animals"),
+            ({"title": "Funny Dad T-Shirt"}, "Family & Relationships"),
+            ({"title": "Senior Band Mom The Final Season"}, "Family & Relationships"),
+            ({"title": "Funny Student Quote My Goal Is to Finish My Education",
+              "description": "Perfect for cat lovers and dog moms"}, "Schools & Colleges"),
+            ({"title": "Funny Sarcastic Quote Tee",
+              "description": "Bold typography. Perfect for funny people, cat lovers, dog moms and family gifts"},
+             "Funny & Quotes"),
+            ({"title": "I Left My Dog to Be Here Funny Dog Lover Vintage Design"}, "Animals"),
+            ({"title": "Free Palestine Go Birds Funny Protest Design"}, "Awareness & Beliefs"),
+            ({"title": "Hoodie Cat Mom"}, "Animals"),
+        ]
+        for product, expected in cases:
+            result = categorize(product)
+            self.assertEqual(result, [expected], product)
 
 class ApiTest(unittest.TestCase):
     def test_collection_api(self):

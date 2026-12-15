@@ -41,28 +41,77 @@ def is_excluded(product, exclusions):
             return True
     return False
 
-# Category names mirror ViralStyle marketplace top-level categories where the
-# title/description supports them, plus Funny & Quotes for statement designs.
+# Exactly ONE primary design theme per product. Scoring is deterministic:
+# title keywords weigh far more than description keywords, matching is
+# word-boundary only (so "cat" never matches "education"), description
+# sales boilerplate ("Perfect for ... lovers") is stripped before scoring
+# (so generic "lovers" never makes a design Family), and ties break by the
+# rule order below (specific themes before generic Funny & Quotes).
 CATEGORY_RULES = [
-    ("Animals", ["cat", "snails", "dog", "puppy", "kitten", "horse", "bear", "zebra", "pet", "paw", "squatch"]),
-    ("Family & Relationships", ["mom", "mama", "dad", "papa", "grandma", "grandpa", "sister", "brother", "family", "aunt", "aunty", "uncle", "favorite child", "wife", "husband", "girlfriend", "boyfriend", "married", "habibi", "love"]),
-    ("Holidays & Events", ["christmas", "santa", "holiday", "halloween", "thanksgiving", "easter", "valentine", "pinkmas", "squatchmas", "elf"]),
-    ("Occupations", ["nurse", "teacher", "doctor", "engineer", "driver", "chef", "farmer", "mechanic", "electrician", "plumber", "band mom"]),
-    ("Sports", ["football", "basketball", "baseball", "soccer", "hockey", "golf", "fishing", "hunting", "gym", "fitness", "rugby", "wrestling"]),
-    ("Entertainment", ["kpop", "k-pop", "stray kids", "lee know", "bts", "music", "song", "band", "rapper", "singer", "pink floyd", "mumford", "gaming", "gamer", "anime", "manga", "video game", "controller", "movie", "r2d2", "azzi"]),
-    ("Places", ["texas", "texan", "alabama", "alaska", "canada", "mexico", "ontario", "minneapolis", "states", "america", "american"]),
-    ("Awareness & Beliefs", ["vote", "president", "trump", "obama", "kamala", "immigrants", "anti-fascist", "anti trump", "i.c.e", "governor", "senator", "we the people", "women's rights", "abortion", "ossoff", "talarico", "crockett", "eat the rich", "eeat the rich", "grantifa", "anne frank", "palestine", "transgender", "awareness", "adhd", "spondylitis", "aids"]),
-    ("Hobbies", ["coffee", "muffin", "biscuits", "fishing", "hunting", "gaming", "reading", "books", "baking", "baker", "gardening"]),
-    ("Interests", ["fluorine", "uranium", "potassium", "titanium", "moon", "science", "ancestral intelligence", "vintage", "retro", "80s", "90s", "70s", "classic", "old school", "gen x", "vinyl"]),
-    ("Age", ["birthday", "years old", "gen x", "senior", "vintage", "retro", "80s", "90s"]),
-    ("Schools & Colleges", ["school", "college", "university", "student", "teacher", "phd", "syllabus"]),
-    ("Funny & Quotes", ["funny", "sarcastic", "humor", "sarcasm", "joke", "late", "grillz", "glam", "sorry", "can't", "tolerance", "cry but", "emotional damage", "roll for", "3 dollars", "no balance", "strokin", "forget what", "women dont", "we didn't", "i support", "i want", "i have", "i like", "terrible things", "roses are red", "excuse my", "limited edition", "limited edetion", "when i", "crazy", "awkward", "brianna", "this"]),
+    ("Animals", ["cat", "cats", "kitten", "kitty", "dog", "dogs", "puppy", "pup", "bulldog", "heeler", "horse", "bear", "zebra", "snail", "snails", "frog", "raccoon", "opossum", "dinosaur", "t-rex", "trex", "turtle", "chicken", "camel", "duck", "spider", "bee", "bumblebee", "mouse", "alligator", "alligators", "tiger", "dragon", "squatch", "bigfoot", "paw", "pet", "pets", "animal", "animals", "fish", "shark", "owl", "fox", "wolf", "lion", "elephant", "penguin", "koala", "panda", "monkey", "giraffe", "pig", "cow", "goat", "sheep", "rabbit", "bunny", "butterfly", "octopus", "whale", "dolphin", "snake", "lizard", "insect", "isopod", "pill bug", "donkey", "turtle", "dinosaur", "raptor", "deer", "turkey", "crow", "snoopy", "ankylosaurus", "pachycephalosaurus"]),
+    ("Family & Relationships", ["mom", "mama", "mum", "mother", "dad", "daddy", "papa", "father", "grandma", "grandmother", "grandpa", "grandfather", "grandbaby", "sister", "brother", "family", "aunt", "aunty", "uncle", "favorite child", "favourite child", "wife", "husband", "girlfriend", "boyfriend", "married", "marriage", "couples", "couple", "habibi", "daughter", "son", "kids", "children", "baby", "parent", "parents", "sibling", "siblings", "wedding", "anniversary", "valentine", "in love", "love is", "unmarried", "friendship", "bestie", "friend", "friends"]),
+    ("Holidays & Events", ["christmas", "santa", "holiday", "halloween", "thanksgiving", "easter", "pinkmas", "squatchmas", "elf", "new year", "fourth of july", "independence day"]),
+    ("Occupations", ["nurse", "teacher", "doctor", "engineer", "driver", "chef", "farmer", "mechanic", "electrician", "plumber", "librarian", "firefighter", "police", "officer", "worker", "office", "boss", "employee", "supervisor", "manager", "workplace", "job", "career", "baker", "artist", "writer", "author"]),
+    ("Sports", ["football", "basketball", "baseball", "soccer", "hockey", "golf", "gym", "fitness", "rugby", "wrestling", "bowling", "boxing", "marathon", "running", "runner", "skateboarding", "tennis", "volleyball", "swimming", "cycling", "racing", "speedometer", "athlete", "sports", "player", "team", "champion", "victory", "legends", "all stars", "nfl", "champions", "weights", "gridiron", "squad", "rivalry", "dance"]),
+    ("Entertainment", ["kpop", "k-pop", "stray kids", "lee know", "bts", "hyunjin", "music", "song", "band", "rapper", "hip hop", "singer", "pink floyd", "mumford", "mumford & sons", "gaming", "gamer", "anime", "manga", "video game", "controller", "movie", "r2d2", "azzi", "metal", "rock", "concert", "fanfic", "fanfiction", "kaiju", "monster", "horror", "skeleton", "puppet", "clown", "chucky", "grillz", "glam", "sneaker", "sneakers", "punk", "tour", "dance", "guitar", "acoustic", "bebop", "cowboy", "true crime", "detective", "murder", "thriller", "reaper", "ghost", "salem", "witchy"]),
+    ("Places", ["texas", "texan", "alabama", "alaska", "canada", "canadian", "mexico", "mexican", "ontario", "minneapolis", "cincinnati", "portugal", "korea", "brazilian", "brazil", "italian", "dutch", "australian", "florida", "california", "new york", "u.s. states", "states", "america", "american", "usa", "gulf of mexico", "santa fe", "southwestern", "desert", "mountain", "beach", "ocean", "sea", "nature"]),
+    ("Awareness & Beliefs", ["vote", "voting", "president", "trump", "obama", "kamala", "immigrants", "anti-fascist", "anti fascist", "anti trump", "i.c.e", "governor", "senator", "we the people", "women's rights", "abortion", "ossoff", "talarico", "crockett", "eat the rich", "eeat the rich", "grantifa", "anne frank", "palestine", "awareness", "adhd", "spondylitis", "aids", "political", "politics", "protest", "government", "rights", "equality", "diversity", "kindness", "empowerment", "feminist", "cancer", "therapy", "mental health", "believe", "beliefs", "war crimes", "reagan", "democracy", "freedom", "justice", "peace", "compassion", "empathy", "inclusion", "unity", "elect", "agenda", "radical", "fascist", "nazi", "immigration", "abolish", "woke", "socialist", "matriarchy", "veteran", "epilepsy", "paralympics", "racism", "racist", "illegal", "wall", "senator", "election", "voted", "activist", "patriotic", "patriotism"]),
+    ("Hobbies", ["coffee", "muffin", "biscuits", "fishing", "fisherman", "hunting", "reading", "books", "book", "library", "baking", "gardening", "potting", "plant", "plants", "cooking", "foodie", "tacos", "taco", "cheese", "beer", "drinking", "wine", "potato", "pickle", "sweet potato", "motorcycle", "vinyl", "records", "hiking", "camping", "outdoor", "travel", "vacation", "library"]),
+    ("Schools & Colleges", ["school", "college", "university", "student", "phd", "syllabus", "education", "graduate", "graduates", "classroom", "reunion", "hillman"]),
+    ("Age", ["birthday", "years old", "senior", "getting old", "old age", "25 twice", "milestone", "anniversary years"]),
+    ("Interests", ["fluorine", "uranium", "potassium", "titanium", "moon", "science", "ancestral intelligence", "vintage", "retro", "80s", "90s", "70s", "classic", "old school", "gen x", "aesthetic", "collage", "abstract", "meme", "viral", "pop art", "streetwear", "fashion", "japanese", "gothic", "skull", "rainbow", "kawaii", "cartoon", "fantasy", "sci fi", "superhero", "comic", "graffiti", "minimalist"]),
+    ("Funny & Quotes", ["funny", "sarcastic", "humor", "humour", "sarcasm", "joke", "sorry", "can't", "tolerance", "cry but", "emotional damage", "roll for", "3 dollars", "no balance", "strokin", "forget what", "women dont", "we didn't", "terrible things", "roses are red", "excuse my", "limited edition", "limited edetion", "crazy", "awkward", "brianna", "grumpy", "rude", "sassy", "savage", "exhausted", "confused", "flirting", "anxiety", "introvert", "people", "offended", "honesty", "honest", "argue", "eye roll", "laid back", "threat", "identify as", "dont care", "don't care", "didn't ask", "flatter", "short", "woman", "women", "girl", "girls", "man", "men", "guy", "guys"]),
 ]
 
+_DESC_BOILERPLATE = re.compile(
+    r"\b(perfect|great|ideal|best)\b[^.]*$|\bfor (anyone|men|women|him|her|them)\b[^.]*$",
+    re.I)
+
+def _norm_theme_text(text):
+    return " " + re.sub(r"[^a-z0-9]+", " ", (text or "").lower()).strip() + " "
+
+def _theme_hits(norm_text, words, keys):
+    hits = 0
+    for key in keys:
+        norm_key = re.sub(r"[^a-z0-9]+", " ", key.lower()).strip()
+        if " " in norm_key:
+            if f" {norm_key} " in norm_text or f" {norm_key}s " in norm_text:
+                hits += 2
+        elif norm_key in words or norm_key + "s" in words or norm_key + "es" in words:
+            hits += 1
+    return hits
+
+# Specific themes always beat generic style/mood words: a "Retro Purple
+# Cat" is Animals, a "Funny Dad" is Family, never Interests/Funny just
+# because generic words stack up in the title.
+_GENERIC_THEMES = {"Interests", "Funny & Quotes"}
+
 def categorize(product):
-    text = f"{product.get('title','')} {product.get('description','')}".lower()
-    cats = [name for name, keys in CATEGORY_RULES if any(k in text for k in keys)]
-    return cats[:1] or ["Funny & Quotes"]
+    """Return [one primary theme] — never a mixed list."""
+    title = (product.get("title", "") or "").lower()
+    desc = (product.get("description", "") or "").lower()
+    # Keep only the descriptive lead of the description; drop the
+    # "Perfect for X lovers / gift for ..." sales tail entirely.
+    desc = _DESC_BOILERPLATE.sub("", desc)
+    desc = desc.split(". perfect")[0].split(". great")[0]
+    title_norm, desc_norm = _norm_theme_text(title), _norm_theme_text(desc)
+    title_words, desc_words = set(title_norm.split()), set(desc_norm.split())
+    scored = []
+    for order, (name, keys) in enumerate(CATEGORY_RULES):
+        title_hits = _theme_hits(title_norm, title_words, keys)
+        desc_hits = _theme_hits(desc_norm, desc_words, keys)
+        scored.append((name, order, title_hits, desc_hits,
+                       3 * title_hits + desc_hits))
+    specific_title = [x for x in scored
+                      if x[0] not in _GENERIC_THEMES and x[2] > 0]
+    if specific_title:
+        return [max(specific_title, key=lambda x: (x[4], -x[1]))[0]]
+    specific_desc = [x for x in scored
+                     if x[0] not in _GENERIC_THEMES and x[3] >= 2]
+    if specific_desc:
+        return [max(specific_desc, key=lambda x: (x[4], -x[1]))[0]]
+    best = max(scored, key=lambda x: (x[4], -x[1]))
+    return [best[0]] if best[4] > 0 else ["Funny & Quotes"]
 
 def product_slug(product, taken):
     base = slugify(product.get("title", ""), campaign_id(product.get("url", "")))

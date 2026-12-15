@@ -15,7 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, campaign_id, clean_products, is_excluded, load_json, product_slug_from_url, product_type_from_name, quality_reason, save_json
+from store_common import ROOT, campaign_id, categorize, clean_products, is_excluded, load_json, product_slug_from_url, product_type_from_name, quality_reason, save_json
 
 CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[A-Za-z0-9-]+)/?)["\']', re.I)
 IMG_TAG_RE = re.compile(r'<img\b[^>]*>', re.I)
@@ -403,10 +403,15 @@ def parse_marketplace_hits(payload):
     return out
 
 def discover_marketplace_candidates(cfg, token, state, delay):
-    """Scan newest + one rotating marketplace page (no seller filter exists)."""
+    """Scan 3 newest marketplace pages + one rotating page (no seller filter).
+
+    Newly launched campaigns with Shopping Feeds on surface in the newest
+    marketplace pages, so hourly sync can discover them even before a
+    Pinterest pin exists; the pin/collection/known routes remain primary.
+    """
     found, pages = [], []
     cursor = int(state.get("marketplace_cursor", 0)) % 4200
-    for frm in dict.fromkeys([0, cursor]):
+    for frm in dict.fromkeys([0, 48, 96, cursor]):
         query = urllib.parse.quote(f"from={frm}&size=48&sort=age:DESC", safe="=&[]:")
         payload = fetch_json(f"{API_BASE}/public/marketplace?{query}", cfg, token)
         hits = parse_marketplace_hits(payload)
@@ -712,6 +717,8 @@ def main():
         print("Nothing fetched; catalog left untouched.")
         return 2
     if not args.dry_run:
+        for p in products:
+            p["categories"] = categorize(p)  # exactly one primary theme
         save_json("data/products.json", {"generated_at": datetime.now(timezone.utc).isoformat(),
                                         "source": "viralstyle-public-api+known-campaign-verification", "products": products})
         save_json("data/sync-state.json", state)
