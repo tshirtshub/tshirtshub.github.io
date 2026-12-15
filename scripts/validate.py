@@ -10,6 +10,7 @@ def main():
     cfg = load_json("config.json", {})
     base = cfg.get("base_url", "").rstrip("/")
     pin_url = cfg.get("pinterest_url", "")
+    google_verification = cfg.get("google_site_verification", "")
     exclusions = load_json("data/exclusions.json", {})
     products = load_json("data/products.json", {"products": []})["products"]
     errors, warnings = [], []
@@ -145,6 +146,10 @@ def main():
                    'id="product-type"', 'id="category"', 'id="load-more"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
+    if google_verification:
+        exact_meta = f'<meta name="google-site-verification" content="{google_verification}" />'
+        if exact_meta not in home.split("</head>", 1)[0]:
+            errors.append("homepage missing exact Google Search Console verification meta in head")
     home_catalog = re.search(r'id="catalog-data">(.*?)</script>', home, re.S)
     if not home_catalog or len(json.loads(home_catalog.group(1))) != len(products):
         errors.append("homepage catalog-data does not contain every product")

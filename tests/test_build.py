@@ -66,6 +66,13 @@ class RenderTest(unittest.TestCase):
         self.assertIn("My Pins", html)  # footer
         self.assertNotIn("every 24 hours", html)
 
+    def test_homepage_google_site_verification_meta(self):
+        html = build.layout("T-shirts Hub", "Browse designs.", "/", "<h1>Home</h1>")
+        self.assertIn('<meta name="google-site-verification" content="q_SFIfp62-L9HQzFBlmZscmMb-O5lP3gYyWcNALelv0" />',
+                      html.split("</head>", 1)[0])
+        shop = build.layout("Shop", "Browse designs.", "/shop/", "<h1>Shop</h1>")
+        self.assertNotIn("google-site-verification", shop)
+
     def test_layout_404_has_no_canonical(self):
         html = build.layout("Not found", "Missing.", "/404.html", "<h1>404</h1>",
                             robots="noindex,follow", canonical=False)

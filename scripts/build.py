@@ -11,6 +11,7 @@ CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
 PIN_URL = CFG.get("pinterest_url", "https://www.pinterest.com/TshirtsHub212/_created/")
 BRAND = CFG.get("brand", "T-shirts Hub")
+GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
 DIST = ROOT / "dist"
 PAGE_SIZE = 48
 
@@ -349,8 +350,10 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
     def current(prefix):
         return ' aria-current="page"' if path.startswith(prefix) else ""
     year = date.today().year
+    google_verification = (f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}" />'
+                           if path == "/" and GOOGLE_SITE_VERIFICATION else "")
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 {f'<link rel="canonical" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">
