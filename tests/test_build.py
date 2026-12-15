@@ -73,6 +73,17 @@ class RenderTest(unittest.TestCase):
         shop = build.layout("Shop", "Browse designs.", "/shop/", "<h1>Shop</h1>")
         self.assertNotIn("google-site-verification", shop)
 
+    def test_sitemap_alternates_same_urls(self):
+        import xml.etree.ElementTree as ET
+        files = build.sitemap_files(["/", "/products/a-b/"], {"/products/a-b/": "2026-12-15"}, "2026-12-15")
+        self.assertEqual(set(files), {"sitemap.xml", "sitemap.txt", "feed.xml"})
+        ET.fromstring(files["sitemap.xml"])
+        ET.fromstring(files["feed.xml"])
+        self.assertEqual(files["sitemap.txt"].splitlines(),
+                         ["https://tshirtshub.github.io/", "https://tshirtshub.github.io/products/a-b/"])
+        self.assertIn("<loc>https://tshirtshub.github.io/products/a-b/</loc>", files["sitemap.xml"])
+        self.assertIn('<link href="https://tshirtshub.github.io/products/a-b/" rel="alternate"/>', files["feed.xml"])
+
     def test_layout_404_has_no_canonical(self):
         html = build.layout("Not found", "Missing.", "/404.html", "<h1>404</h1>",
                             robots="noindex,follow", canonical=False)

@@ -30,7 +30,7 @@ def main():
         seen_urls.add(p.get("url"))
     dist = ROOT / "dist"
     for name in ("index.html", "shop/index.html", "categories/index.html", "about/index.html",
-                 "404.html", "sitemap.xml", "robots.txt", "manifest.webmanifest",
+                 "404.html", "sitemap.xml", "sitemap.txt", "feed.xml", "robots.txt", "manifest.webmanifest",
                  "assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/og-image.jpg",
                  "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"):
         if not (dist / name).exists():
@@ -120,8 +120,17 @@ def main():
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
             errors.append(f"bad sitemap lastmod: {lm}")
     robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
-    if f"Sitemap: {base}/sitemap.xml" not in robots:
-        errors.append("robots.txt missing sitemap line")
+    for name in ("sitemap.xml", "sitemap.txt", "feed.xml"):
+        if f"Sitemap: {base}/{name}" not in robots:
+            errors.append(f"robots.txt missing {name} line")
+    txt_locs = [x for x in ((dist / "sitemap.txt").read_text(encoding="utf-8").splitlines()
+                            if (dist / "sitemap.txt").exists() else []) if x]
+    if txt_locs != locs:
+        errors.append("sitemap.txt URLs differ from sitemap.xml")
+    feed = (dist / "feed.xml").read_text(encoding="utf-8") if (dist / "feed.xml").exists() else ""
+    feed_locs = re.findall(r'<entry>.*?<link href="(.*?)" rel="alternate"/>', feed, re.S)
+    if feed_locs != locs:
+        errors.append("feed.xml URLs differ from sitemap.xml")
     if (dist / "search-index.json").exists():
         errors.append("search-index.json must not be generated (search removed)")
     type_counts = {}

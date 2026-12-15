@@ -320,6 +320,39 @@ JS_V=hashlib.sha256(JS.encode()).hexdigest()[:10]
 
 def esc(x): return html.escape(str(x or ""), quote=True)
 
+def sitemap_files(paths, lastmod, catalog_fresh):
+    """XML sitemap plus text/Atom alternates Google also accepts.
+
+    Search Console reported "Couldn't fetch" for the valid XML sitemap on
+    this github.io host (a known Google/GitHub Pages pattern), so the same
+    URL set is also published as sitemap.txt and feed.xml for submission.
+    """
+    absolute = [BASE + u for u in paths]
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in paths:
+        xml.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod></url>")
+    xml.append("</urlset>")
+    atom = ['<?xml version="1.0" encoding="UTF-8"?>',
+            '<feed xmlns="http://www.w3.org/2005/Atom">',
+            f"<title>{esc(BRAND)}</title>",
+            f'<link href="{esc(BASE)}/" rel="alternate"/>',
+            f'<link href="{esc(BASE)}/feed.xml" rel="self"/>',
+            f"<id>{esc(BASE)}/</id>",
+            f"<updated>{catalog_fresh}T00:00:00Z</updated>"]
+    for u in paths:
+        title = u.strip("/").rsplit("/", 1)[-1].replace("-", " ").title() or BRAND
+        atom.append("<entry>"
+                    f"<title>{esc(title)}</title>"
+                    f'<link href="{esc(BASE + u)}" rel="alternate"/>'
+                    f"<id>{esc(BASE + u)}</id>"
+                    f"<updated>{lastmod.get(u, catalog_fresh)}T00:00:00Z</updated>"
+                    "</entry>")
+    atom.append("</feed>")
+    return {"sitemap.xml": "\n".join(xml) + "\n",
+            "sitemap.txt": "\n".join(absolute) + "\n",
+            "feed.xml": "\n".join(atom) + "\n"}
+
 def price_text(p):
     return f"${float(p['price']):.2f}" if p.get("price") else ""
 
@@ -654,13 +687,12 @@ def main():
                                    "/404.html", not_found, robots="noindex,follow", canonical=False))
     today = date.today().isoformat()
     catalog_fresh = max(((p.get("last_seen") or "")[:10] for p in products), default="") or today
-    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     lastmod = {p["path"]: ((p.get("last_seen") or catalog_fresh)[:10]) for p in products}
-    for u in urls:
-        sitemap.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod></url>")
-    sitemap.append("</urlset>")
-    (DIST / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
+    for name, content in sitemap_files(urls, lastmod, catalog_fresh).items():
+        (DIST / name).write_text(content, encoding="utf-8")
+    (DIST / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n"
+        f"Sitemap: {BASE}/sitemap.txt\nSitemap: {BASE}/feed.xml\n", encoding="utf-8")
     (DIST / "manifest.webmanifest").write_text(json.dumps(
         {"name": BRAND, "short_name": "T-shirts Hub", "id": "/", "scope": "/", "lang": "en",
          "description": CFG.get("tagline", "Funny, viral and quote graphic tees"),
