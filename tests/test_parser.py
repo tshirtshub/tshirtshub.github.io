@@ -155,6 +155,17 @@ class ApiTest(unittest.TestCase):
         payload["data"]["status"]="ONLINE";payload["data"]["url"]="/other/tee"
         self.assertIsNone(parse_campaign_api(payload))
 
+    def test_campaign_api_mug_and_cap_variants(self):
+        payload={"data":{"status":"ONLINE","name":"Design","url":"/nicolasanna/design",
+            "alternate_url":"/c/AbC123","description":"","products":[
+            {"name":"Unisex Cotton Tee","product_group":"Apparel","selling_price":21.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/tee.jpg"}]},
+            {"name":"White Coffee Mug","product_group":"Drinkware","selling_price":14.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/mug.jpg"}]},
+            {"name":"Curved Bill Hat","product_group":"Hats","selling_price":25.99,"default_side":"FRONT","colors":[{"is_default":True,"front_url":"https://i/cap.jpg"}]}]}}
+        row=parse_campaign_api(payload)
+        self.assertEqual(row["product_types"],["T-Shirts","Mugs","Caps & Hats"])
+        self.assertEqual(row["images"]["Mugs"],"https://i/mug.jpg")
+        self.assertEqual(row["images"]["Caps & Hats"],"https://i/cap.jpg")
+
     def test_pinterest_pins_candidates(self):
         pins=[{"link":"https://viralstyle.com/c/54VEeD?utm_source=Pinterest&amp;utm_medium=organic"},
               {"link":"https://viralstyle.com/nicolasanna/habibi-tee?utm_source=Pinterest"},
@@ -188,6 +199,16 @@ class ProductTypeTest(unittest.TestCase):
         }
         for name, expected in cases.items():
             self.assertEqual(product_type_from_name(name), expected, name)
+        # API product_group is authoritative for mugs/caps, and every
+        # known mug/hat product name maps to its type.
+        self.assertEqual(product_type_from_name("White Coffee Mug", "Drinkware"), "Mugs")
+        self.assertEqual(product_type_from_name("11oz Ceramic", "Drinkware"), "Mugs")
+        self.assertEqual(product_type_from_name("Curved Bill Hat", "Hats"), "Caps & Hats")
+        self.assertEqual(product_type_from_name("6-Panel Classic", "Hats"), "Caps & Hats")
+        for name in ("Snapback", "Beanie", "Trucker Hat", "Dad Hat", "Visor"):
+            self.assertEqual(product_type_from_name(name), "Caps & Hats", name)
+        for name in ("Color Changing Mug", "Travel Mug", "Enamel Mug"):
+            self.assertEqual(product_type_from_name(name), "Mugs", name)
 
     def test_unknown_never_guessed_from_title(self):
         self.assertEqual(product_type({"title": "Funny Hoodie Mug Cap"}), "Other Products")

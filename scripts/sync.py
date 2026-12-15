@@ -412,7 +412,7 @@ def discover_pinterest_pins(cfg, delay):
     """Page the public board feed (gated=false exposes destination links).
 
     The 951-pin board is the discovery index for campaigns that are not in
-    the small public ViralStyle collection. Gentle: <=12 requests/run.
+    the small public ViralStyle collection. Gentle: <=12 requests/run at page_size=250 (whole board in ~5).
     """
     ua = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
     jar = http.cookiejar.CookieJar()
@@ -425,7 +425,7 @@ def discover_pinterest_pins(cfg, delay):
     for _ in range(12):
         options = {"add_vase": True, "board_id": PINTEREST_BOARD_ID,
                    "field_set_key": "react_grid_pin", "filter_section_pins": True,
-                   "gated": False, "is_react": True, "page_size": 100,
+                   "gated": False, "is_react": True, "page_size": 250,
                    "prepend": False, "redux_normalize_feed": True,
                    "bookmarks": [bookmark]}
         params = {"source_url": "/TshirtsHub212/t-shirts-hub/",

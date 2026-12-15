@@ -267,3 +267,18 @@ sync exactly every 24 hours.
   Tank Tops 3, Mugs 1, Caps & Hats 0 discovered). 40 tests pass;
   build/validate OK. Gap to 822 = exclusions/no-image/duplicates plus
   never-pinned/recorded campaigns (no public seller endpoint).
+- Mug/cap exhaustive audit 2026-12-15: all 860 board pins (625 unique
+  destinations), Pinterest Created/UserPins (859), collection API (75),
+  1,096 known/Pinterest candidates API-checked (573 unique campaigns,
+  every product name/group/colour), full marketplace scan (~4,300 hits,
+  0 nicolasanna), and all ViralStyle links in memory/workspace records.
+  Only mug/cap campaigns publicly discoverable: Shit Show Supervisor mug
+  c/pG9ElA (listed, /types/mugs/), Better a Witch Than a Nazi mug c/BAL3Lo
+  (witch = religion/occult exclusion), Jesus Saves I Spend Curved Bill
+  Hat c/8LbPpo (Jesus = religion exclusion). No other mug/cap variant
+  exists in any discovered campaign. Sync now maps API product_group
+  Drinkware->Mugs and Hats->Caps & Hats (plus snapback/beanie/trucker/
+  visor/tumbler names) so future mugs/caps auto-import with matching
+  mockup; Pinterest feed page_size raised to 250. Remaining gap to 822
+  needs seller-dashboard URL export or public collection with all
+  campaigns; any mug/cap in that undiscovered set will import then.

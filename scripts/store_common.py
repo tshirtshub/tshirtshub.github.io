@@ -82,15 +82,29 @@ PRODUCT_TYPE_ORDER = [
 ]
 
 def product_type_from_name(name, group=""):
-    """Map a ViralStyle default-product name to a shopper-facing type."""
+    """Map a ViralStyle product name/group to a shopper-facing type.
+
+    The API product_group is authoritative for non-apparel (Drinkware is
+    always a mug, Hats is always a cap/hat) even when a future product
+    name omits the words mug/hat. Name matching uses word boundaries so
+    e.g. "cap" inside another word cannot create a false cap.
+    """
+    group_text = str(group or "").strip().lower()
+    if group_text in ("drinkware", "mugs", "cups"):
+        return "Mugs"
+    if group_text in ("hats", "caps", "headwear"):
+        return "Caps & Hats"
     text = f"{name or ''} {group or ''}".lower()
     rules = [
+        ("Mugs", ["mug", "mugs", "coffee cup", "ceramic cup", "travel cup",
+                  "tumbler", "drinkware"]),
+        ("Caps & Hats", ["cap", "caps", "hat", "hats", "beanie", "snapback",
+                         "trucker", "visor", "dad hat", "bucket hat",
+                         "curved bill", "flat bill", "headwear"]),
         ("Hoodies", ["hoodie", "hooded sweatshirt"]),
         ("Long Sleeve", ["long sleeve", "long-sleeve"]),
         ("Sweatshirts", ["sweatshirt", "crewneck", "crew neck"]),
         ("Tank Tops", ["tank top", "tank"]),
-        ("Mugs", ["mug", "coffee cup"]),
-        ("Caps & Hats", ["cap", "hat", "beanie", "snapback", "trucker"]),
         ("Stickers", ["sticker", "decal"]),
         ("Posters", ["poster", "canvas print", "art print"]),
         ("Phone Cases", ["phone case", "iphone case", "samsung case"]),
@@ -98,7 +112,7 @@ def product_type_from_name(name, group=""):
         ("T-Shirts", ["tee", "t-shirt", "t shirt", "shirt", "v-neck", "v neck", "kids", "youth"]),
     ]
     for label, keys in rules:
-        if any(k in text for k in keys):
+        if any(re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", text) for k in keys):
             return label
     return "Other Products" if str(name or "").strip() else ""
 
