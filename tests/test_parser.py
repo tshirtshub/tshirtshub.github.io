@@ -55,10 +55,10 @@ class ParserTest(unittest.TestCase):
         self.assertIsNone(by_id["NoPrice1"]["price"])
         self.assertEqual(len([r for r in rows if r["id"] == "Card001"]), 1)
 
-    def test_jsonld_graph_and_ended_skipped(self):
+    def test_jsonld_graph_and_ended_included(self):
         rows = parse_storefront_page(JSONLD)
         ids = {r["id"] for r in rows}
-        self.assertEqual(ids, {"Graph01", "List001"})
+        self.assertEqual(ids, {"Graph01", "Ended01", "List001"})
         graph = [r for r in rows if r["id"] == "Graph01"][0]
         self.assertEqual(graph["image"], "https://cdn.example.com/graph.jpg")
         self.assertEqual(graph["price"], 22.99)
@@ -80,12 +80,13 @@ class ParserTest(unittest.TestCase):
     def test_exclusions(self):
         rows = parse_storefront_page(FIXTURE)
         self.assertTrue(is_excluded(rows[2], EXCLUSIONS))
-        for title in ("Jesus Saves", "Beer Lover", "Weed Leaf", "Kill The Klan", "Pray More"):
+        for title in ("Jesus Saves", "Kill The Klan", "Pray More", "Christmas Cat", "Gay Pride"):
             self.assertTrue(is_excluded({"title": title, "url": "https://viralstyle.com/c/XyZ999"}, EXCLUSIONS), title)
         for cid in ("Ov6Wp5", "e49nz2", "7E9RP7", "W2PywK", "k5GzZL", "XraDm5", "aOyXP4"):
             self.assertTrue(is_excluded({"title": "Fine", "url": f"https://viralstyle.com/c/{cid}"}, EXCLUSIONS), cid)
         self.assertFalse(is_excluded(rows[0], EXCLUSIONS))
-        self.assertFalse(is_excluded({"title": "Christmas Cat", "url": "https://viralstyle.com/c/XyZ998"}, EXCLUSIONS))
+        self.assertFalse(is_excluded({"title": "Beer Lover", "url": "https://viralstyle.com/c/XyZ998"}, EXCLUSIONS))
+        self.assertFalse(is_excluded({"title": "Weed Leaf", "url": "https://viralstyle.com/c/XyZ997"}, EXCLUSIONS))
 
 class MergeTest(unittest.TestCase):
     def test_merge_add_update_exclude(self):
@@ -150,7 +151,7 @@ class ApiTest(unittest.TestCase):
         row=parse_campaign_api(payload)
         self.assertEqual(row["alt_id"],"54VEeD");self.assertEqual(row["image"],"https://i/h.jpg")
         self.assertEqual(row["product_type"],"Hoodies");self.assertEqual(row["product_name"],"Unisex Hoodie")
-        payload["data"]["status"]="ENDED";self.assertIsNone(parse_campaign_api(payload))
+        payload["data"]["status"]="ENDED";self.assertEqual(parse_campaign_api(payload)["status"],"ENDED")
         payload["data"]["status"]="ONLINE";payload["data"]["url"]="/other/tee"
         self.assertIsNone(parse_campaign_api(payload))
 
@@ -221,9 +222,8 @@ class CleanCatalogTest(unittest.TestCase):
             self._p("Good Design Quote", "good-design"),
         ]
         kept, removed = clean_products(products, {"excluded_slugs": ["i-like-dogs"]})
-        self.assertEqual([p["title"] for p in kept],
-                         ["Good Design Quote"])
-        self.assertEqual(len(removed), 6)
+        self.assertEqual(len(kept), 6)  # generic/no-image/duplicate/political kept
+        self.assertEqual(len(removed), 1)
     def test_marketplace_hits_only_nicolasanna(self):
         payload = {"data": {"hits": [
             {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},
@@ -232,13 +232,15 @@ class CleanCatalogTest(unittest.TestCase):
 
 
 class ContentFilterTest(unittest.TestCase):
-    def test_blocks_offensive(self):
-        for title in ["FUCK TRUMP", "Stupid People", "I HATE YOU", "Sexy Man",
-                      "Santa Christmas Tee", "Witch Halloween", "Abolish Ice",
-                      "Dear Eyelashes"]:
-            desc = "do your fucking thing" if title == "Dear Eyelashes" else ""
-            self.assertTrue(content_blocked({"title": title, "description": desc,
+    def test_blocks_only_religion_and_lgbtq(self):
+        for title in ["Jesus Saves", "Santa Christmas Tee", "Witch Halloween",
+                      "Gay Pride Rainbow", "Transgender Rights"]:
+            self.assertTrue(content_blocked({"title": title, "description": "",
                                              "url": "https://viralstyle.com/nicolasanna/x"}), title)
+        for title in ["FUCK TRUMP", "Stupid People", "I HATE YOU", "Sexy Man",
+                      "Beer Drinking Buddy", "Abolish Ice"]:
+            self.assertFalse(content_blocked({"title": title, "description": "",
+                                              "url": "https://viralstyle.com/nicolasanna/x"}), title)
     def test_allows_clean(self):
         for title in ["Blue Sky Santa Fe Retro", "Cancer Fighter Pink Ribbon",
                       "Fight AIDS Not People", "Crazy Bestie Quote"]:

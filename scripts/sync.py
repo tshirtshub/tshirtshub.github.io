@@ -106,8 +106,7 @@ def parse_storefront_page(page_html):
             if not isinstance(offers, dict):
                 offers = {}
             availability = str(offers.get("availability", "")).lower()
-            if "outofstock" in availability or "soldout" in availability or "discontinued" in availability:
-                continue
+            status = "ENDED" if any(x in availability for x in ("outofstock","soldout","discontinued")) else "ONLINE"
             price = offers.get("price", offers.get("lowPrice"))
             try:
                 price = float(str(price).replace(",", "")) if price not in (None, "") else None
@@ -119,7 +118,7 @@ def parse_storefront_page(page_html):
             seen.add(url)
             products.append({"id": campaign_id(url), "title": title, "url": url,
                              "image": normalize_image(_first(obj.get("image", ""))),
-                             "price": price, "currency": offers.get("priceCurrency", "USD"),
+                             "price": price, "currency": offers.get("priceCurrency", "USD"), "status": status,
                              "description": clean(obj.get("description", "")), "source": "viralstyle-sync"})
     matches = list(CAMPAIGN_RE.finditer(page_html))
     for i, m in enumerate(matches):
@@ -185,14 +184,15 @@ def parse_collection_api(payload):
         out.append({"id":campaign_id(url),"title":clean(it["name"]),"url":url,
                     "image":normalize_image(it.get("preview_image","")),
                     "price":float(price) if price not in (None,"") else None,
-                    "currency":"USD","description":"","source":"viralstyle-collection"})
+                    "currency":"USD","description":"","source":"viralstyle-collection",
+                    "status":str(it.get("status") or "ONLINE").upper()})
     return out
 
 def parse_campaign_api(payload):
-    """One verified campaign; only ONLINE nicolasanna campaigns are returned."""
+    """One nicolasanna campaign in any status (ended included)."""
     d=payload.get("data") or {}
     url=normalize_url(d.get("url",""))
-    if d.get("status")!="ONLINE" or not url.startswith("https://viralstyle.com/nicolasanna/") or d.get("copyright_violation"):
+    if not url.startswith("https://viralstyle.com/nicolasanna/") or d.get("copyright_violation"):
         return None
     products=d.get("products") or []
     product=next((x for x in products if any(c.get("is_default") for c in x.get("colors") or [])), products[0] if products else {})
@@ -211,10 +211,20 @@ def parse_campaign_api(payload):
                         image=alt_color[key]; break
                 if image: break
             if image: break
+    images={}
+    for item in products:
+        typ=product_type_from_name(item.get("name",""), item.get("product_group",""))
+        if not typ or typ in images: continue
+        item_colors=item.get("colors") or []
+        item_color=next((c for c in item_colors if c.get("is_default")), item_colors[0] if item_colors else {})
+        item_side=str(item.get("default_side") or "FRONT").lower()
+        item_image=item_color.get(item_side+"_url") or item_color.get("front_url") or item_color.get("back_url") or ""
+        if normalize_image(item_image): images[typ]=normalize_image(item_image)
     alt=normalize_url(d.get("alternate_url",""))
     return {"id":campaign_id(url),"alt_id":campaign_id(alt) if alt else "","title":clean(d.get("name","")),
-            "product_type":product_type_from_name(product.get("name",""), product.get("product_group","")),
-            "product_name":clean(product.get("name","")),
+            "product_type":product_type_from_name(product.get("name",""), product.get("product_group","")) or "Other Products",
+            "product_types":list(dict.fromkeys(filter(None,(product_type_from_name(x.get("name",""), x.get("product_group","")) for x in products)))) or ["Other Products"],
+            "product_name":clean(product.get("name","")), "images":images, "status":str(d.get("status") or "ONLINE").upper(),
             "url":url,"image":normalize_image(image),
             "price":float(product["selling_price"]) if product.get("selling_price") not in (None,"") else None,
             "currency":"USD","description":clean(d.get("description","")),"source":"viralstyle-known"}
@@ -254,11 +264,9 @@ def merge_products(existing, found, exclusions, today):
             by_url.pop(old_url, None); old["url"] = prod["url"]; by_url[prod["url"]] = old
         if old:
             changed = False
-            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_name", "last_verified"):
+            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_types", "product_name", "images", "status", "last_verified"):
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
                     old[key] = prod[key]; changed = True
-            if not prod.get("image") and old.get("image") and not normalize_image(old["image"]):
-                old["image"] = ""; changed = True
             old["last_seen"] = today
             updated += int(changed)
         else:
@@ -389,6 +397,14 @@ def discover_pinterest_candidates(cfg, delay):
     return parse_pinterest_pins(pins), len(pins)
 
 
+def placeholder_product(slug, alt_id=""):
+    """Ended/unavailable campaign with no API data: designed placeholder card."""
+    return {"id": slug, "alt_id": alt_id, "title": slug.replace("-", " ").title(),
+            "url": f"https://viralstyle.com/nicolasanna/{slug}", "image": "",
+            "price": None, "currency": "USD", "description": "",
+            "product_type": "Other Products", "product_types": ["Other Products"],
+            "product_name": "", "status": "ENDED", "source": "viralstyle-known"}
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-pages", type=int, default=None)
@@ -486,6 +502,9 @@ def main():
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 120)))
     cache_days = float(cfg["sync"].get("verify_cache_days", 7))
     now_ts = time.time()
+    if state.get("rules_version") != 3:
+        state["candidate_cache"] = {}
+        state["rules_version"] = 3
     cache = {k: v for k, v in (state.get("candidate_cache") or {}).items()
              if now_ts - float(v.get("ts", 0)) < 30 * 86400}
     catalog_slugs = {product_slug_from_url(p.get("url", "")) for p in products}
@@ -520,19 +539,24 @@ def main():
         """Returns (status, product_or_None); status: ok/rejected/ended/ratelimit/error."""
         if kind == "id" and value in set(exclusions.get("campaign_ids", [])):
             return ("excluded", None)
+        slug = value if kind == "slug" else ""
         try:
-            slug = value
             if kind == "id":
                 slug = slug_from_campaign_html(fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg))
                 if not slug:
                     return ("ended", None)
             payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
             prod = parse_campaign_api(payload)
-            if not prod or quality_reason(prod, exclusions):
-                return ("ended", None)
+            if not prod:
+                prod = placeholder_product(slug, value if kind == "id" else "")
+            if quality_reason(prod, exclusions):
+                return ("excluded", None)
             return ("ok", prod)
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
+                if slug:
+                    prod = placeholder_product(slug, value if kind == "id" else "")
+                    return ("excluded", None) if quality_reason(prod, exclusions) else ("ok", prod)
                 return ("ended", None)
             if e.code in (403, 429):
                 return ("ratelimit", None)
@@ -557,8 +581,9 @@ def main():
                 elif status in ("ended", "excluded"):
                     cache[cand_key((kind, value))] = {"ts": now_ts, "status": status}
                     rejected_known += 1
-                    if status == "excluded": totals["excluded"] += 1
-                    drop_existing(kind, value)
+                    if status == "excluded":
+                        totals["excluded"] += 1
+                        drop_existing(kind, value)
                 elif status == "ratelimit":
                     print("known verification hit HTTP 403/429; remaining results kept, cache not poisoned")
                     rejected_known += 1
@@ -572,9 +597,7 @@ def main():
         from collections import Counter
         print(f"clean catalog final: removed {len(final_removed)} {dict(Counter(r for _, r in final_removed))}")
     if cycle_complete:
-        products, streak = prune_absent(products, seen_cycle, state.get("absent_streak", {}))
-        state["absent_streak"] = streak
-        seen_cycle = set()
+        seen_cycle = set()  # ended/absent campaigns stay listed per 2026-12-15 order
     state.update({"next_page": 1, "seen_in_cycle": sorted(seen_cycle),
                   "last_run": datetime.now(timezone.utc).isoformat(),
                   "cycle_complete": cycle_complete, "fetched_pages_last_run": fetched,

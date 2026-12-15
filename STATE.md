@@ -235,3 +235,15 @@ sync exactly every 24 hours.
   32s/22s for 120 checks. Catalog after: 431 clean (T-Shirts 406,
   Hoodies 16, Long Sleeve 6, Sweatshirts 2, Tank Tops 1; mugs filtered).
 - 39 tests pass, build/validate OK.
+
+## Everything-included revision 2026-12-15
+- Supersedes clean/content removal: include ended/FAILED, no-image
+  (designed placeholder), generic, duplicate, profanity/politics/alcohol/
+  weed. Exclude only religion, LGBTQ themes, and copyright IDs
+  c/Ov6Wp5 c/e49nz2 c/7E9RP7 c/W2PywK c/k5GzZL (plus Kill The Klan
+  cross-badge c/XraDm5/c/aOyXP4).
+- Product types use every API product available on a campaign, with
+  per-type mockup images so Hoodies/Mugs filters show matching images.
+- Full re-verification: 538 products. Gap to 822 dashboard campaigns is
+  undiscovered (never pinned/recorded publicly; no public seller endpoint)
+  plus religion/LGBTQ/copyright exclusions. Caps: none discovered.

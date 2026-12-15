@@ -4,7 +4,7 @@ import json, re, sys
 from pathlib import Path
 from urllib.parse import urlsplit
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import PRODUCT_TYPE_ORDER, ROOT, clean_products, is_excluded, load_json, product_type, slugify
+from store_common import PRODUCT_TYPE_ORDER, ROOT, clean_products, content_blocked, is_excluded, load_json, product_types, slugify
 
 def main():
     cfg = load_json("config.json", {})
@@ -16,9 +16,9 @@ def main():
     seen_urls = set()
     kept, removed = clean_products(products, exclusions)
     if len(kept) != len(products):
-        errors.append(f"catalog not clean: {len(removed)} problem/duplicate products, e.g. {[(x.get('title'), r) for x, r in removed[:5]]}")
+        errors.append(f"catalog contains religion/LGBTQ/copyright exclusions: {[(x.get('title'), r) for x, r in removed[:5]]}")
     for p in products:
-        if is_excluded(p, exclusions):
+        if is_excluded(p, exclusions) or content_blocked(p):
             errors.append(f"excluded product present: {p['url']}")
         if not p.get("title") or not p.get("url", "").startswith("https://viralstyle.com/"):
             errors.append(f"bad product record: {p}")
@@ -76,7 +76,7 @@ def main():
                     'rel="preconnect" href="https://assets.viralstyle.com"'):
             if tag not in text:
                 errors.append(f"missing {tag} in {rel}")
-        if "{''.join" in text or "every 24 hours" in text or "synced daily" in text or "placeholder" in text or "showing first 96" in text:
+        if "{''.join" in text or "every 24 hours" in text or "synced daily" in text or "showing first 96" in text:
             errors.append(f"stale/template-leak copy in {rel}")
         if pin_url and "pinterest.com" in text and pin_url not in text:
             errors.append(f"Pinterest link is not the configured Created URL in {rel}")
@@ -123,7 +123,8 @@ def main():
         errors.append("search-index.json must not be generated (search removed)")
     type_counts = {}
     for prod in products:
-        type_counts[product_type(prod)] = type_counts.get(product_type(prod), 0) + 1
+        for typ in product_types(prod):
+            type_counts[typ] = type_counts.get(typ, 0) + 1
     for typ, count in type_counts.items():
         page = dist / "types" / slugify(typ) / "index.html"
         if not page.exists():
@@ -153,21 +154,24 @@ def main():
                    'id="reset-filters"', 'id="load-more"', 'Reset filters', 'Load more designs', 'of '):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
+    app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
+    if "product_types" not in app_js or ".includes(typeVal)" not in app_js:
+        errors.append("shop type filter does not filter by available product_types")
     if shop.count("<option") < 5:
         errors.append("shop category filter has too few options (template leak?)")
     buy_links = 0
     for page in product_pages:
         text = page.read_text(encoding="utf-8")
-        if "Buy this design on ViralStyle" not in text or "application/ld+json" not in text:
+        if ("Buy this design on ViralStyle" not in text and "View on ViralStyle" not in text) or "application/ld+json" not in text:
             errors.append(f"product page missing buy link/schema: {page}")
         if '"@type": "Product"' not in text or '"@type": "BreadcrumbList"' not in text:
             errors.append(f"product page missing Product/Breadcrumb schema: {page}")
         if 'property="og:type" content="product"' not in text:
             errors.append(f"product page missing og:type=product: {page}")
-        buy = re.search(r'<a class="btn" href="(https://viralstyle\.com/[^"]+)" rel="nofollow sponsored noopener" target="_blank">Buy this design', text)
+        buy = re.search(r'<a class="btn" href="(https://viralstyle\.com/[^"]+)" rel="nofollow sponsored noopener" target="_blank">(?:Buy this design|View on ViralStyle)', text)
         if not buy:
             errors.append(f"product page buy link missing/unsafe rel: {page}")
-        buy_links += text.count("Buy this design on ViralStyle")
+        buy_links += text.count("Buy this design on ViralStyle") + text.count(">View on ViralStyle</a>")
     print(f"products={len(products)} types={type_counts} html_pages={len(html_files)} product_pages={len(product_pages)} "
           f"buy_links={buy_links} sitemap_urls={len(locs)} internal_links={internal_links} warnings={len(warnings)}")
     for w in warnings:

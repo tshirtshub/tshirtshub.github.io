@@ -31,7 +31,7 @@ def campaign_id(url):
 
 def is_excluded(product, exclusions):
     url = (product.get("url") or "").lower()
-    text = f"{product.get('title','')} {product.get('description','')}".lower()
+    text = f"{product.get('title','')} {product.get('description','')}".lower().replace("santa fe","").replace("cross-stitch","").replace("cross stitch","")
     if campaign_id(product.get("url", "")) in set(exclusions.get("campaign_ids", [])) or product.get("alt_id") in set(exclusions.get("campaign_ids", [])):
         return True
     if any(frag in url or frag in text for frag in exclusions.get("url_fragments", [])):
@@ -103,9 +103,17 @@ def product_type_from_name(name, group=""):
     return "Other Products" if str(name or "").strip() else ""
 
 def product_type(product):
-    """Stored API type, else Other Products (never guessed from title)."""
+    """Stored API default type, else Other Products (never guessed from title)."""
     value = str((product or {}).get("product_type") or "").strip()
     return value if value in PRODUCT_TYPE_ORDER else "Other Products"
+
+def product_types(product):
+    """Every API product type available on the campaign, default first."""
+    values=[]
+    for value in [product_type(product)] + list((product or {}).get("product_types") or []):
+        if value in PRODUCT_TYPE_ORDER and value not in values:
+            values.append(value)
+    return values or ["Other Products"]
 
 # --- Clean-catalog rules (2026-12-15) -------------------------------------
 # Only clean, sellable products may enter the catalog/site: real mockup
@@ -138,60 +146,38 @@ def product_slug_from_url(url):
     m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)", url or "")
     return m.group(1) if m else ""
 
-# --- Content filter (2026-12-15) ------------------------------------------
-# Only inoffensive products: no profanity, insults, hate/violence, sexual
-# content, alcohol/weed, religion/occult symbols, or divisive/questionable
-# themes. Checked on title+description in sync, build and validate.
+# --- Inclusion filter (2026-12-15, supersedes clean/content removal) -----
+# Include everything (ended, no-image, generic, duplicate, profanity,
+# politics, alcohol/weed) EXCEPT religion and LGBTQ themes. Copyright IDs
+# are enforced through exclusions.json.
 CONTENT_BLOCKED = {
-    # profanity
-    "fuck", "fucking", "fuckin", "fck", "f*ck", "f*cking", "shit", "sh*t",
-    "bitch", "ass", "tuck frump",
-    "asshole", "damn", "crap", "bastard", "whore", "slut", "dick", "pussy",
-    "cock", "piss",
-    # insults
-    "stupid", "idiot", "moron", "dumb", "ugly", "loser", "shut up", "fat",
-    # hate / violence / divisive
-    "hate", "nazi", "klan", "racist", "fascist", "antifascist",
-    "anti-fascist", "kill", "murder", "corpse", "cannibal", "war crimes",
-    "abort", "abortion", "trump", "zionism", "zionist", "palestine",
-    "anne frank", "abolish ice", "illegal immigration", "dead", "died",
-    "death",
-    # sexual
-    "sex", "sexy", "porn", "nude", "naked", "boob", "boobs", "horny",
-    "erotic", "lick it", "gagging",
-    # religion / occult / holiday symbols
-    "christmas", "santa", "halloween", "witch", "demon", "easter",
-    "heaven", "hell",
+    # religion / occult / religious holidays and symbols
+    "jesus", "christ", "christian", "church", "cross", "bible", "god",
+    "allah", "muhammad", "prophet", "quran", "mosque", "synagogue",
+    "torah", "rabbi", "pope", "pray", "prayer", "satan", "demon",
+    "witch", "occult", "halloween", "christmas", "santa", "easter",
+    "heaven", "hell", "angel", "faith", "religion", "religious",
+    "fallopians", "swastika", "klan",
+    # LGBTQ themes
+    "lgbt", "lgbtq", "gay", "lesbian", "bisexual", "transgender",
+    "trans", "queer", "nonbinary", "non-binary", "genderqueer",
+    "pansexual", "homosexual", "pride month", "rainbow pride",
+    "gay pride", "trans pride",
 }
 def content_blocked(product):
     text = f"{product.get('title','')} {product.get('description','')}".lower()
-    text = text.replace("santa fe", "")  # place name, not Santa Claus
+    text = text.replace("santa fe", "").replace("cross-stitch", "").replace("cross stitch", "")
     return any(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", text)
                for t in CONTENT_BLOCKED)
 
 def quality_reason(product, exclusions):
-    """Return '' if clean/sellable, else the removal reason."""
-    if content_blocked(product):
-        return "content-filter"
+    """Return '' if included, else religion/LGBTQ/copyright exclusion."""
     if is_excluded(product, exclusions):
         return "excluded"
     if product_slug_from_url(product.get("url", "")) in set(exclusions.get("excluded_slugs", [])):
-        return "excluded-image-or-blank"
-    title = normalize_title(product.get("title", ""))
-    if len(title) < 3 or title in GENERIC_TITLES or not design_tokens(product):
-        return "generic-title"
-    image = str(product.get("image") or "")
-    if not image.startswith("https://") or "shirt_render" in image or "icon-thumbnails" in image or "placeholder" in image.lower():
-        return "no-real-image"
-    try:
-        if not product.get("price") or float(product["price"]) <= 0:
-            return "no-price"
-    except (TypeError, ValueError):
-        return "no-price"
-    if product_type(product) == "Other Products":
-        return "unknown-product-type"
-    if not product_slug_from_url(product.get("url", "")):
-        return "bad-buy-link"
+        return "excluded"
+    if content_blocked(product):
+        return "religion-or-lgbtq"
     return ""
 
 def _keep_rank(product):
@@ -201,65 +187,14 @@ def _keep_rank(product):
             -len(normalize_title(product.get("title", ""))))
 
 def clean_products(products, exclusions):
-    """Filter problem products and dedupe same design/title.
+    """Keep every product except religion/LGBTQ/copyright exclusions.
 
-    Returns (kept, removed) where removed is [(product, reason), ...].
-    Duplicate detection: identical core design tokens, or token
-    Jaccard/containment >= 0.8 for titles with >=3 core tokens.
+    Ended, no-image, generic-title, duplicate and offensive/political
+    campaigns are intentionally kept per Mohamed's 2026-12-15 order.
+    Exact duplicate URLs are collapsed by merge_products, not here.
     """
-    removed, candidates = [], []
+    kept, removed = [], []
     for p in products:
         reason = quality_reason(p, exclusions)
-        if reason:
-            removed.append((p, reason))
-        else:
-            candidates.append(p)
-    parent = list(range(len(candidates)))
-    def find(i):
-        while parent[i] != i:
-            parent[i] = parent[parent[i]]; i = parent[i]
-        return i
-    def union(i, j):
-        ri, rj = find(i), find(j)
-        if ri != rj:
-            parent[rj] = ri
-    token_sets = [design_tokens(p) for p in candidates]
-    by_core = {}
-    for i, tokens in enumerate(token_sets):
-        by_core.setdefault(tuple(sorted(tokens)), []).append(i)
-    for group in by_core.values():
-        for j in group[1:]:
-            union(group[0], j)
-    # Fuzzy pass only within a shared-token index to stay fast.
-    index = {}
-    for i, tokens in enumerate(token_sets):
-        for t in tokens:
-            index.setdefault(t, []).append(i)
-    compared = set()
-    for ids in index.values():
-        if len(ids) > 60:
-            continue
-        for a_pos in range(len(ids)):
-            for b_pos in range(a_pos + 1, len(ids)):
-                i, j = ids[a_pos], ids[b_pos]
-                if (i, j) in compared or find(i) == find(j):
-                    continue
-                compared.add((i, j))
-                a, b = token_sets[i], token_sets[j]
-                if min(len(a), len(b)) < 3:
-                    continue
-                inter = len(a & b)
-                if inter and (inter / len(a | b) >= 0.8 or inter / min(len(a), len(b)) >= 0.9):
-                    union(i, j)
-    groups = {}
-    for i in range(len(candidates)):
-        groups.setdefault(find(i), []).append(i)
-    kept = []
-    for group in groups.values():
-        group.sort(key=lambda i: _keep_rank(candidates[i]))
-        kept.append(candidates[group[0]])
-        for i in group[1:]:
-            removed.append((candidates[i], "duplicate-design"))
-    order = {id(p): n for n, p in enumerate(products)}
-    kept.sort(key=lambda p: order.get(id(p), 0))
+        (removed if reason else kept).append((p, reason) if reason else p)
     return kept, removed

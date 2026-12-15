@@ -103,9 +103,11 @@ class RedesignTest(unittest.TestCase):
         self.assertIn("tshirtsHubEnteredV2", build.JS)
         self.assertIn("forceSplash", build.JS)
 
-    def test_no_placeholder_cards(self):
-        self.assertNotIn("placeholder", build.CSS)
-        self.assertNotIn("placeholder", build.JS)
+    def test_no_image_placeholder_cards_and_type_filter(self):
+        self.assertIn("no-image", build.CSS)
+        self.assertIn("no-image", build.JS)
+        self.assertIn(".includes(typeVal)", build.JS)
+        self.assertIn("product_types", build.JS)
 
     def test_image_error_fallback_js(self):
         self.assertIn("dataset.fallback", build.JS)
