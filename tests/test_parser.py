@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import sync
 from store_common import sort_newest_first
-from sync import campaign_page_reason, merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
+from sync import campaign_page_reason, collection_slugs, merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, content_blocked, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -159,6 +159,13 @@ class CommonTest(unittest.TestCase):
             self.assertEqual(result, [expected], product)
 
 class ApiTest(unittest.TestCase):
+    def test_collection_slugs_multiple_collections(self):
+        cfg={"viralstyle_store_url":"https://viralstyle.com/store/nicolasanna/Main-Collection",
+             "viralstyle_store_urls":["https://viralstyle.com/store/nicolasanna/Extra-Collection/",
+                                     "https://viralstyle.com/store/nicolasanna/Main-Collection"]}
+        self.assertEqual(collection_slugs(cfg),["Extra-Collection","Main-Collection"])
+        self.assertEqual(collection_slugs({}),[])
+
     def test_collection_api(self):
         payload={"data":{"total_results":1,"_embedded":{"items":[
             {"name":"Cat Tee","uri":"/nicolasanna/cat-tee","preview_image":"https://i/cat.jpg","selling_price":21.99}]}}}

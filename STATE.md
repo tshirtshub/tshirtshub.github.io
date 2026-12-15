@@ -338,3 +338,28 @@ sync exactly every 24 hours.
 - How Mohamed can tell sync worked: new pin appears as first card on
   homepage within the next hourly sync (:17/:47 UTC, GitHub may delay);
   scheduled run proven 2026-12-15 14:40 UTC success.
+
+## Direct ViralStyle sync investigation — 2026-12-15 ~19:40 UTC
+- Mohamed asked for direct ViralStyle sync. Probed unauthenticated public
+  routes only (no credentials, $0): /public/clients/nicolasanna -> 422,
+  /public/clients/nicolasanna/collections -> 404,
+  /public/clients/nicolasanna/stores -> 404, marketplace has no creator
+  filter (creator filters 500 in earlier audit), viralstyle.com/robots.txt
+  and /sitemap.xml return the SPA shell (no seller sitemap/feed), web
+  search found no ViralStyle seller catalog API / Shopping-feed URL /
+  dashboard export. "Show on Shopping Feeds" only surfaces campaigns in
+  the public marketplace, which sync already scans hourly (newest +
+  rotating page, creator_slug=nicolasanna filter client-side).
+- Conclusion: no direct all-campaigns sync exists without seller login.
+  Closest direct route = public collection campaigns API
+  (/public/clients/nicolasanna/stores/<slug>/campaigns), already used.
+- Improvement shipped: sync now iterates ALL collections in config
+  (viralstyle_store_urls + viralstyle_store_url) with pagination, so
+  adding campaigns to a listed public collection — or adding a new
+  collection URL to config — imports them on the next hourly sync,
+  exclusions unchanged. Catalog 511 at investigation time; manual sync
+  run 49629260736 succeeded (earlier 49627547618 failed only on GitHub
+  Pages artifact glitch, rerun fixed it).
+- To close 511->822 gap: Mohamed adds all campaigns to a public
+  collection (then it syncs directly, no pinning needed) or exports
+  dashboard campaign URLs into data/known-campaigns.json.

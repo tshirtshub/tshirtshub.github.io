@@ -173,6 +173,27 @@ def parse_pagination(page_html, store_url):
 
 API_BASE = "https://api.customers.viralstyle.com/api/v3"
 
+def collection_slugs(cfg):
+    """Public ViralStyle collection slugs to sync (direct route).
+
+    No unauthenticated seller/all-campaigns endpoint exists (probed
+    2026-12-15: /public/clients/nicolasanna 422, .../collections and
+    .../stores 404, marketplace has no creator filter, no seller
+    sitemap/feed). The closest direct route is the public collection
+    campaigns API, so sync every collection listed in config:
+    adding campaigns to any listed public collection (or adding a new
+    collection URL to viralstyle_store_urls) imports them next run.
+    """
+    urls = list(cfg.get("viralstyle_store_urls") or [])
+    if cfg.get("viralstyle_store_url"):
+        urls.append(cfg["viralstyle_store_url"])
+    slugs = []
+    for url in urls:
+        slug = str(url).rstrip("/").rsplit("/", 1)[-1]
+        if slug and slug not in slugs:
+            slugs.append(slug)
+    return slugs
+
 def parse_collection_api(payload):
     """Products from ViralStyle public collection API (exact price/image/uri)."""
     items = ((payload.get("data") or {}).get("_embedded") or {}).get("items") or []
@@ -534,18 +555,25 @@ def main():
     # 1) Public collection API: exact titles/prices/images for the collection.
     try:
         token = public_token(cfg)
-        slug = cfg["viralstyle_store_url"].rstrip("/").rsplit("/", 1)[-1]
-        payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/stores/{slug}/campaigns?page=0&limit=100&search=true&sort=age:DESC", cfg, token)
-        found = parse_collection_api(payload)
-        total_results = (payload.get("data") or {}).get("total_results", len(found))
-        print(f"collection API: {len(found)} products (total_results={total_results})")
-        if found:
-            fetched += 1
-            discovered += len(found)
-            products, stats, seen = merge_products(products, found, exclusions, today, now_iso)
-            seen_cycle |= seen
-            for k in totals: totals[k] += stats[k]
-            cycle_complete = len(found) >= int(total_results or 0)
+        for slug in collection_slugs(cfg):
+            found, total_results, page = [], 0, 0
+            while page < 20:  # 100/page; collections are capped well below
+                payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/stores/{slug}/campaigns?page={page}&limit=100&search=true&sort=age:DESC", cfg, token)
+                batch = parse_collection_api(payload)
+                total_results = (payload.get("data") or {}).get("total_results", len(batch))
+                found.extend(batch)
+                if len(batch) < 100 or len(found) >= int(total_results or 0):
+                    break
+                page += 1
+                time.sleep(delay)
+            print(f"collection API {slug}: {len(found)} products (total_results={total_results})")
+            if found:
+                fetched += 1
+                discovered += len(found)
+                products, stats, seen = merge_products(products, found, exclusions, today, now_iso)
+                seen_cycle |= seen
+                for k in totals: totals[k] += stats[k]
+                cycle_complete = len(found) >= int(total_results or 0)
     except Exception as e:
         print(f"collection API failed ({e}); falling back to prerendered pages")
     # 2) Prerender fallback only if API gave nothing.
