@@ -222,8 +222,8 @@ class CleanCatalogTest(unittest.TestCase):
         ]
         kept, removed = clean_products(products, {"excluded_slugs": ["i-like-dogs"]})
         self.assertEqual([p["title"] for p in kept],
-                         ["Tuck Frump Political Humor", "Good Design Quote"])
-        self.assertEqual(len(removed), 5)
+                         ["Good Design Quote"])
+        self.assertEqual(len(removed), 6)
     def test_marketplace_hits_only_nicolasanna(self):
         payload = {"data": {"hits": [
             {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},

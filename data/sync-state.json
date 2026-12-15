@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-15T03:05:59.483413+00:00",
+  "last_run": "2026-12-15T03:16:26.839899+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -87,73 +87,73 @@
   "fetched_pages_last_run": 1,
   "known_cursor": 0,
   "known_candidates": 1060,
-  "known_checked_last_run": 120,
-  "known_verified_last_run": 72,
-  "known_rejected_last_run": 48,
+  "known_checked_last_run": 118,
+  "known_verified_last_run": 92,
+  "known_rejected_last_run": 26,
   "pinterest_pins_last_run": 860,
   "pinterest_candidates_last_run": 625,
-  "marketplace_cursor": 240,
+  "marketplace_cursor": 288,
   "marketplace_pages_last_run": [
     0,
-    192
+    240
   ],
-  "removed_ended_last_run": 14,
-  "clean_removed_last_run": 4,
+  "removed_ended_last_run": 16,
+  "clean_removed_last_run": 13,
   "candidate_cache": {
     "slug:nice-shirtfj": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:limited-edition3": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:shirt-of-today": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:women-dont-owe-you-shit": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:white-of-the-year": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:vote-your-bottoms-and-ossoff": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ok"
     },
     "slug:limited-edition": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:demon-cat": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
@@ -161,15 +161,15 @@
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:anti-trump-shirt": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:terrible-things-are-happening-outside": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304554.5678103,
       "status": "ended"
     },
     "slug:save-the-bees-plant-some-trees-floral-c": {
@@ -581,7 +581,7 @@
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obayhma-united-states": {
-      "ts": 1797303765.7222524,
+      "ts": 1797304554.5678103,
       "status": "ok"
     },
     "slug:im-so-old-i-remember-one-bathroom-for-t": {
@@ -1398,6 +1398,406 @@
     },
     "id:oLLwPB": {
       "ts": 1797303944.4594772,
+      "status": "ok"
+    },
+    "slug:when-im-loved-correctly-i-do-more-gaggi": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:i-want-to-cry-but-have-sht-to-do": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:tuck-frump-political-humor": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:is-he-dead-ye": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:roses-are-dead-love-is-fake-dark-sarcas": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:we-should-have-built-a-wall-fighting-i": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:you-died-listening-to-rfk-jr": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "id:0YlPoQ": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:when-black-women-show-up-sht-gets-handled": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "slug:whoopty-fuckin-do-funny-quote-design": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "id:e49QWm": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "id:lw86Xy": {
+      "ts": 1797304554.5678103,
+      "status": "ended"
+    },
+    "id:pGGq9q": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:pGGq3J": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:wyyLaO": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:OvvZA9": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:ypprPK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1aanrE": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:pGGqBq": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:RqqE7b": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:Gkk8y7": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:Jxxk7r": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:rnnOGL": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:k55MZL": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:YEEA32": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:M55p2L": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:W22Kx2": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:544Erk": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:3LL1kA": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:0YYbyK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:aOO67J": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:3LL1vq": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:4ZZxPM": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1aaDVw": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:4ZZwK3": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:OvvrL1": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:GkkXR7": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1ayYRE": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:aOyzr4": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:e49q32": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:ype8Gz": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1ayxZL": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:EOA62z": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:qJyGry": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:pG9L81": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:vZX7aV": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:nJl04p": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:54Vn1n": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:ype52K": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:rnmQ2L": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:zp6QEB": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1ay8xL": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:pG9OR1": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:231vEp": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:LZWnL1": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:W2PqMa": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:x2pQBA": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:oLvKQX": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:3LM953": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:BALO4X": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:1ay83A": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:0Yl56k": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:YEJOrq": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:nJlq0Z": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:rnmQz4": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:wyXQzY": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:0Yl5Zk": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:KJ3knm": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:9AEZkP": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:M51yp9": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:k5G2xJ": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:XrQKOK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:BALOGK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:zp6QlK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:0Yl58Q": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "slug:red-rose-symbol-bold-minimalist-floral": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:D8EamD": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:AGZKO8": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:wyXQqG": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:9AEYzY": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:YEJn3x": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:aOy3lx": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:qJy2Ly": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:GkJ96M": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:YEJmPD": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:LZWBG7": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:D8E5MX": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:AGZaYn": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:vZXbKx": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:nJl17r": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:lw8B75": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:Jxay4k": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:zp6Gml": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:oLvx0r": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:54VbxE": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:nJl1er": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:k5GpW6": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:m4vZRw": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:LZWnDK": {
+      "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:Jxa9XQ": {
+      "ts": 1797304554.5678103,
       "status": "ok"
     }
   }

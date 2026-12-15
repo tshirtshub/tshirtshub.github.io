@@ -144,7 +144,8 @@ def product_slug_from_url(url):
 # themes. Checked on title+description in sync, build and validate.
 CONTENT_BLOCKED = {
     # profanity
-    "fuck", "fucking", "fck", "f*ck", "f*cking", "shit", "bitch", "ass",
+    "fuck", "fucking", "fuckin", "fck", "f*ck", "f*cking", "shit", "sh*t",
+    "bitch", "ass", "tuck frump",
     "asshole", "damn", "crap", "bastard", "whore", "slut", "dick", "pussy",
     "cock", "piss",
     # insults
@@ -153,10 +154,11 @@ CONTENT_BLOCKED = {
     "hate", "nazi", "klan", "racist", "fascist", "antifascist",
     "anti-fascist", "kill", "murder", "corpse", "cannibal", "war crimes",
     "abort", "abortion", "trump", "zionism", "zionist", "palestine",
-    "anne frank", "abolish ice",
+    "anne frank", "abolish ice", "illegal immigration", "dead", "died",
+    "death",
     # sexual
     "sex", "sexy", "porn", "nude", "naked", "boob", "boobs", "horny",
-    "erotic", "lick it",
+    "erotic", "lick it", "gagging",
     # religion / occult / holiday symbols
     "christmas", "santa", "halloween", "witch", "demon", "easter",
     "heaven", "hell",
