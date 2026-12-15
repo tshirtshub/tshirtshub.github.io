@@ -231,7 +231,7 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
-const state={category:'',price:'',type:'',sort:'new'},
+const state={category:'',price:'',type:''},
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -250,18 +250,15 @@ if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
 if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
 function apply(){if(!grid||!catalog.length)return;
-const catVal=state.category,typeVal=state.type,sortVal=state.sort,priceVal=state.price;
-if(!catVal&&!typeVal&&!priceVal&&sortVal==='new'){grid.innerHTML=originalGrid;
+const catVal=state.category,typeVal=state.type,priceVal=state.price;
+if(!catVal&&!typeVal&&!priceVal){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
 filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal))&&(!priceVal||(p.price&&p.price>=Number(priceVal.split('-')[0])&&p.price<=Number(priceVal.split('-')[1]))));
-if(sortVal==='price-low')filteredRows=[...filteredRows].sort((a,b)=>(a.price??1e9)-(b.price??1e9));
-if(sortVal==='price-high')filteredRows=[...filteredRows].sort((a,b)=>(b.price??-1)-(a.price??-1));
-if(sortVal==='title')filteredRows=[...filteredRows].sort((a,b)=>a.title.localeCompare(b.title));
 shownCount=48;renderFiltered();}
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
 function syncChips(){document.querySelectorAll('.filter-chip').forEach(chip=>{const active=state[chip.dataset.group]===chip.dataset.value;chip.classList.toggle('active',active);chip.setAttribute('aria-pressed',active?'true':'false');});}
-document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{const group=chip.dataset.group;state[group]=state[group]===chip.dataset.value&&group!=='sort'?'':chip.dataset.value;if(group==='sort'&&!state.sort)state.sort='new';syncChips();apply();}));
-if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.price='';state.type='';state.sort='new';syncChips();apply();});
+document.querySelectorAll('.filter-chip').forEach(chip=>chip.addEventListener('click',()=>{const group=chip.dataset.group;state[group]=state[group]===chip.dataset.value?'':chip.dataset.value;syncChips();apply();}));
+if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.price='';state.type='';syncChips();apply();});
 syncChips();
 """
 
@@ -375,11 +372,10 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
             for label, value in items)
     catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in catalog], ensure_ascii=False).replace("</", "<\\/")
     return f"""<div class="toolbar" aria-label="Design filters">
-<div class="filter-row"><span class="filter-label">Categories</span><div class="filter-chips" id="category" role="group" aria-label="Categories">{chips("category", [("All categories", "")] + [(c, c) for c in (categories or [])])}</div></div>
-<div class="filter-row"><span class="filter-label">Prices</span><div class="filter-chips" id="price" role="group" aria-label="Prices">{chips("price", [("All prices", ""), ("Under $20", "0-20"), ("$20–$25", "20-25"), ("$25–$35", "25-35"), ("$35+", "35-999")])}</div></div>
-<div class="filter-row"><span class="filter-label">Design type</span><div class="filter-chips" id="product-type" role="group" aria-label="Design type">{chips("type", [("All design types", "")] + [(t, t) for t in (types or [])])}</div></div>
-<div class="filter-row"><span class="filter-label">Sort by</span><div class="filter-chips" id="sort" role="group" aria-label="Sort by">{chips("sort", [("Newest first", "new"), ("Price: low to high", "price-low"), ("Price: high to low", "price-high"), ("Title A–Z", "title")])}</div></div>
-<div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs — page 1 of {total_pages}</p><button class="btn secondary reset" id="reset-filters" type="button">Clear all filters</button></div></div>
+<div class="filter-row"><span class="filter-label">1 · Product type</span><div class="filter-chips" id="product-type" role="group" aria-label="Product type">{chips("type", [("All products", "")] + [(t, t) for t in (types or [])])}</div></div>
+<div class="filter-row"><span class="filter-label">2 · Design theme</span><div class="filter-chips" id="category" role="group" aria-label="Design theme">{chips("category", [("All themes", "")] + [(c, c) for c in (categories or [])])}</div></div>
+<div class="filter-row"><span class="filter-label">3 · Price</span><div class="filter-chips" id="price" role="group" aria-label="Price">{chips("price", [("All prices", ""), ("Under $20", "0-20"), ("$20–$25", "20-25"), ("$25–$35", "25-35"), ("$35+", "35-999")])}</div></div>
+<div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs</p><button class="btn secondary reset" id="reset-filters" type="button">Clear all filters</button></div></div>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
 
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type=""):
@@ -498,29 +494,14 @@ def main():
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
 <p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
 </div></div>"""
-    home = f"""{splash}<div class="hero"><div class="wrap hero-grid"><div>
-<span class="eyebrow"><i></i>{len(products)} designs · updated hourly</span>
-<h1>Graphic tees people <span class="grad">actually ask for.</span></h1>
-<p class="lead">Funny, viral, quote and streetwear designs in one organised shop. Pick your design, then check out securely on ViralStyle.</p>
-<div class="hero-actions"><a class="btn" href="/shop/">Shop all designs →</a>{pin_btn("My Pins")}</div>
-<div class="stats"><div class="stat"><strong>{len(products)}</strong><span>designs</span></div><div class="stat"><strong>{len(ordered_types)}</strong><span>product types</span></div><div class="stat"><strong>{len(cats)}</strong><span>categories</span></div><div class="stat"><strong>Hourly</strong><span>catalog updates</span></div></div>
-</div><div class="hero-collage">{''.join(f'<a href="{x["path"]}"><img loading="{"eager" if i == 0 else "lazy"}" {"fetchpriority=high " if i == 0 else ""}decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}"></a>' for i, x in enumerate(hero_imgs))}</div>
-</div></div>
-<div class="wrap">
-<section><div class="section-head"><div><span class="kicker">Start here</span><h2>Shop by product type</h2></div><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
-<section><div class="section-head"><div><span class="kicker">Themes</span><h2>Shop by category</h2></div><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
-<section id="all-designs"><div class="section-head"><div><span class="kicker">Full catalog</span><h2>All designs</h2></div><a href="/shop/">Open shop →</a></div>
+    home = f"""{splash}<div class="wrap">
+<section id="all-designs" style="padding-top:28px"><span class="kicker">{len(products)} designs · updated hourly</span>
+<h1 style="margin:8px 0 6px">All designs</h1>
+<p class="muted prose" style="margin:0">Choose a product type, a design theme and a price — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
 <div class="grid" id="grid">{''.join(card(p) for p in products[:PAGE_SIZE])}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
-{pagination("/shop/", 1, max(1, math.ceil(len(products) / PAGE_SIZE)))}</section>
-<section><h2>How buying works</h2><div class="steps">
-<div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at T-shirts Hub.</p></div>
-<div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
-<div class="step"><b>3</b><h3>Secure checkout</h3><p class="muted">ViralStyle handles payment, printing, shipping and buyer support.</p></div>
-</div></section>
-<section><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins for fresh graphic tee ideas and direct design links.</p></div>{pin_btn("My Pins")}</div></section>
-</div>"""
+</section></div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
                                        f"Shop {len(products)} funny, viral and quote graphic t-shirt designs at {BRAND}. Secure checkout on ViralStyle.",
                                        "/", home, home_schema, "")))
