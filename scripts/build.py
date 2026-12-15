@@ -694,11 +694,10 @@ def main():
 
     contact = f"""<div class="wrap"><section><div class="prose"><span class="kicker">Custom design requests</span>
 <h1>Contact {BRAND}</h1>
-<p class="muted">Want your own design on a t-shirt, hoodie, cap, mug or another product? Message us on Threads or Instagram and send your artwork. We will check it and let you know the next step.</p>
+<p class="muted">Want your own design on a t-shirt, hoodie, cap, mug or another product? Message us on Threads and send your artwork. We will check it and let you know the next step.</p>
 <p><span class="spec">Transparent PNG</span><span class="spec">1000 × 1000 px</span><span class="spec">High quality</span></p></div>
 <div class="contact-grid">
 <div class="contact-card"><h2>Threads</h2><p class="muted">Message <strong>@pod.creator.hub</strong> with your design and the product you want it on.</p><a class="btn" href="https://www.threads.com/@pod.creator.hub" target="_blank" rel="noopener">Contact on Threads</a></div>
-<div class="contact-card"><h2>Instagram</h2><p class="muted">Prefer Instagram? Message <strong>@pod.creator.hub</strong> there instead.</p><a class="btn" href="https://www.instagram.com/pod.creator.hub/" target="_blank" rel="noopener">Contact on Instagram</a></div>
 </div>
 <h2>Design rules — please read before sending</h2>
 <p class="muted prose">These rules follow ViralStyle print requirements and help your design print cleanly.</p>
@@ -714,10 +713,9 @@ def main():
 </section></div>"""
     contact_schema = {"@context": "https://schema.org", "@type": "ContactPage", "name": f"Contact {BRAND}",
                       "url": BASE + "/contact/",
-                      "sameAs": ["https://www.threads.com/@pod.creator.hub",
-                                 "https://www.instagram.com/pod.creator.hub/"]}
+                      "sameAs": ["https://www.threads.com/@pod.creator.hub"]}
     urls.append(write_page("/contact/", layout(f"Contact | {BRAND}",
-                                               f"Contact {BRAND} on Threads or Instagram to request a custom design on a t-shirt, hoodie, cap or mug.",
+                                               f"Contact {BRAND} on Threads to request a custom design on a t-shirt, hoodie, cap or mug.",
                                                "/contact/", contact, contact_schema)))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>
 <p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>
