@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-15T02:51:26.209864+00:00",
+  "last_run": "2026-12-15T03:04:36.019054+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -92,10 +92,10 @@
   "known_rejected_last_run": 27,
   "pinterest_pins_last_run": 860,
   "pinterest_candidates_last_run": 625,
-  "marketplace_cursor": 96,
+  "marketplace_cursor": 144,
   "marketplace_pages_last_run": [
     0,
-    48
+    96
   ],
   "removed_ended_last_run": 7,
   "clean_removed_last_run": 8
