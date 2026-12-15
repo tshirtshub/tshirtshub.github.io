@@ -73,6 +73,11 @@ class RenderTest(unittest.TestCase):
         shop = build.layout("Shop", "Browse designs.", "/shop/", "<h1>Shop</h1>")
         self.assertNotIn("google-site-verification", shop)
 
+    def test_eager_card_and_contact_nav(self):
+        self.assertIn('loading="eager"', build.card(PRODUCT, eager=True))
+        html = build.layout("Contact | T-shirts Hub", "Contact.", "/contact/", "<h1>Contact</h1>")
+        self.assertIn('<a href="/contact/" aria-current="page">Contact</a>', html)
+
     def test_sitemap_alternates_same_urls(self):
         import xml.etree.ElementTree as ET
         files = build.sitemap_files(["/", "/products/a-b/"], {"/products/a-b/": "2026-12-15"}, "2026-12-15")

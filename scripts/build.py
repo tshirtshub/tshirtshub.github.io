@@ -109,8 +109,10 @@ section{padding:40px 0}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:18px 0 8px}
 .card{background:linear-gradient(180deg,#1a2132,var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
 .card:hover{transform:translateY(-5px);border-color:#46536f;box-shadow:0 22px 44px rgba(0,0,0,.45)}
-.thumb{aspect-ratio:1;background:#f4f4f5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.thumb{aspect-ratio:1;background:linear-gradient(110deg,#e8e8ec 8%,#f7f7f9 18%,#e8e8ec 33%);background-size:200% 100%;animation:thumb-shimmer 1.4s linear infinite;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+@keyframes thumb-shimmer{to{background-position-x:-200%}}
+.thumb.loaded{animation:none;background:#f4f4f5}
+.thumb img{width:100%;height:100%;object-fit:cover;opacity:1;transition:transform .3s,opacity .25s}
 .status{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 .status.ended{color:#ffb02e;border-color:#6b4a12}
 .card:hover .thumb img{transform:scale(1.045)}
@@ -242,6 +244,12 @@ footer .logo{font-size:1.24rem}
 .chips .chip{background:rgba(20,25,38,.72)}
 @media(max-width:760px){.card h3{font-size:.95rem}.filter-actions{margin-top:12px}}
 @media(max-width:430px){.topbar{padding:6px 10px}.nav nav a{font-size:.94rem}.card .body{padding:11px}}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin:22px 0}
+.contact-card{background:linear-gradient(180deg,#171e2e,var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.contact-card h2,.contact-card h3{margin:0 0 8px}.contact-card p{margin:0 0 18px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:18px}
+.rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.rule h3{margin:0 0 8px}.rule p{margin:0}
+.spec{display:inline-flex;border:1px solid rgba(255,201,51,.7);background:rgba(255,201,51,.12);color:var(--accent);border-radius:999px;padding:8px 14px;font-weight:900;margin:6px 6px 0 0}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -267,6 +275,9 @@ if(!f.length)return;
 const first=f[0],last=f[f.length-1];
 if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
 else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}
+const markLoaded=img=>{const t=img.closest('.thumb');if(t)t.classList.add('loaded');};
+document.addEventListener('load',e=>{if(e.target&&e.target.tagName==='IMG')markLoaded(e.target);},true);
+document.querySelectorAll('.thumb img').forEach(img=>{if(img.complete&&img.naturalWidth)markLoaded(img);});
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
@@ -276,14 +287,14 @@ catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
-function card(p){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
+function card(p,index=0){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
 const wanted=state.type;const displayTypes=wanted&&types.includes(wanted)?[wanted,...types.filter(t=>t!==wanted)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
-const media=`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
+const media=`<img loading="${index<8?'eager':'lazy'}" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
 const ended=p.status&&p.status!=='ONLINE';
 return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(displayTypes.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
 let filteredRows=[],shownCount=48;
-function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering');void grid.offsetWidth;grid.classList.add('filtering');grid.innerHTML=filteredRows.slice(0,shownCount).map(card).join('')||
+function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering');void grid.offsetWidth;grid.classList.add('filtering');grid.innerHTML=filteredRows.slice(0,shownCount).map((p,i)=>card(p,i)).join('')||
 '<div class="note"><strong>No designs match.</strong><br>Use Clear to see every design again.</div>';
 if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
@@ -402,13 +413,13 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
 <body><a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
-<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
+<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a><a href="/contact/"{current("/contact/")}>Contact</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a><a href="/contact/">Contact &amp; custom designs</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
@@ -478,7 +489,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
         count_line = ""
         load_more = '<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>' if base_path == "/shop/" and page == 1 else ""
         body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}{count_line}
-<div class="grid" id="grid">{''.join(card(p, image_type=image_type) for p in chunk)}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
+<div class="grid" id="grid">{''.join(card(p, eager=i<8, image_type=image_type) for i,p in enumerate(chunk))}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
         page_title = title if page == 1 else f"{title} – Page {page}"
         page_desc = desc if page == 1 else f"{desc} Page {page} of {total}."
         schema = None
@@ -589,7 +600,7 @@ def main():
 <h1 style="margin:8px 0 6px">All designs</h1>
 <p class="muted prose" style="margin:0">Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
-<div class="grid" id="grid">{''.join(card(p) for p in products[:PAGE_SIZE])}</div>
+<div class="grid" id="grid">{''.join(card(p, eager=i<8) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section></div>"""
     urls.append(write_page("/", layout(f"{BRAND} – Funny & Viral Graphic T-Shirts",
@@ -680,6 +691,34 @@ def main():
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     urls.append(write_page("/about/", layout(f"About | {BRAND}", f"About {BRAND} and how buying graphic tees through ViralStyle works.", "/about/", about)))
+
+    contact = f"""<div class="wrap"><section><div class="prose"><span class="kicker">Custom design requests</span>
+<h1>Contact {BRAND}</h1>
+<p class="muted">Want your own design on a t-shirt, hoodie, cap, mug or another product? Message us on Threads or Instagram and send your artwork. We will check it and let you know the next step.</p>
+<p><span class="spec">Transparent PNG</span><span class="spec">1000 × 1000 px</span><span class="spec">High quality</span></p></div>
+<div class="contact-grid">
+<div class="contact-card"><h2>Threads</h2><p class="muted">Message <strong>@pod.creator.hub</strong> with your design and the product you want it on.</p><a class="btn" href="https://www.threads.com/@pod.creator.hub" target="_blank" rel="noopener">Contact on Threads</a></div>
+<div class="contact-card"><h2>Instagram</h2><p class="muted">Prefer Instagram? Message <strong>@pod.creator.hub</strong> there instead.</p><a class="btn" href="https://www.instagram.com/pod.creator.hub/" target="_blank" rel="noopener">Contact on Instagram</a></div>
+</div>
+<h2>Design rules — please read before sending</h2>
+<p class="muted prose">These rules follow ViralStyle print requirements and help your design print cleanly.</p>
+<div class="rules">
+<div class="rule"><h3>File format</h3><p class="muted">Send a high-quality <strong>PNG, 1000 × 1000 px</strong>, with a transparent background. No screenshots, blurry, stretched or pixelated images.</p></div>
+<div class="rule"><h3>Layout</h3><p class="muted">Keep the design centred with safe margins around the edges. Important text or details must not touch the edge of the file.</p></div>
+<div class="rule"><h3>Text</h3><p class="muted">Text must be large, readable and spelled exactly as you want it printed. Check spelling before sending.</p></div>
+<div class="rule"><h3>Colours</h3><p class="muted">Use colours that contrast with the garment. White artwork will not show on a white shirt, and black artwork will not show on a black shirt.</p></div>
+<div class="rule"><h3>Products</h3><p class="muted">Tell us the product you want — t-shirt, hoodie, cap, mug or another item. Some products have a smaller print area, so very detailed designs may need simplifying.</p></div>
+<div class="rule"><h3>Copyright</h3><p class="muted">Only send artwork you own or have permission to use. We cannot print copyrighted logos, brands, artwork or celebrity likenesses without the rights to use them.</p></div>
+</div>
+<p class="note" style="margin-top:22px">Send the PNG file itself, not a photo of a screen. If the file does not meet these rules, we may ask you to fix it before it can be printed.</p>
+</section></div>"""
+    contact_schema = {"@context": "https://schema.org", "@type": "ContactPage", "name": f"Contact {BRAND}",
+                      "url": BASE + "/contact/",
+                      "sameAs": ["https://www.threads.com/@pod.creator.hub",
+                                 "https://www.instagram.com/pod.creator.hub/"]}
+    urls.append(write_page("/contact/", layout(f"Contact | {BRAND}",
+                                               f"Contact {BRAND} on Threads or Instagram to request a custom design on a t-shirt, hoodie, cap or mug.",
+                                               "/contact/", contact, contact_schema)))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>
 <p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div>
