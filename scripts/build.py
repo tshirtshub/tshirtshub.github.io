@@ -77,7 +77,7 @@ section{padding:40px 0}
 .section-head h2{margin:0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:18px 0 6px}
+.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:18px 0 6px}
 .toolbar label{display:grid;gap:6px;font-size:.86rem;font-weight:800;color:var(--muted)}
 .toolbar select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;padding:10px 12px}
 .toolbar select:focus-visible,.toolbar .reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -226,7 +226,7 @@ else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.foc
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
-const state={category:'',price:'',type:''},
+const state={category:'',type:''},
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -245,15 +245,15 @@ if(pager)pager.hidden=true;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
 if(count)count.textContent=filteredRows.length+' design'+(filteredRows.length===1?'':'s')+' found — showing '+Math.min(shownCount,filteredRows.length)+' of '+filteredRows.length;}
 function apply(){if(!grid||!catalog.length)return;
-const catVal=state.category,typeVal=state.type,priceVal=state.price;
-if(!catVal&&!typeVal&&!priceVal){grid.innerHTML=originalGrid;
+const catVal=state.category,typeVal=state.type;
+if(!catVal&&!typeVal){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
-filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal))&&(!priceVal||(p.price&&p.price>=Number(priceVal.split('-')[0])&&p.price<=Number(priceVal.split('-')[1]))));
+filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
 shownCount=48;renderFiltered();}
 if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
-const filterSelects={type:document.querySelector('#product-type'),category:document.querySelector('#category'),price:document.querySelector('#price')};
+const filterSelects={type:document.querySelector('#product-type'),category:document.querySelector('#category')};
 Object.entries(filterSelects).forEach(([group,sel])=>{if(sel)sel.addEventListener('change',()=>{state[group]=sel.value;apply();});});
-if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.price='';state.type='';Object.values(filterSelects).forEach(sel=>{if(sel)sel.value='';});apply();});
+if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.type='';Object.values(filterSelects).forEach(sel=>{if(sel)sel.value='';});apply();});
 """
 
 def esc(x): return html.escape(str(x or ""), quote=True)
@@ -359,7 +359,6 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
     return f"""<div class="toolbar" aria-label="Design filters">
 <label>Product type<select id="product-type">{options([("All products", "")] + [(t, t) for t in (types or [])])}</select></label>
 <label>Design theme<select id="category">{options([("All themes", "")] + [(c, c) for c in (categories or [])])}</select></label>
-<label>Price<select id="price">{options([("All prices", ""), ("Under $20", "0-20"), ("$20–$25", "20-25"), ("$25–$35", "25-35"), ("$35+", "35-999")])}</select></label>
 <button class="btn secondary reset" id="reset-filters" type="button">Clear</button></div>
 <div class="filter-actions"><p id="count" role="status" aria-live="polite">Showing {min(PAGE_SIZE, len(products))} of {len(products)} designs</p></div>
 <script type="application/json" id="catalog-data">{catalog_json}</script>"""
@@ -483,7 +482,7 @@ def main():
     home = f"""{splash}<div class="wrap">
 <section id="all-designs" style="padding-top:28px"><span class="kicker">{len(products)} designs · updated hourly</span>
 <h1 style="margin:8px 0 6px">All designs</h1>
-<p class="muted prose" style="margin:0">Choose a product type, a design theme and a price — the designs below update instantly. Buy securely on ViralStyle.</p>
+<p class="muted prose" style="margin:0">Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
 <div class="grid" id="grid">{''.join(card(p) for p in products[:PAGE_SIZE])}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>

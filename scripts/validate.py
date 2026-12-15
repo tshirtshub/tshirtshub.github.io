@@ -140,7 +140,7 @@ def main():
             if bad in text:
                 errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
-    for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Price", "Welcome to", "All designs", "My Pins",
+    for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Welcome to", "All designs", "My Pins",
                    "updated hourly", 'role="dialog"', 'id="enter-shop"', 'id="catalog-data"',
                    'id="product-type"', 'id="category"', 'id="load-more"', f"of {len(products)} designs"):
         if needle not in home:
@@ -156,7 +156,7 @@ def main():
         if needle not in home:
             errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
-    for needle in ('id="product-type"', 'id="category"', 'id="price"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
+    for needle in ('id="product-type"', 'id="category"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
                    'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs', 'of '):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
