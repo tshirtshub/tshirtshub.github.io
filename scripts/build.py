@@ -380,8 +380,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
             extra += f'<link rel="prev" href="{esc(BASE + prev)}">'
         if page < total:
             extra += f'<link rel="next" href="{esc(BASE + base_path + "page/" + str(page + 1) + "/")}">'
-        og = next((p["image"] for p in chunk if p.get("image")), "")
-        urls.append(write_page(path, layout(f"{page_title} | {BRAND}", page_desc, path, body, schema, og, extra_head=extra)))
+        urls.append(write_page(path, layout(f"{page_title} | {BRAND}", page_desc, path, body, schema, "", extra_head=extra)))
     return urls
 
 def main():
