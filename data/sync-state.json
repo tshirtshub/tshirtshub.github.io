@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-15T03:16:26.839899+00:00",
+  "last_run": "2026-12-15T03:17:17.534059+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -87,89 +87,89 @@
   "fetched_pages_last_run": 1,
   "known_cursor": 0,
   "known_candidates": 1060,
-  "known_checked_last_run": 118,
-  "known_verified_last_run": 92,
-  "known_rejected_last_run": 26,
+  "known_checked_last_run": 120,
+  "known_verified_last_run": 104,
+  "known_rejected_last_run": 16,
   "pinterest_pins_last_run": 860,
   "pinterest_candidates_last_run": 625,
-  "marketplace_cursor": 288,
+  "marketplace_cursor": 336,
   "marketplace_pages_last_run": [
     0,
-    240
+    288
   ],
   "removed_ended_last_run": 16,
-  "clean_removed_last_run": 13,
+  "clean_removed_last_run": 4,
   "candidate_cache": {
     "slug:nice-shirtfj": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:limited-edition3": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:shirt-of-today": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:women-dont-owe-you-shit": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:white-of-the-year": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:vote-your-bottoms-and-ossoff": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ok"
     },
     "slug:limited-edition": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:demon-cat": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1797303944.4594772,
+      "ts": 1797304631.7360828,
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:anti-trump-shirt": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:terrible-things-are-happening-outside": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:save-the-bees-plant-some-trees-floral-c": {
@@ -1401,11 +1401,11 @@
       "status": "ok"
     },
     "slug:when-im-loved-correctly-i-do-more-gaggi": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:i-want-to-cry-but-have-sht-to-do": {
-      "ts": 1797304554.5678103,
+      "ts": 1797304631.7360828,
       "status": "ended"
     },
     "slug:tuck-frump-political-humor": {
@@ -1798,6 +1798,406 @@
     },
     "id:Jxa9XQ": {
       "ts": 1797304554.5678103,
+      "status": "ok"
+    },
+    "id:9AEZGQ": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:M51yXk": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:lw8Ryw": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:XrQKMP": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:bMqKD6": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:AGZKnQ": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:AGZB7m": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:x2pV4A": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:long-dong-daddy-from-cincinnati-funny": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:im-the-sister-with-fiftyleven-kids-funn": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:oLvwrx": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:thats-a-horrible-idea-what-time-funny-s": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:k5GvW6": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:when-you-they-about-you-funny-excel-spre": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:4ZMlkE": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:you-dont-scare-me-i-was-raised-by-a-mot": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:VKEnPM": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:obama-2028-political-humor-shirt-rules": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:if-you-see-me-running-funny-sarcastic-hu": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:aOyq9q": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:i-have-sexdaily-dyslexia-funny-sarcastic": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:JxaKKA": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-whole-speedometer-racing-car-humor": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-dinosaur-taco-lover-im-just-her": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "id:vZX2QR": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:heirloom-coonery-vintage-southern-humor": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:that-one-please-funny-speech-bubble-desi": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:al-buqqis-texghanistan-funny-road-sign": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:feel-the-bern-graphic": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-sassy-quote-t-shirt-the-second-i": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:a-womans-place-is-in-the-dome": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:yes-i-still-run-marathon-humor": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:angel-reese-2026-dpoy-basketball-design": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:tell-donald-i-want-him-to-know-it-was-me-top": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:worlds-best-ex-gf-typography-design": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:dont-bro-me-if-you-dont-know-me": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:not-that-white-typography-design": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:back-in-my-obnoxiously-texan-era-t-shirt": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:rainbow-us-states-t-shirt": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:im-white-but-im-not-that-kind-of-white": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:this-t-shirt-2026": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ont-look-down-hip-hop-music-art": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:sleep-is-just-time-travel-to-coffee": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:gen-x-1965-1980-never-say-die-raised-on": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:vote-your-bottoms-and-ossoff-funny-peac": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:i-would-bowl-a-perfect-game-funny-bowlin": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:this-isnt-even-the-whole-list-shirt": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:i-can-see-but-i-cant-funny-sarcastic-qu": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:i-believe-in-diversity-funny-handguns-qu": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:to-everyone-i-offended-this-year-funny-q": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:its-not-hoarding-if-its-vinyl": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:laid-back-donkey-ride": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:did-you-get-paid-after-talking-about-me": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ms-rachel-against-the-machine-the-fight": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:menace-casell-lightning-smoke-graphic": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:hillman-college-vintage-retro-university": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:mood-black-white-aesthetic-collage-gr": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:morbidly-a-beast-vintage-distressed-typ": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:my-wife-is-brazilian-nothing-scares-me-f": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:department-of-unsolicited-male-disappoin": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:nothing-is-normal-youre-doing-great-fl": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:stop-imagining-fake-scenarios-funny-quo": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:alaska-halibut-kickin-butt-vintage-fish": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:alabama-crimson-red-letter-a-graphic": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:bunch-of-pussies-cat-sketch": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:welcome-to-the-deep-end-vintage-footbal": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:its-in-the-syllabus-funny-teacher-desig": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:took-the-e-off-funny-motivation-shirt": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:summer-picnic-in-the-garden-impressioni": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-retro-foot-clinic-cartoon-logo": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ankylosing-spondylitis-warrior-funny-aw": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:but-im-a-weird-baker-funny-baking-love": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:prove-them-wrong-football-motivation-t-": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:sorry-boys-i-only-date-phd-or-phd-funny": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:gen-x-raised-on-hose-water-and-neglect": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ight-aids-not-people-vintage-anti-stigm": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:size-matters-funny-vintage-ammo-collect": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-confused-woman-sassy-reaction-sti": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:magic-school-bus-retro-cartoon-adventur": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:there-is-motion-at-your-front-door-funn": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:hump-daaay-funny-camel-wednesday-humor": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:sorry-is-the-band-interrupting-funny-mus": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:trust-me-people-did-not-come-here-to-hea": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ronald-reagan-sold-crack-vintage-politi": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:girls-be-like-im-a-doll-funny-chucky-ho": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:in-this-house-we-believe-funny-positive": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:i-wasnt-the-favorite-child-funny-famil": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:rainbow-birthday-girl-cute-kawaii-9th-b": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:resting-lich-face-funny-skeleton-king-a": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:im-nicer-than-my-face-looks-funny-sarc": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:lk-know-vintage-distressed-circle-logo-t": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:big-scary-radical-left-agenda-equality": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:ice-can-gargle-my-balls-funny-sarcas": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:may-life-treat-you-like-you-treat-black78": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:thanksgiving-football-game-eagles-vs-cow": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:rach-against-the-machine-vintage-retro": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:funny-viral-quote-graphic-art-collecti": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:blink-if-you-want-me-graphic-design": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:raccoon-opossum-small-chaos-big-pers": {
+      "ts": 1797304631.7360828,
+      "status": "ok"
+    },
+    "slug:would-you-like-to-clarify-your-answer-fu": {
+      "ts": 1797304631.7360828,
       "status": "ok"
     }
   }
