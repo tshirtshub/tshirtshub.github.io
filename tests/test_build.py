@@ -97,3 +97,18 @@ class RenderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RedesignTest(unittest.TestCase):
+    def test_splash_versioned_key_and_force_param(self):
+        self.assertIn("tshirtsHubEnteredV2", build.JS)
+        self.assertIn("forceSplash", build.JS)
+
+    def test_generic_render_image_becomes_title_placeholder(self):
+        html = build.card({**PRODUCT, "image": "https://assets.viralstyle.com/product-images/icon-thumbnails/shirt_render_large.png"})
+        self.assertIn("placeholder", html)
+        self.assertIn("ph-title", html)
+        self.assertNotIn("shirt_render", html)
+
+    def test_image_error_fallback_js(self):
+        self.assertIn("dataset.fallback", build.JS)

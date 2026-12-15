@@ -14,7 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from store_common import ROOT, campaign_id, is_excluded, load_json, product_type_from_name, save_json
 
-CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[a-z0-9-]+)/?)["\']', re.I)
+CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[A-Za-z0-9-]+)/?)["\']', re.I)
 IMG_TAG_RE = re.compile(r'<img\b[^>]*>', re.I)
 ATTR_RE = lambda name: re.compile(rf'{name}=["\']([^"\']*)["\']', re.I)
 PRICE_RE = re.compile(r'\$\s?(\d{1,3}(?:,\d{3})*(?:\.\d{2})?)')
@@ -33,7 +33,7 @@ def normalize_url(url):
     if parts.netloc.lower().removeprefix("www.") != "viralstyle.com":
         return ""
     path = re.sub(r"/+$", "", parts.path)
-    if not re.fullmatch(r"/(?:c/[A-Za-z0-9]+|nicolasanna/[a-z0-9-]+)", path, re.I):
+    if not re.fullmatch(r"/(?:c/[A-Za-z0-9]+|nicolasanna/[A-Za-z0-9-]+)", path):
         return ""
     return "https://viralstyle.com" + path
 
@@ -41,7 +41,7 @@ def normalize_image(src):
     src = html.unescape(str(src or "")).strip()
     if src.startswith("//"):
         src = "https:" + src
-    if src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower():
+    if src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower() or "icon-thumbnails" in src.lower() or "shirt_render" in src.lower():
         return ""
     return src
 
@@ -197,6 +197,17 @@ def parse_campaign_api(payload):
     color=next((c for c in colors if c.get("is_default")), colors[0] if colors else {})
     side=str(product.get("default_side") or "FRONT").lower()
     image=color.get(side+"_url") or color.get("front_url") or color.get("back_url") or ""
+    if not normalize_image(image):
+        # Some old campaigns only expose a generic render icon on the default
+        # product; search every product/colour for a real campaign mockup.
+        image=""
+        for alt_product in products:
+            for alt_color in alt_product.get("colors") or []:
+                for key in ("front_url","back_url"):
+                    if normalize_image(alt_color.get(key,"")):
+                        image=alt_color[key]; break
+                if image: break
+            if image: break
     alt=normalize_url(d.get("alternate_url",""))
     return {"id":campaign_id(url),"alt_id":campaign_id(alt) if alt else "","title":clean(d.get("name","")),
             "product_type":product_type_from_name(product.get("name",""), product.get("product_group","")),
@@ -206,8 +217,12 @@ def parse_campaign_api(payload):
             "currency":"USD","description":clean(d.get("description","")),"source":"viralstyle-known"}
 
 def slug_from_campaign_html(page_html):
-    m=re.search(r'href=["\']/(nicolasanna/[a-z0-9-]+)["\']',page_html or "",re.I)
-    return m.group(1).split("/",1)[1] if m else ""
+    text = page_html or ""
+    m = re.search(r'property="og:url"[^>]+content="https://viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)', text)
+    if m:
+        return m.group(1).rstrip(".")
+    m = re.search(r"(?:viralstyle\.com)?/nicolasanna/([A-Za-z0-9-]+)", text)
+    return m.group(1).rstrip(".") if m else ""
 
 def merge_products(existing, found, exclusions, today):
     """Merge found products into existing list. Returns (products, stats, seen_urls)."""
@@ -239,6 +254,8 @@ def merge_products(existing, found, exclusions, today):
             for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_name"):
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
                     old[key] = prod[key]; changed = True
+            if not prod.get("image") and old.get("image") and not normalize_image(old["image"]):
+                old["image"] = ""; changed = True
             old["last_seen"] = today
             updated += int(changed)
         else:
@@ -301,7 +318,7 @@ def parse_pinterest_pins(pins):
         m = re.search(r"viralstyle\.com/c/([A-Za-z0-9]{6})$", url)
         if m:
             seen.add(url); out.append(("id", m.group(1))); continue
-        m = re.search(r"viralstyle\.com/nicolasanna/([a-z0-9-]+)$", url)
+        m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)$", url)
         if m:
             seen.add(url); out.append(("slug", m.group(1)))
     return out

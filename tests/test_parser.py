@@ -1,7 +1,7 @@
 import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from sync import merge_products, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
+from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -190,3 +190,16 @@ class ProductTypeTest(unittest.TestCase):
     def test_unknown_never_guessed_from_title(self):
         self.assertEqual(product_type({"title": "Funny Hoodie Mug Cap"}), "Other Products")
         self.assertEqual(product_type({"product_type": "Mugs"}), "Mugs")
+
+
+class UppercaseSlugTest(unittest.TestCase):
+    def test_uppercase_slug_campaigns_stay_distinct(self):
+        from store_common import campaign_id
+        self.assertNotEqual(campaign_id("https://viralstyle.com/nicolasanna/tee-fun"),
+                            campaign_id("https://viralstyle.com/nicolasanna/tee-funM"))
+        self.assertEqual(normalize_url("https://viralstyle.com/nicolasanna/tee-funM"),
+                         "https://viralstyle.com/nicolasanna/tee-funM")
+
+    def test_generic_render_image_rejected(self):
+        self.assertEqual(normalize_image(
+            "https://assets.viralstyle.com/product-images/icon-thumbnails/shirt_render_large.png"), "")

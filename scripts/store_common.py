@@ -26,7 +26,7 @@ def campaign_id(url):
     m = re.search(r"viralstyle\.com/c/([A-Za-z0-9]+)", url or "")
     if m:
         return m.group(1)
-    m = re.search(r"viralstyle\.com/nicolasanna/([a-z0-9-]+)", url or "")
+    m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)", url or "")
     return m.group(1) if m else slugify(url)
 
 def is_excluded(product, exclusions):

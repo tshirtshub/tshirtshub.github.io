@@ -171,3 +171,23 @@ sync exactly every 24 hours.
 - My Pins button kept, linking Pinterest Created tab. 28 tests pass;
   screenshot QA 390/1440 home/shop/categories/hoodies aligned, no overflow
   (external mockups blocked in headless QA, boxes verified).
+
+## Redesign + catalog/image fix 2026-12-15
+- Splash restored for returning visitors: localStorage key versioned to
+  `tshirtsHubEnteredV2` (old key hid it forever after first Enter);
+  `?splash=1` forces it for testing. Enter Shop + My Pins (Created tab).
+- Catalog 540 -> 543 verified ONLINE nicolasanna products. Re-verified all
+  859 Pinterest/known candidates not in catalog: rest are excluded
+  (religion/alcohol/copyright), FAILED/ended, 404/410, or duplicates.
+  Remaining ~822 dashboard total is not publicly discoverable (see README).
+- Fluctuation bug fixed: slugs differing only by an uppercase suffix
+  (…-fun vs …-funM) collided in campaign_id and overwrote each other.
+- Image audit: 533/540 real mockups HTTP 200; 7 old campaigns expose only
+  a generic shirt_render icon (403) in API + Pinterest. Those now render a
+  designed title placeholder; sync rejects generic renders and searches all
+  products/colours for a real mockup; browser image-error fallback too.
+- Professional redesign: topbar, logo mark, gradient hero + stat cards,
+  marquee, section kickers, richer cards/tiles/footer, diverse hero picks.
+- 33 tests pass; build 543 products / 593 sitemap URLs; validate OK.
+  Screenshot QA 390/768/1440 (headless cannot load ViralStyle mockups
+  through the sandbox proxy; layout/placeholder/alignment verified).

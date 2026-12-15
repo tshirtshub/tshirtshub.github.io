@@ -15,118 +15,150 @@ DIST = ROOT / "dist"
 PAGE_SIZE = 48
 
 CSS = r"""
-:root{--bg:#0f1115;--panel:#171b22;--card:#1c212b;--text:#f4f6fb;--muted:#aeb8c8;--accent:#ffcf3f;--accent2:#ff5c39;--line:#2a3140;--radius:16px;--pin:#d60020;color-scheme:dark}
+:root{--bg:#0a0c11;--bg2:#0e1119;--panel:#141926;--card:#171d2b;--text:#f5f7fc;--muted:#a7b1c6;--accent:#ffc933;--accent2:#ff5c39;--violet:#7c5cff;--line:#262f45;--radius:18px;--pin:#d60020;color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 body.locked{overflow:hidden}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block;color:#3c4454;font-size:.85rem;line-height:1.35}
-h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px}
-h2{font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+h1{font-size:clamp(1.9rem,4.5vw,2.7rem);line-height:1.1;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+h2{font-size:clamp(1.4rem,3vw,1.85rem);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;font-weight:900}
 h3{line-height:1.3}
 p{margin:0 0 14px}
 [tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 ::selection{background:var(--accent);color:#171300}
-.wrap{width:min(1200px,calc(100% - 32px));margin:0 auto}
+.wrap{width:min(1240px,calc(100% - 40px));margin:0 auto}
 .prose{max-width:760px}
 .muted{color:var(--muted)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:10px;top:10px;transform:translateY(-300%);background:var(--accent);color:#171300;padding:10px 16px;z-index:200;font-weight:800;border-radius:999px}
 .skip:focus{transform:none}
-header{position:sticky;top:0;z-index:20;background:rgba(15,17,21,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:18px;min-height:64px;padding:8px 0}
-.logo{white-space:nowrap;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;line-height:1}
+.topbar{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#1a1200;font-weight:800;font-size:.86rem;text-align:center;padding:7px 16px;letter-spacing:.01em}
+header{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:68px;padding:8px 0}
+.logo{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:900;font-size:1.32rem;letter-spacing:-.02em;line-height:1}
+.logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1200;font-size:.92rem;font-weight:900;box-shadow:0 8px 22px rgba(255,92,57,.35)}
 .logo span{color:var(--accent)}
-.nav nav{display:flex;align-items:center;gap:6px;margin-left:auto;color:var(--muted);font-weight:600}
-.nav nav a{padding:9px 12px;border-radius:999px;line-height:1}
+.nav nav{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted);font-weight:700}
+.nav nav a{padding:10px 15px;border-radius:999px;line-height:1}
 .nav nav a:hover{color:var(--text);background:var(--panel)}
-.nav nav a[aria-current="page"]{color:var(--accent)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#171300;font-weight:800;padding:12px 20px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;line-height:1.2;text-align:center}
-.btn:hover{background:#ffd95e}
-.btn.secondary{background:transparent;color:var(--text);border-color:var(--line)}
-.btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
-.pin-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pin);color:#fff;font-weight:900;padding:10px 16px;border-radius:999px;white-space:nowrap;line-height:1.2}
+.nav nav a[aria-current="page"]{color:#171300;background:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900;padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;line-height:1.2;text-align:center;box-shadow:0 10px 26px rgba(255,176,46,.25);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(255,176,46,.35)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--line);box-shadow:none}
+.pin-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--pin);color:#fff;font-weight:900;padding:11px 18px;border-radius:999px;white-space:nowrap;line-height:1.2;box-shadow:0 10px 26px rgba(214,0,32,.3);transition:transform .15s,background .15s}
 .pin-btn svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto}
-.pin-btn:hover{background:#f00028}
-.hero{padding:64px 0 48px;background:radial-gradient(700px 320px at 15% 0%,rgba(255,207,63,.16),transparent),radial-gradient(700px 320px at 90% 10%,rgba(255,92,57,.14),transparent)}
-.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);line-height:1.02;margin:0 0 16px;letter-spacing:-.03em}
-.hero .lead{color:var(--muted);font-size:1.12rem;max-width:680px;margin:0 0 24px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:center}
+.pin-btn:hover{background:#f00028;transform:translateY(-1px)}
+.hero{position:relative;padding:72px 0 56px;background:radial-gradient(820px 420px at 8% -10%,rgba(255,201,51,.22),transparent 60%),radial-gradient(820px 460px at 96% 0%,rgba(124,92,255,.24),transparent 60%),radial-gradient(700px 420px at 55% 115%,rgba(255,92,57,.16),transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg));border-bottom:1px solid var(--line);overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(20,25,38,.75);color:var(--muted);font-weight:800;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 4px rgba(46,230,107,.18)}
+.hero h1{font-size:clamp(2.5rem,6.4vw,4.6rem);line-height:.98;margin:0 0 18px;letter-spacing:-.04em}
+.grad{background:linear-gradient(92deg,var(--accent),var(--accent2) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--muted);font-size:1.14rem;max-width:640px;margin:0 0 26px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:44px;align-items:center}
 .hero-collage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.hero-collage a{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#f4f4f5;aspect-ratio:1}
+.hero-collage a{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#f4f4f5;aspect-ratio:1;box-shadow:0 24px 50px rgba(0,0,0,.45);transition:transform .2s}
+.hero-collage a:nth-child(1){transform:rotate(-2deg)}
+.hero-collage a:nth-child(2){transform:rotate(1.6deg) translateY(14px)}
+.hero-collage a:nth-child(3){transform:rotate(1.4deg)}
+.hero-collage a:nth-child(4){transform:rotate(-1.6deg) translateY(14px)}
+.hero-collage a:hover{transform:rotate(0) scale(1.02)}
 .hero-collage img{width:100%;height:100%;object-fit:cover}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 24px}
-.stats{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-weight:700;border-top:1px solid var(--line);padding-top:18px}
-.stats strong{color:var(--text)}
-section{padding:34px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:4px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 30px}
+.hero-actions .btn{font-size:1.05rem;padding:15px 30px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:640px}
+.stat{background:rgba(20,25,38,.72);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat strong{display:block;font-size:1.45rem;line-height:1.1;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:.82rem;font-weight:700}
+.marquee{border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;gap:38px;width:max-content;animation:scrollx 34s linear infinite;color:var(--muted);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;white-space:nowrap}
+.marquee-track b{color:var(--accent)}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+section{padding:40px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:8px}
 .section-head h2{margin:0}
-.section-head a{color:var(--accent);font-weight:800;white-space:nowrap;padding:4px 0}
+.section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
 .toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
-.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px}
-#count{margin:8px 0 0;min-height:1.55em}
+.toolbar select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:11px 16px;font:inherit;min-width:0;min-height:48px;font-weight:700}
+#count{margin:8px 0 0;min-height:1.55em;font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
-.chip{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);font-weight:600;font-size:.92rem}
+.chip{display:inline-flex;align-items:center;min-height:38px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--muted);font-weight:700;font-size:.92rem}
 .chip:hover{color:var(--text);border-color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
-.card:hover{transform:translateY(-3px);border-color:#3d465c}
-.thumb{aspect-ratio:1;background:#f4f4f5;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.placeholder{width:100%;height:100%;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;background:linear-gradient(145deg,#232a38,#141922);color:var(--accent);font-weight:900;font-size:2rem;text-align:center;padding:18px}
-.placeholder small{color:var(--muted);font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:18px 0 8px}
+.card{background:linear-gradient(180deg,#1a2132,var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.card:hover{transform:translateY(-5px);border-color:#46536f;box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.thumb{aspect-ratio:1;background:#f4f4f5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.card:hover .thumb img{transform:scale(1.045)}
+.placeholder{width:100%;height:100%;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:radial-gradient(420px 260px at 20% 0%,rgba(255,201,51,.35),transparent 60%),radial-gradient(420px 300px at 90% 100%,rgba(124,92,255,.4),transparent 60%),linear-gradient(150deg,#232c44,#11172a);color:#fff;font-weight:900;text-align:center;padding:24px}
+.placeholder .ph-mark{font-size:.78rem;letter-spacing:.22em;color:var(--accent);text-transform:uppercase}
+.placeholder .ph-title{font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.2;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.placeholder small{color:var(--muted);font-size:.8rem;font-weight:700}
 .card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:1rem;line-height:1.35;height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.cat{color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
-.price{font-weight:900;color:var(--accent);font-size:1.08rem;line-height:1.4;min-height:1.4em}
-.card .buy{margin-top:auto;width:100%;white-space:nowrap;padding:12px 10px}
+.cat{color:var(--muted);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.price{font-weight:900;color:var(--accent);font-size:1.12rem;line-height:1.4;min-height:1.4em}
+.card .buy{margin-top:auto;width:100%;white-space:nowrap;padding:12px 10px;box-shadow:none}
 .crumbs{color:var(--muted);font-size:.92rem;padding:22px 0 0;line-height:1.6;overflow-wrap:anywhere}
 .crumbs a:hover{color:var(--accent)}
-.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding:24px 0 16px;align-items:start}
-.product .thumb{border-radius:var(--radius);border:1px solid var(--line)}
-.product h1{font-size:clamp(1.7rem,4vw,2.6rem);margin:10px 0 14px;overflow-wrap:anywhere}
-.bigprice{font-size:1.6rem;font-weight:900;color:var(--accent);margin:0 0 16px;line-height:1.2}
-.buy-row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-.details{list-style:none;margin:0 0 20px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted);display:grid;gap:8px}
-.details li{padding-left:24px;position:relative}
+.product{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;padding:24px 0 16px;align-items:start}
+.product .thumb{border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.product h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:10px 0 14px;overflow-wrap:anywhere}
+.bigprice{font-size:1.8rem;font-weight:900;color:var(--accent);margin:0 0 16px;line-height:1.2}
+.buy-row{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}
+.buy-row .btn{font-size:1.02rem;padding:15px 28px}
+.details{list-style:none;margin:0 0 20px;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted);display:grid;gap:10px}
+.details li{padding-left:26px;position:relative}
 .details li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:900}
 .note{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--muted)}
 .pagination{display:flex;gap:8px;justify-content:center;padding:22px 0 14px;flex-wrap:wrap}
-.pagination a{border:1px solid var(--line);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;font-weight:700}
+.pagination a{border:1px solid var(--line);min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:999px;font-weight:800}
 .pagination a:hover{border-color:var(--accent)}
 .pagination a.current{background:var(--accent);color:#171300;font-weight:900;border-color:transparent}
-.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:16px 0 8px}
-.cat-tile{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:4/3}
-.cat-tile img{width:100%;height:100%;object-fit:cover}
-.cat-tile span{position:absolute;left:0;right:0;bottom:0;padding:32px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:900;line-height:1.3}
-.cat-tile small{display:block;color:#d7dce8;font-weight:700;margin-top:2px}
-.cat-tile:hover{border-color:#3d465c}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:16px}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:#171300;margin-bottom:14px}
+.pagination[hidden]{display:none}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:18px 0 8px}
+.cat-tile{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--card);aspect-ratio:4/3;transition:transform .18s,border-color .18s}
+.cat-tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.cat-tile:hover{transform:translateY(-4px);border-color:#46536f}
+.cat-tile:hover img{transform:scale(1.05)}
+.cat-tile span{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.88));font-weight:900;line-height:1.3;font-size:1.05rem}
+.cat-tile .placeholder{position:absolute;inset:0;padding:18px 18px 64px}
+.cat-tile .placeholder small,.cat-tile .placeholder .ph-mark{display:none}
+.cat-tile .placeholder .ph-title{font-size:1rem}
+.hero-collage .placeholder{width:100%;height:100%}
+.cat-tile small{display:block;color:var(--accent);font-weight:800;margin-top:2px;font-size:.85rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px;margin-top:18px}
+.step{background:linear-gradient(180deg,#171e2e,var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.step b{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#171300;margin-bottom:14px;font-size:1.05rem}
 .step h3{margin:0 0 8px}
 .step p{margin:0}
-.pin-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(135deg,#3a0a14,#171b22);border:1px solid #6b1224;border-radius:20px;padding:26px}
+.pin-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;background:radial-gradient(520px 240px at 0% 0%,rgba(214,0,32,.35),transparent 60%),linear-gradient(135deg,#2a0d18,#141926);border:1px solid #6b1224;border-radius:22px;padding:30px}
 .pin-banner h2{margin:0 0 6px}
 .pin-banner p{margin:0}
-footer{border-top:1px solid var(--line);padding:42px 0 0;color:var(--muted);margin-top:26px}
+footer{border-top:1px solid var(--line);padding:46px 0 0;color:var(--muted);margin-top:30px;background:var(--bg2)}
 footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr) minmax(0,.9fr);gap:34px;padding-bottom:34px}
 footer h2{font-size:1rem;color:var(--text);margin:0 0 12px;letter-spacing:0}
 footer .foot-links{display:grid;gap:4px;justify-items:start}
 footer .foot-links a{padding:5px 0;line-height:1.4}
 footer .foot-links a:hover{color:var(--accent)}
 .foot-bottom{border-top:1px solid var(--line);padding:18px 0 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.9rem}
-.splash{position:fixed;inset:0;z-index:100;background:rgba(8,10,14,.95);display:grid;place-items:center;padding:16px}
+.splash{position:fixed;inset:0;z-index:100;background:radial-gradient(900px 520px at 12% -10%,rgba(255,201,51,.3),transparent 60%),radial-gradient(900px 560px at 95% 0%,rgba(124,92,255,.34),transparent 60%),radial-gradient(800px 520px at 50% 118%,rgba(255,92,57,.26),transparent 60%),rgba(7,9,14,.97);display:grid;place-items:center;padding:18px;overflow:auto}
 .splash[hidden]{display:none}
-.splash-card{width:min(880px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.5);margin:auto}
-.splash-card h2{font-size:clamp(2rem,6vw,3.6rem);line-height:1.04;margin:10px 0 12px;letter-spacing:-.025em}
-.splash-card .logo{font-size:1.15rem}
-.splash-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0}
-.splash-imgs img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;background:#f4f4f5}
+.splash-card{width:min(920px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:rgba(17,22,36,.92);border:1px solid #33405e;border-radius:28px;padding:36px;text-align:center;box-shadow:0 34px 100px rgba(0,0,0,.65);margin:auto}
+.splash-card h2{font-size:clamp(2.2rem,6.4vw,4rem);line-height:1;margin:14px 0 14px;letter-spacing:-.04em}
+.splash-card .logo{font-size:1.2rem}
+.splash-sub{color:var(--muted);font-size:1.06rem;max-width:600px;margin:0 auto}
+.splash-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.splash-imgs img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#f4f4f5;border:1px solid var(--line);box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.splash-imgs img:nth-child(1){transform:rotate(-2deg)}
+.splash-imgs img:nth-child(3){transform:rotate(2deg)}
 .splash-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-.splash .enter{font-size:1.05rem;padding:14px 30px}
+.splash .enter{font-size:1.12rem;padding:16px 38px}
+.splash .pin-btn{padding:16px 26px;font-size:1.02rem}
+.splash-note{margin:18px 0 0;color:var(--muted);font-size:.88rem;font-weight:700}
 @media(max-width:980px){
 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hero-grid{grid-template-columns:minmax(0,1fr)}
@@ -134,12 +166,12 @@ footer .foot-links a:hover{color:var(--accent)}
 footer .cols{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-html{scroll-padding-top:118px}
+html{scroll-padding-top:132px}
 .product{grid-template-columns:1fr;gap:24px}
-.hero{padding:40px 0 36px}
+.hero{padding:44px 0 40px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-section{padding:26px 0}
+section{padding:28px 0}
 .toolbar{grid-template-columns:minmax(0,1fr)}
 .toolbar select{width:100%}
 .card .body{padding:12px;gap:6px}
@@ -148,10 +180,13 @@ section{padding:26px 0}
 .buy-row .btn,.buy-row .pin-btn{flex:1 1 100%}
 .pin-banner{padding:22px}
 footer .cols{grid-template-columns:1fr;gap:26px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-collage a:nth-child(2),.hero-collage a:nth-child(4){transform:rotate(1.6deg)}
 }
 @media(max-width:640px){
 .nav{flex-wrap:wrap;gap:8px 12px;min-height:0;padding:10px 0 6px}
 .logo{font-size:1.18rem}
+.logo-mark{width:34px;height:34px}
 .nav .pin-btn{margin-left:auto;padding:9px 14px;font-size:.92rem}
 .nav nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;border-top:1px solid var(--line);padding-top:4px}
 .nav nav a{padding:10px 8px}
@@ -160,27 +195,27 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 .wrap{width:calc(100% - 24px)}
 .hero-actions .btn,.hero-actions .pin-btn{flex:1 1 auto}
 .splash{padding:10px}
-.splash-card{padding:20px 16px;max-height:calc(100dvh - 20px)}
-.splash-imgs{gap:8px;margin:16px 0}
+.splash-card{padding:24px 16px;max-height:calc(100dvh - 20px)}
+.splash-imgs{gap:8px;margin:18px 0}
 .splash-actions .btn,.splash-actions .pin-btn{flex:1 1 100%}
-.stats{gap:8px 16px}
 .section-head a{white-space:normal;text-align:right}
+.topbar{font-size:.78rem}
 }
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
-.card:hover{transform:none}
+.card:hover,.cat-tile:hover,.hero-collage a:hover{transform:none}
 }
-.pagination[hidden]{display:none}
 """
 
 JS = r"""
 const splash=document.querySelector('#splash');
-if(splash){let entered=false;try{entered=localStorage.getItem('tshirtsHubEntered')==='1'}catch(e){}
-if(!entered){splash.hidden=false;document.body.classList.add('locked');
+if(splash){let entered=false;try{entered=localStorage.getItem('tshirtsHubEnteredV2')==='1'}catch(e){}
+const forceSplash=new URLSearchParams(location.search).has('splash');
+if(forceSplash||!entered){splash.hidden=false;document.body.classList.add('locked');
 const enter=splash.querySelector('#enter-shop');if(enter)enter.focus();
 const close=()=>{splash.hidden=true;document.body.classList.remove('locked');
-try{localStorage.setItem('tshirtsHubEntered','1')}catch(e){}
+try{localStorage.setItem('tshirtsHubEnteredV2','1')}catch(e){}
 const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
 if(enter)enter.addEventListener('click',close);
 splash.addEventListener('keydown',e=>{
@@ -191,13 +226,21 @@ if(!f.length)return;
 const first=f[0],last=f[f.length-1];
 if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
 else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}}
+document.addEventListener('error',e=>{const img=e.target;
+if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
+const d=document.createElement('div');d.className='placeholder';
+const mark=document.createElement('span');mark.className='ph-mark';mark.textContent='T-shirts Hub';
+const title=document.createElement('span');title.className='ph-title';title.textContent=img.alt||'Graphic design';
+const small=document.createElement('small');small.textContent='See the full preview on ViralStyle';
+d.append(mark,title,small);img.replaceWith(d);},true);
 const sort=document.querySelector('#sort'),cat=document.querySelector('#category'),typeSel=document.querySelector('#product-type'),
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),
 catalogEl=document.querySelector('#catalog-data');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
-function card(p){const img=p.image?`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(p.image)}" alt="${esc(p.title)}">`:`<div class="placeholder" aria-hidden="true">TH<small>Design preview on ViralStyle</small></div>`;
+function placeholder(p){return `<div class="placeholder"><span class="ph-mark">T-shirts Hub</span><span class="ph-title">${esc(p.title)}</span><small>See the full preview on ViralStyle</small></div>`;}
+function card(p){const img=p.image?`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(p.image)}" alt="${esc(p.title)}">`:placeholder(p);
 return `<article class="card"><a class="thumb" href="${esc(p.path)}">${img}</a><div class="body"><span class="cat">${esc(p.product_type)} · ${esc(p.categories[0]||'Graphic Designs')}</span><h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">Buy on ViralStyle</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
 function apply(){if(!grid||!catalog.length)return;
@@ -260,11 +303,11 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css">{extra_head}{schema_html}</head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home">T-shirts <span>Hub</span></a>
-<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn()}</div></header>
+<body><a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
+<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/">T-shirts <span>Hub</span></a>
+<div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
 <div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a></div></div>
@@ -272,9 +315,19 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js" defer></script></body></html>"""
 
+def placeholder_html(p):
+    return (f'<div class="placeholder"><span class="ph-mark">T-shirts Hub</span>'
+            f'<span class="ph-title">{esc(p["title"])}</span>'
+            f'<small>See the full preview on ViralStyle</small></div>')
+
+def real_image(p):
+    img = p.get("image") or ""
+    return "" if ("icon-thumbnails" in img or "shirt_render" in img) else img
+
 def card(p, eager=False):
-    img = (f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(p["image"])}" alt="{esc(p["title"])}">'
-           if p.get("image") else '<div class="placeholder">TH<small>Design preview on ViralStyle</small></div>')
+    image = real_image(p)
+    img = (f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">'
+           if image else placeholder_html(p))
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     return f"""<article class="card"><a class="thumb" href="{p['path']}">{img}</a><div class="body">
 <span class="cat">{esc(p['product_type'])} · {esc(p['categories'][0])}</span><h3><a href="{p['path']}">{esc(p['title'])}</a></h3>{price}
@@ -372,7 +425,15 @@ def main():
                     for c, v in sorted(cats.items(), key=lambda kv: -len(kv[1])))
     type_chips = "".join(f'<a class="chip" href="/types/{slugify(t)}/">{esc(t)} ({len(v)})</a>'
                          for t, v in ordered_types)
-    with_images = sorted([p for p in products if p.get("image")], key=lambda p: (0 if "front" in p["image"] else 1, 0 if p.get("price") else 1))
+    ranked = sorted([p for p in products if real_image(p)],
+                    key=lambda p: (0 if "front" in p["image"] else 1, 0 if p.get("price") else 1))
+    with_images, seen_titles = [], set()
+    for p in ranked:  # diverse hero/featured picks: no near-duplicate titles
+        key = p["title"].strip().lower()[:42]
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        with_images.append(p)
     featured = with_images[:8]
     trending = with_images[8:16] or featured
     shown = {id(x) for x in featured + trending}
@@ -403,25 +464,30 @@ def main():
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}}]}
     splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc" hidden>
-<div class="splash-card"><div class="logo">T-shirts <span>Hub</span></div>
-<h2 id="splash-title">Graphic tees people actually ask for.</h2>
-<p class="muted" id="splash-desc">Funny, viral, quote and streetwear designs — updated hourly, bought securely on ViralStyle.</p>
-<div class="splash-imgs">{''.join(f'<img loading="lazy" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
-<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop</button>{pin_btn("My Pins")}</div>
+<div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
+<h2 id="splash-title">Graphic tees people <span class="grad">actually ask for.</span></h2>
+<p class="splash-sub" id="splash-desc">{len(products)} funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Updated hourly, bought securely on ViralStyle.</p>
+<div class="splash-imgs">{''.join(f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">' for x in splash_imgs)}</div>
+<div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">Enter Shop →</button>{pin_btn("My Pins")}</div>
+<p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
 </div></div>"""
+    marquee = "".join(f"<span>{esc(t)}</span><b>✦</b>" for t, _ in ordered_types) + "".join(
+        f"<span>{esc(c)}</span><b>✦</b>" for c, _ in sorted(cats.items(), key=lambda kv: -len(kv[1]))[:6])
     home = f"""{splash}<div class="hero"><div class="wrap hero-grid"><div>
-<h1>Graphic tees people actually ask for.</h1>
-<p class="lead">Browse {len(products)} funny, viral, quote and streetwear designs from {BRAND}. Pick a design and complete your secure purchase on ViralStyle.</p>
-<div class="hero-actions"><a class="btn" href="/shop/">Shop all designs</a>{pin_btn("My Pins")}</div>
-<div class="stats"><span><strong>{len(products)}</strong> designs</span><span><strong>{len(ordered_types)}</strong> product types</span><span><strong>{len(cats)}</strong> categories</span><span>Updated <strong>hourly</strong></span><span>Secure checkout on <strong>ViralStyle</strong></span></div>
+<span class="eyebrow"><i></i>{len(products)} designs · updated hourly</span>
+<h1>Graphic tees people <span class="grad">actually ask for.</span></h1>
+<p class="lead">Funny, viral, quote and streetwear designs in one organised shop. Pick your design, then check out securely on ViralStyle.</p>
+<div class="hero-actions"><a class="btn" href="/shop/">Shop all designs →</a>{pin_btn("My Pins")}</div>
+<div class="stats"><div class="stat"><strong>{len(products)}</strong><span>designs</span></div><div class="stat"><strong>{len(ordered_types)}</strong><span>product types</span></div><div class="stat"><strong>{len(cats)}</strong><span>categories</span></div><div class="stat"><strong>Hourly</strong><span>catalog updates</span></div></div>
 </div><div class="hero-collage">{''.join(f'<a href="{x["path"]}"><img loading="{"eager" if i == 0 else "lazy"}" {"fetchpriority=high " if i == 0 else ""}decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}"></a>' for i, x in enumerate(hero_imgs))}</div>
 </div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{marquee}{marquee}</div></div>
 <div class="wrap">
-<section><div class="section-head"><h2>Shop by product type</h2><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
-<section><div class="section-head"><h2>Shop by category</h2><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
-<section><div class="section-head"><h2>Featured designs</h2><a href="/shop/">Shop all →</a></div><div class="grid">{''.join(card(p) for p in featured)}</div></section>
-<section><div class="section-head"><h2>Trending now</h2><a href="/shop/">More designs →</a></div><div class="grid">{''.join(card(p) for p in trending)}</div></section>
-<section><div class="section-head"><h2>Latest designs</h2><a href="/shop/">See every design →</a></div><div class="grid">{''.join(card(p) for p in latest)}</div></section>
+<section><div class="section-head"><div><span class="kicker">Start here</span><h2>Shop by product type</h2></div><a href="/categories/">All types &amp; categories →</a></div><div class="cat-grid">{type_tiles(8)}</div></section>
+<section><div class="section-head"><div><span class="kicker">Themes</span><h2>Shop by category</h2></div><a href="/categories/">All categories →</a></div><div class="cat-grid">{cat_tiles(8)}</div></section>
+<section><div class="section-head"><div><span class="kicker">Hand-picked</span><h2>Featured designs</h2></div><a href="/shop/">Shop all →</a></div><div class="grid">{''.join(card(p) for p in featured)}</div></section>
+<section><div class="section-head"><div><span class="kicker">Popular</span><h2>Trending now</h2></div><a href="/shop/">More designs →</a></div><div class="grid">{''.join(card(p) for p in trending)}</div></section>
+<section><div class="section-head"><div><span class="kicker">Fresh</span><h2>Latest designs</h2></div><a href="/shop/">See every design →</a></div><div class="grid">{''.join(card(p) for p in latest)}</div></section>
 <section><h2>How buying works</h2><div class="steps">
 <div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at T-shirts Hub.</p></div>
 <div class="step"><b>2</b><h3>Choose size &amp; colour</h3><p class="muted">The Buy button opens the exact design on ViralStyle.</p></div>
@@ -472,8 +538,9 @@ def main():
         related = [x for x in cats.get(p["categories"][0], []) if x is not p][:4]
         if len(related) < 4:
             related += [x for x in products if x is not p and x not in related][:4 - len(related)]
-        img = (f'<img decoding="async" width="900" height="900" src="{esc(p["image"])}" alt="{esc(p["title"])}">'
-               if p.get("image") else '<div class="placeholder">TH<small>See the full design preview on ViralStyle</small></div>')
+        image = real_image(p)
+        img = (f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">'
+               if image else placeholder_html(p))
         desc = p["_desc"]
         schema = [{"@context": "https://schema.org", "@type": "Product", "name": p["title"],
                    "description": desc, "url": BASE + p["path"], "brand": {"@type": "Brand", "name": BRAND},
