@@ -86,7 +86,7 @@ class RenderTest(unittest.TestCase):
             self.assertIn(needle, build.CSS)
 
     def test_js_splash_trap_and_filters_no_search(self):
-        for needle in ("tshirtsHubEntered", "Escape", "'Tab'", "originalGrid",
+        for needle in ("showSplash", "Escape", "'Tab'", "originalGrid",
                        "catalog-data", "filterSelects"):
             self.assertIn(needle, build.JS)
         for bad in ("search-index.json", "#search", "SearchAction"):
@@ -99,9 +99,13 @@ if __name__ == "__main__":
 
 
 class RedesignTest(unittest.TestCase):
-    def test_splash_versioned_key_and_force_param(self):
-        self.assertIn("tshirtsHubEnteredV3", build.JS)
-        self.assertIn("forceSplash", build.JS)
+    def test_splash_always_shows_no_storage(self):
+        self.assertIn("showSplash()", build.JS)
+        self.assertIn("pageshow", build.JS)
+        self.assertNotIn("localStorage", build.JS)
+        html = build.layout("T", "D", "/", "<h1>x</h1>")
+        self.assertIn("/assets/app.js?v=", html)
+        self.assertIn("/assets/style.css?v=", html)
 
     def test_no_placeholder_cards_and_type_filter(self):
         self.assertNotIn("no-image", build.CSS)

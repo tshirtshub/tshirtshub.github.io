@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the static T-shirts Hub storefront into dist/. Stdlib only."""
-import html, json, math, shutil, sys
+import hashlib, html, json, math, shutil, sys
 from datetime import date
 from pathlib import Path
 
@@ -77,12 +77,13 @@ section{padding:40px 0}
 .section-head h2{margin:0}
 .section-head .kicker{display:block;color:var(--accent);font-size:.78rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
 .section-head a{color:var(--accent);font-weight:900;white-space:nowrap;padding:4px 0}
-.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:18px 0 6px}
-.toolbar label{display:grid;gap:6px;font-size:.86rem;font-weight:800;color:var(--muted)}
-.toolbar select{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-weight:700;padding:10px 12px}
+.toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:20px 0 8px;padding:16px;background:linear-gradient(180deg,rgba(26,33,50,.96),rgba(17,22,36,.96));border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
+.toolbar label{display:grid;gap:7px;font-size:.82rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.toolbar select{width:100%;min-height:52px;border:1px solid #33405e;border-radius:999px;background-color:#0f1422;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 15px) 50%;background-size:7px 7px;background-repeat:no-repeat;color:var(--text);font:inherit;font-size:1rem;font-weight:800;padding:12px 42px 12px 18px;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:manipulation}
+.toolbar select:active{border-color:var(--accent)}
 .toolbar select:focus-visible,.toolbar .reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 2px}
-.toolbar .reset{min-height:46px;padding:10px 16px}
+.toolbar .reset{min-height:52px;padding:12px 22px;border-radius:999px;touch-action:manipulation}
 .load-more{display:flex;justify-content:center;padding:20px 0 8px}
 .load-more[hidden]{display:none}
 #count{margin:0;min-height:1.55em;font-weight:800;color:var(--text)}
@@ -170,7 +171,7 @@ html{scroll-padding-top:132px}
 .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 section{padding:28px 0}
-.toolbar{grid-template-columns:minmax(0,1fr)}.filter-actions{align-items:center}.toolbar .reset{width:auto}
+.toolbar{grid-template-columns:minmax(0,1fr);padding:14px}.filter-actions{align-items:center}.toolbar .reset{width:100%}
 .card .body{padding:12px;gap:6px}
 .card .buy{font-size:.86rem;padding:11px 6px}
 .cat{font-size:.68rem;letter-spacing:.03em}
@@ -207,14 +208,14 @@ html{scroll-behavior:auto}
 
 JS = r"""
 const splash=document.querySelector('#splash');
-if(splash){let entered=false;try{entered=localStorage.getItem('tshirtsHubEnteredV3')==='1'}catch(e){}
-const forceSplash=new URLSearchParams(location.search).has('splash');
-if(forceSplash||!entered){splash.hidden=false;document.body.classList.add('locked');
-const enter=splash.querySelector('#enter-shop');if(enter)enter.focus();
+if(splash){
+const enter=splash.querySelector('#enter-shop');
+const showSplash=()=>{splash.hidden=false;document.body.classList.add('locked');};
 const close=()=>{splash.hidden=true;document.body.classList.remove('locked');
-try{localStorage.setItem('tshirtsHubEnteredV3','1')}catch(e){}
 const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
+showSplash();if(enter)enter.focus({preventScroll:true});
 if(enter)enter.addEventListener('click',close);
+window.addEventListener('pageshow',e=>{if(e.persisted)showSplash();});
 splash.addEventListener('keydown',e=>{
 if(e.key==='Escape'){close();return;}
 if(e.key!=='Tab')return;
@@ -222,7 +223,7 @@ const f=[...splash.querySelectorAll('a[href],button:not([disabled])')];
 if(!f.length)return;
 const first=f[0],last=f[f.length-1];
 if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}}
+else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});}
 document.addEventListener('error',e=>{const img=e.target;
 if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='1';
 img.src='/assets/og-image.jpg';},true);
@@ -233,10 +234,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
 function card(p){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
-const wanted=state.type;if(wanted&&types.includes(wanted))types.sort((a,b)=>(a===wanted?-1:b===wanted?1:0));const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
+const wanted=state.type;const displayTypes=wanted&&types.includes(wanted)?[wanted,...types.filter(t=>t!==wanted)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
 const media=`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
 const ended=p.status&&p.status!=='ONLINE';
-return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(types.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
+return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(displayTypes.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
 let filteredRows=[],shownCount=48;
 function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering');void grid.offsetWidth;grid.classList.add('filtering');grid.innerHTML=filteredRows.slice(0,shownCount).map(card).join('')||
@@ -250,11 +251,15 @@ if(!catVal&&!typeVal){grid.innerHTML=originalGrid;
 if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
 filteredRows=catalog.filter(p=>(!catVal||p.categories.includes(catVal))&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
 shownCount=48;renderFiltered();}
-if(loadMore){if(catalog.length>48)loadMore.hidden=false;loadMore.addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
+const loadMoreBtn=loadMore?loadMore.querySelector('button'):null;
+if(loadMore){if(catalog.length>48)loadMore.hidden=false;(loadMoreBtn||loadMore).addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
 const filterSelects={type:document.querySelector('#product-type'),category:document.querySelector('#category')};
-Object.entries(filterSelects).forEach(([group,sel])=>{if(sel)sel.addEventListener('change',()=>{state[group]=sel.value;apply();});});
+Object.entries(filterSelects).forEach(([group,sel])=>{if(!sel)return;const onFilter=()=>{state[group]=sel.value;apply();};sel.addEventListener('change',onFilter);sel.addEventListener('input',onFilter);});
 if(resetBtn)resetBtn.addEventListener('click',()=>{state.category='';state.type='';Object.values(filterSelects).forEach(sel=>{if(sel)sel.value='';});apply();});
 """
+
+CSS_V=hashlib.sha256(CSS.encode()).hexdigest()[:10]
+JS_V=hashlib.sha256(JS.encode()).hexdigest()[:10]
 
 def esc(x): return html.escape(str(x or ""), quote=True)
 
@@ -303,7 +308,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <meta name="theme-color" content="#0f1115"><meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/style.css">{extra_head}{schema_html}</head>
+<link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
 <body><a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
@@ -314,7 +319,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All designs</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
-<script src="/assets/app.js" defer></script></body></html>"""
+<script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
 
 def real_image(p):
     img = p.get("image") or ""
@@ -471,7 +476,7 @@ def main():
          "sameAs": [PIN_URL] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}}]}
-    splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc" hidden>
+    splash = f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
 <div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
 <h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
 <p class="splash-sub" id="splash-desc">{len(products)} funny, viral, quote and streetwear designs — tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
