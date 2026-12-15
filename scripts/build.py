@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, clean_products, load_json, product_slug, product_type, product_types, slugify
+from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, clean_products, load_json, product_slug, product_type, product_types, slugify, sort_newest_first
 
 CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
@@ -502,6 +502,7 @@ def main():
     exclusions = load_json("data/exclusions.json", {})
     catalog = load_json("data/products.json", {"products": []})
     products, _removed = clean_products(catalog.get("products", []), exclusions)
+    products = sort_newest_first(products)  # newest synced/pinned first
     taken = set()
     for p in products:
         p["slug"] = product_slug(p, taken)

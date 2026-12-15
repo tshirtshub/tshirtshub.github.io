@@ -2,6 +2,7 @@ import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import sync
+from store_common import sort_newest_first
 from sync import campaign_page_reason, merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, content_blocked, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
@@ -292,6 +293,17 @@ class CleanCatalogTest(unittest.TestCase):
         self.assertEqual(rows[0]["url"],"https://viralstyle.com/c/54VEeD")
         self.assertEqual(rows[0]["image"],"https://i.pinimg.com/736x/a.jpg")
         self.assertEqual(rows[0]["source"],"pinterest-board")
+        self.assertEqual(rows[0]["pin_position"],0)
+    def test_newest_synced_first(self):
+        existing=[{"id":"A1","title":"Old","url":"https://viralstyle.com/c/A1","image":"https://i/a.jpg","price":20.0,"first_seen":"2026-12-15","sort_at":"2026-12-15T08:00:00+00:00"}]
+        found=[{"id":"B2","title":"Aaa New","url":"https://viralstyle.com/c/B2","image":"https://i/b.jpg","price":21.99}]
+        products,stats,_=merge_products(existing,found,EXCLUSIONS,"2026-12-15","2026-12-15T17:00:00+00:00")
+        self.assertEqual(products[0]["id"],"B2")  # same day, later sync wins over alphabet
+        ordered=sort_newest_first([
+            {"title":"pin old","sort_at":"2026-12-15T17:00:00+00:00","pin_position":5},
+            {"title":"pin new","sort_at":"2026-12-15T17:00:00+00:00","pin_position":0},
+            {"title":"older","first_seen":"2026-12-14"}])
+        self.assertEqual([p["title"] for p in ordered],["pin new","pin old","older"])
     def test_marketplace_hits_only_nicolasanna(self):
         payload = {"data": {"hits": [
             {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},

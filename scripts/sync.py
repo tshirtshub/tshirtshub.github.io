@@ -11,11 +11,11 @@ catalog cycles where a synced product was absent. Stdlib only.
 """
 import argparse, gzip, html, http.cookiejar, json, re, sys, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from store_common import ROOT, campaign_id, categorize, clean_products, is_excluded, load_json, product_slug_from_url, product_type_from_name, quality_reason, save_json
+from store_common import ROOT, campaign_id, categorize, clean_products, is_excluded, load_json, product_slug_from_url, product_type_from_name, quality_reason, save_json, sort_newest_first
 
 CAMPAIGN_RE = re.compile(r'href=["\']((?:https://viralstyle\.com)?/(?:c/[A-Za-z0-9]+|nicolasanna/[A-Za-z0-9-]+)/?)["\']', re.I)
 IMG_TAG_RE = re.compile(r'<img\b[^>]*>', re.I)
@@ -249,7 +249,7 @@ def campaign_page_reason(page_html):
         return "broken-or-ended-link"
     return ""
 
-def merge_products(existing, found, exclusions, today):
+def merge_products(existing, found, exclusions, today, now_iso=None):
     """Merge found products into existing list. Returns (products, stats, seen_urls)."""
     by_url = {}
     alias = {}
@@ -289,16 +289,25 @@ def merge_products(existing, found, exclusions, today):
                     old[key] = prod[key]; changed = True
             if prod.get("source")=="pinterest-board" and not old.get("images") and old.get("image"):
                 old["images"]={old.get("product_type") or "Other Products":old["image"]}
+            if prod.get("pin_position") is not None:
+                old["pin_position"] = prod["pin_position"]
             old["last_seen"] = today
             updated += int(changed)
         else:
             prod["first_seen"] = prod["last_seen"] = today
+            # Pin-sourced: rank by board position so an old pin discovered
+            # late does not jump ahead of genuinely newer pins.
+            if now_iso and isinstance(prod.get("pin_position"), int):
+                prod["sort_at"] = (datetime.fromisoformat(now_iso)
+                                   - timedelta(seconds=prod["pin_position"])).isoformat()
+            else:
+                prod["sort_at"] = now_iso or today
             by_url[prod["url"]] = prod
             alias[campaign_id(prod["url"])] = prod["url"]
             if prod.get("alt_id"): alias[prod["alt_id"]] = prod["url"]
             added += 1
     products = [p for p in by_url.values() if not is_excluded(p, exclusions)]
-    products.sort(key=lambda p: (p.get("first_seen", ""), p.get("title", "")), reverse=True)
+    products = sort_newest_first(products)
     return products, {"added": added, "updated": updated, "excluded": excluded}, seen_urls
 
 def prune_absent(products, seen_cycle, absent_streak):
@@ -364,7 +373,7 @@ def parse_pinterest_products(pins):
     campaign API no longer returns data.
     """
     out, seen = [], set()
-    for pin in pins or []:
+    for position, pin in enumerate(pins or []):
         if not isinstance(pin, dict):
             continue
         url = normalize_url(html.unescape(str(pin.get("link") or "")).split("?")[0])
@@ -388,7 +397,8 @@ def parse_pinterest_products(pins):
                     "images": {"Other Products": image}, "price": None,
                     "currency": "USD", "description": clean(pin.get("description") or ""),
                     "product_type": "Other Products", "product_types": ["Other Products"],
-                    "product_name": "", "status": "ONLINE", "source": "pinterest-board"})
+                    "product_name": "", "status": "ONLINE", "source": "pinterest-board",
+                    "pin_position": position})
     return out
 
 def parse_marketplace_hits(payload):
@@ -480,7 +490,9 @@ def main():
     if pre_removed:
         from collections import Counter
         print(f"clean catalog: removed {len(pre_removed)} final-rule products {dict(Counter(r for _, r in pre_removed))}")
-    today = datetime.now(timezone.utc).date().isoformat()
+    sync_started = datetime.now(timezone.utc)
+    today = sync_started.date().isoformat()
+    now_iso = sync_started.isoformat()
     delay = float(cfg["sync"].get("request_delay_seconds", 1.5))
     totals = {"added": 0, "updated": 0, "excluded": 0}
     discovered = verified_known = rejected_known = 0
@@ -501,7 +513,19 @@ def main():
         if pin_products:
             fetched += 1
             discovered += len(pin_products)
-            products, stats, seen = merge_products(products, pin_products, exclusions, today)
+            products, stats, seen = merge_products(products, pin_products, exclusions, today, now_iso)
+            # A product newly pinned since last sync jumps to the front,
+            # even if it was already in the catalog. First run only seeds.
+            pin_urls = [p["url"] for p in pin_products]
+            prev_pin_urls = state.get("seen_pin_urls")
+            if prev_pin_urls is not None:
+                new_pin_urls = set(pin_urls) - set(prev_pin_urls)
+                for prod in products:
+                    if prod.get("url") in new_pin_urls:
+                        prod["sort_at"] = now_iso
+                if new_pin_urls:
+                    print(f"newly pinned since last sync: {len(new_pin_urls)}")
+            state["seen_pin_urls"] = sorted(set(pin_urls))
             seen_cycle |= seen
             for k in totals: totals[k] += stats[k]
     except Exception as e:
@@ -518,7 +542,7 @@ def main():
         if found:
             fetched += 1
             discovered += len(found)
-            products, stats, seen = merge_products(products, found, exclusions, today)
+            products, stats, seen = merge_products(products, found, exclusions, today, now_iso)
             seen_cycle |= seen
             for k in totals: totals[k] += stats[k]
             cycle_complete = len(found) >= int(total_results or 0)
@@ -540,7 +564,7 @@ def main():
                 break
             fetched += 1
             discovered += len(found)
-            products, stats, seen = merge_products(products, found, exclusions, today)
+            products, stats, seen = merge_products(products, found, exclusions, today, now_iso)
             seen_cycle |= seen
             for k in totals: totals[k] += stats[k]
             time.sleep(delay)
@@ -682,7 +706,7 @@ def main():
                     cache[cand_key((kind, value))] = {"ts": now_ts, "status": "ok"}
                     discovered += 1; verified_known += 1
                     prod["last_verified"] = today
-                    products, stats, seen = merge_products(products, [prod], exclusions, today)
+                    products, stats, seen = merge_products(products, [prod], exclusions, today, now_iso)
                     for k in totals: totals[k] += stats[k]
                 elif status in ("copyright-removed", "broken-or-ended-link", "excluded",
                                 "religion-or-lgbtq", "no-real-image"):
@@ -698,7 +722,17 @@ def main():
         print(f"verify done: checked={checked} workers={workers} elapsed={time.time()-t0:.1f}s")
     state["candidate_cache"] = cache
     state["known_cursor"] = 0
+    # Backfill sort_at once: pinned products by board order (newest pin
+    # first), others by first_seen date. Later runs keep the timestamp.
+    for prod in products:
+        if not prod.get("sort_at"):
+            pos = prod.get("pin_position")
+            if isinstance(pos, int):
+                prod["sort_at"] = (sync_started - timedelta(seconds=pos)).isoformat()
+            elif prod.get("first_seen"):
+                prod["sort_at"] = prod["first_seen"]
     products, final_removed = clean_products(products, exclusions)
+    products = sort_newest_first(products)
     if final_removed:
         from collections import Counter
         print(f"clean catalog final: removed {len(final_removed)} {dict(Counter(r for _, r in final_removed))}")

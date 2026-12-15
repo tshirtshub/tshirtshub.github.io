@@ -22,6 +22,18 @@ def slugify(text, fallback="product"):
     slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
     return (slug[:90].strip("-") or fallback)
 
+def sort_newest_first(products):
+    """Newest synced/pinned first. sort_at is an ISO timestamp set when a
+    product is first discovered or newly pinned; pin_position (board feed
+    order, 0 = newest pin) breaks ties. Falls back to first_seen date."""
+    def key(prod):
+        sort_at = str(prod.get("sort_at") or prod.get("first_seen") or "")
+        if len(sort_at) == 10:
+            sort_at += "T00:00:00+00:00"
+        pos = prod.get("pin_position")
+        return (sort_at, -(pos if isinstance(pos, int) else 10**9))
+    return sorted(products, key=key, reverse=True)
+
 def campaign_id(url):
     m = re.search(r"viralstyle\.com/c/([A-Za-z0-9]+)", url or "")
     if m:
