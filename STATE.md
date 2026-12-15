@@ -296,3 +296,20 @@ sync exactly every 24 hours.
   after splash (48 + Load more/pagination + type/category filters), not
   Featured/Latest. Final catalog 491 ONLINE (T-Shirts 479, Hoodies 188,
   Long Sleeve 144, Sweatshirts 93, Other 18, Tank Tops 3, Mugs 1, Caps 0).
+
+## Audit 2026-12-15 ~07:05 UTC
+- Live https://tshirtshub.github.io/ ; catalog 500 after sync discovery.
+- Homepage: splash every load (no localStorage), clear t-shirt-rack photo
+  background, bordered Shop/Categories/About, My Pins, filters Product
+  type + Design theme only (no Price/search/visible counts), one primary
+  theme per product, all designs below + Load more.
+- 44 tests pass, build 500, validate OK 0 warnings (19,624 internal
+  links, 0 broken; all 4,506 imgs have alt, 4,003 lazy).
+- SEO: canonical/OG/Twitter/JSON-LD/sitemap(554)/robots/manifest/404
+  noindex present. Homepage 396KB raw / ~72KB gzip.
+- Sync: hourly cron 17 * * * * UTC, workflow active; discovery via
+  Pinterest board (primary), collection, marketplace newest scan, known
+  campaigns. New shirt needs pin/public discovery to appear.
+- Gaps: sitemap not yet submitted to Search Console; catalog 500 of 822
+  dashboard campaigns (undiscovered set needs dashboard URL export or
+  public collection); Caps & Hats 0 publishable; Holidays theme thin.
