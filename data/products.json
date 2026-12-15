@@ -1,7 +1,623 @@
 {
-  "generated_at": "2026-12-15T19:54:39.708126+00:00",
+  "generated_at": "2026-12-15T20:20:50.627723+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
+    {
+      "id": "warning-just-had-my-knee-replaced-funny",
+      "alt_id": "9AEVWP",
+      "title": "Warning Just Had My Knee Replaced Funny Knee Surgery Humor",
+      "url": "https://viralstyle.com/c/9AEVWP",
+      "image": "https://assets.viralstyle.com/campaigns/e620073d-0a58-c9f4-61fd-bb748366e480/23olzo-7lbvxxb-zbl2olg-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "A hilarious knee replacement humor design for surgery survivors and recovery warriors. Perfect for anyone with a new knee, a sarcastic attitude, and a great sense of humor.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/e620073d-0a58-c9f4-61fd-bb748366e480/23olzo-7lbvxxb-zbl2olg-front-large.jpg"
+      },
+      "categories": [
+        "Funny & Quotes"
+      ],
+      "pin_position": 629,
+      "sort_at": "2026-12-15T20:20:27.464053+00:00"
+    },
+    {
+      "id": "sogi-saves-lives-colorful-equality-and",
+      "alt_id": "3LMDaG",
+      "title": "SOGI Saves Lives Colorful Equality and Inclusion Design",
+      "url": "https://viralstyle.com/c/3LMDaG",
+      "image": "https://assets.viralstyle.com/campaigns/d1169a71-a264-e6c4-6513-54c3ae871c1e/lzvdlp-3wkm0d5-dvmnoxd-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Celebrate equality, respect, and inclusion with this colorful SOGI Saves Lives design. A positive message supporting diversity, acceptance, and belonging for everyone.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/d1169a71-a264-e6c4-6513-54c3ae871c1e/lzvdlp-3wkm0d5-dvmnoxd-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 644
+    },
+    {
+      "id": "blond-man-with-glasses-and-rifle-graphic",
+      "alt_id": "bMqv8k",
+      "title": "Blond Man with Glasses and Rifle Graphic",
+      "url": "https://viralstyle.com/nicolasanna/blond-man-with-glasses-and-rifle-graphic",
+      "image": "https://assets.viralstyle.com/campaigns/588152b0-593f-6a34-41b7-fe1b01641fad/k5kzq6-vopn3ea-kzk855j-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/588152b0-593f-6a34-41b7-fe1b01641fad/k5kzq6-vopn3ea-kzk855j-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold military-inspired design featuring a blond man with glasses holding a rifle. Perfect for fans of edgy, rugged, and tactical-style artwork.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Funny & Quotes"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 646
+    },
+    {
+      "id": "political-opinion-funny-shirt",
+      "alt_id": "AGZo50",
+      "title": "Political Opinion Funny Shirt",
+      "url": "https://viralstyle.com/c/AGZo50",
+      "image": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold political humor design for people who enjoy sharing opinions and expressing themselves",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 660
+    },
+    {
+      "id": "free-palestine-go-birds-funny-protest-de",
+      "alt_id": "3LM1X0",
+      "title": "Free Palestine Go Birds Funny Protest Design",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "url": "https://viralstyle.com/c/3LM1X0",
+      "image": "https://assets.viralstyle.com/campaigns/2ff3cedc-4d8e-5154-9907-73da83c29316/bmbvnz-58yzpxx-lkyrj81-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold protest-inspired design featuring a cardboard sign and bird illustration. Perfect for supporters of freedom, Eagles fans, and streetwear lovers",
+      "source": "viralstyle-known",
+      "last_verified": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/2ff3cedc-4d8e-5154-9907-73da83c29316/bmbvnz-58yzpxx-lkyrj81-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 662
+    },
+    {
+      "id": "habibi-call-el-sayed-senator-t-shirt",
+      "alt_id": "3LM1Ow",
+      "title": "Habibi Call El-Sayed Senator T-Shirt",
+      "url": "https://viralstyle.com/c/3LM1Ow",
+      "image": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Habibi, Call El-Sayed Senator! A funny and stylish statement tee with elegant white text on black. Soft, comfortable cotton, perfect for everyday wear, casual outings, and anyone who loves a clever, confident look.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 678
+    },
+    {
+      "id": "evil-azzi-vs-azzi-t-shirt",
+      "alt_id": "RqLobp",
+      "title": "Evil Azzi Vs. Azzi T-Shirt",
+      "url": "https://viralstyle.com/c/RqLobp",
+      "image": "https://assets.viralstyle.com/campaigns/e3b0dc7e-4294-c7a4-0d0f-9f8e0796c6d9/z49e7k-58y1b81-vopnzaa-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Evil Azzi vs. Azzi basketball fan t-shirt. Two players face off in black and white with EVIL AZZI VS. AZZI in bold white letters. A fun gift for basketball fans.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/e3b0dc7e-4294-c7a4-0d0f-9f8e0796c6d9/z49e7k-58y1b81-vopnzaa-front-large.jpg"
+      },
+      "categories": [
+        "Entertainment"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 687
+    },
+    {
+      "id": "when-black-women-show-up-sht-gets-handled",
+      "alt_id": "lw86Xy",
+      "title": "When Black Women Show Up Sh*t Gets Handled T-Shirt",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "url": "https://viralstyle.com/c/lw86Xy",
+      "image": "https://assets.viralstyle.com/campaigns/c25bd3be-e47d-bfc4-f145-4123311d442c/kjaakb-4anelz3-ray4av7-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "When black women show up sh*t gets handled t-shirt — bold funny statement shirt. Perfect gift for strong black women, friends and family who get things done.",
+      "source": "viralstyle-known",
+      "last_verified": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/c25bd3be-e47d-bfc4-f145-4123311d442c/kjaakb-4anelz3-ray4av7-front-large.jpg"
+      },
+      "categories": [
+        "Funny & Quotes"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 696
+    },
+    {
+      "id": "BALG8O",
+      "alt_id": "BALG8O",
+      "title": "Equal Hurts Nobody Equality and Justice Graphic",
+      "url": "https://viralstyle.com/c/BALG8O",
+      "image": "https://assets.viralstyle.com/campaigns/3931df78-25f2-8874-e909-7e0764a48d48/vz4zzk-7lbpz1e-zbl0ye1-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/3931df78-25f2-8874-e909-7e0764a48d48/vz4zzk-7lbpz1e-zbl0ye1-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "A bold equality and justice design celebrating fairness, respect, and equal rights. Perfect for supporters of kindness, freedom, and equality.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 708
+    },
+    {
+      "id": "everything-hurts-and-im-mad-at-the-gove",
+      "alt_id": "8LbEeM",
+      "title": "Everything Hurts and I'm Mad at the Government",
+      "url": "https://viralstyle.com/c/8LbEeM",
+      "image": "https://assets.viralstyle.com/campaigns/3083516f-51f3-e3b4-6106-ef431b4f59ed/lzvle3-yqy6jbp-qe1lwvm-front-large.jpg",
+      "price": 25.99,
+      "currency": "USD",
+      "description": "Funny political humor design with bold retro lettering and sparkles. Perfect for everyday wear and humor lovers.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "Tank Tops",
+      "product_name": "Women's Muscle Tank",
+      "product_types": [
+        "Tank Tops"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "Tank Tops": "https://assets.viralstyle.com/campaigns/3083516f-51f3-e3b4-6106-ef431b4f59ed/lzvle3-yqy6jbp-qe1lwvm-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 711
+    },
+    {
+      "id": "blue-was-never-my-color-funny-meme",
+      "alt_id": "0YlkKY",
+      "title": "Blue Was Never My Color Funny Meme",
+      "url": "https://viralstyle.com/c/0YlkKY",
+      "image": "https://assets.viralstyle.com/campaigns/b2a8d8dd-52f9-7df4-e5fc-8cbe844e9324/d8npvx-2m9rgyz-9m1nz3n-front-large.jpg",
+      "price": 25.0,
+      "currency": "USD",
+      "description": "Bold black and white meme design featuring two men and a funny quote. Perfect for humor lovers and meme fans.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/b2a8d8dd-52f9-7df4-e5fc-8cbe844e9324/d8npvx-2m9rgyz-9m1nz3n-front-large.jpg"
+      },
+      "categories": [
+        "Funny & Quotes"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 724
+    },
+    {
+      "id": "stop-pretending-your-racism-is-patriotis",
+      "alt_id": "8LbEWl",
+      "title": "Stop Pretending Your Racism Is Patriotism",
+      "url": "https://viralstyle.com/c/8LbEWl",
+      "image": "https://assets.viralstyle.com/campaigns/7b84e9bd-5553-5e34-490e-3292710c194c/3lmopw-lknxaq5-zqajgbo-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold patriotic typography with a powerful social message, featuring vintage red, white, and blue graphics. Perfect for statement apparel.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/7b84e9bd-5553-5e34-490e-3292710c194c/3lmopw-lknxaq5-zqajgbo-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 731
+    },
+    {
+      "id": "M51pyM",
+      "alt_id": "M51pyM",
+      "title": "How to Talk to a Racist Funny Vintage Design",
+      "url": "https://viralstyle.com/c/M51pyM",
+      "image": "https://assets.viralstyle.com/campaigns/4335d45a-099c-1484-5545-94ec0da82851/7ev3lk-7lbz5zq-zbl0xjp-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/4335d45a-099c-1484-5545-94ec0da82851/7ev3lk-7lbz5zq-zbl0xjp-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold vintage comic-style design with humorous social commentary. Perfect for fans of retro artwork and statement apparel.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 733
+    },
+    {
+      "id": "kick-hate-out",
+      "alt_id": "0YlkxQ",
+      "title": "Kick Hate Out",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "url": "https://viralstyle.com/c/0YlkxQ",
+      "image": "https://assets.viralstyle.com/campaigns/25f3bb53-f78b-4024-b10b-a1ef496944bc/rndzbg-evgqb9o-vop0rq8-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold political cartoon celebrating unity, strength, and standing up for change",
+      "source": "viralstyle-known",
+      "last_verified": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/25f3bb53-f78b-4024-b10b-a1ef496944bc/rndzbg-evgqb9o-vop0rq8-front-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 739
+    },
+    {
+      "id": "Z4meXZ",
+      "alt_id": "Z4meXZ",
+      "title": "Dat Bitch Funny Election Cartoon T-Shirt",
+      "url": "https://viralstyle.com/c/Z4meXZ",
+      "image": "https://assets.viralstyle.com/campaigns/09e25b0c-1445-06b4-6540-7325dd80bbb0/olxyxz-jnyabke-2m9yj6k-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/09e25b0c-1445-06b4-6540-7325dd80bbb0/olxyxz-jnyabke-2m9yj6k-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Make a bold statement with this funny election cartoon design. Perfect for political humor fans, sarcastic personalities, and anyone who loves witty election-themed style.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 747
+    },
+    {
+      "id": "6v68Qq",
+      "alt_id": "6v68Qq",
+      "title": "Burn the Patriarchy Dragon Fantasy Feminist T-Shirt",
+      "url": "https://viralstyle.com/c/6v68Qq",
+      "image": "https://assets.viralstyle.com/campaigns/0dc86c9f-4d5f-dad4-2998-cf28c6278f64/zp2ql2-0m84mel-mbylmdz-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/0dc86c9f-4d5f-dad4-2998-cf28c6278f64/zp2ql2-0m84mel-mbylmdz-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Make a bold statement with this fierce dragon and fiery castle design. Perfect for fantasy lovers, strong women, and anyone celebrating empowerment, equality, and rebellion.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Animals"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 762
+    },
+    {
+      "id": "zp6w5X",
+      "alt_id": "zp6w5X",
+      "title": "Ruby Sue Votes Blue Funny Political Humor T-Shirt Design",
+      "url": "https://viralstyle.com/c/zp6w5X",
+      "image": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "A humorous political parody featuring a nostalgic character, playful donkey illustration, and bold blue voting theme. Perfect for fans of satire, retro pop culture, political jokes, and sarcastic humor. Great for casual wear and funny gifts.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 771
+    },
+    {
+      "id": "W2PZr4",
+      "alt_id": "W2PZr4",
+      "title": "Chinga Tu MAGA Funny Political Satire Anti MAGA Protest Humor Design",
+      "url": "https://viralstyle.com/c/W2PZr4",
+      "image": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg"
+      },
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bold political satire design featuring a Spanish slogan, stars, and a red-white-black patriotic layout. Perfect for political humor fans, free speech supporters, protest enthusiasts, and anyone who enjoys edgy political statements. Great for T-shirts, hoodies, and stickers.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 786
+    },
+    {
+      "id": "zionism-home-bold-distressed-typography",
+      "alt_id": "GkJRAM",
+      "title": "Zionism Home Bold Distressed Typography Statement Design",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "url": "https://viralstyle.com/c/GkJRAM",
+      "image": "https://assets.viralstyle.com/campaigns/cd5e0a43-6e67-40f4-3904-d63859469ecd/1agebk-y0oxrmk-bxypabm-front-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Make a bold statement with this Zionism Home design featuring distressed dark lettering and a rugged vintage style. Ideal for people interested in political expression, statement apparel, and minimalist typography. A striking choice for casual wear and everyday outfits.",
+      "source": "viralstyle-known",
+      "last_verified": "2026-12-15",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/cd5e0a43-6e67-40f4-3904-d63859469ecd/1agebk-y0oxrmk-bxypabm-front-large.jpg"
+      },
+      "categories": [
+        "Interests"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 810
+    },
+    {
+      "id": "obama-are-you-coming-home-soon-funny-pol",
+      "alt_id": "7E9poo",
+      "title": "Obama Are You Coming Home Soon Funny Political Humor T-Shirt",
+      "url": "https://viralstyle.com/c/7E9poo",
+      "image": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg",
+      "price": 21.99,
+      "currency": "USD",
+      "description": "Bring a laugh with this funny political humor design featuring the U.S. Capitol and the phrase “Obama, Are You Coming Home Soon? The Babysitter Is Weird.” Perfect for fans of political satire, sarcastic jokes, and humorous graphic tees. A playful conversation starter and gift idea.",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-14",
+      "last_seen": "2026-12-15",
+      "product_type": "T-Shirts",
+      "product_name": "Unisex Cotton Tee",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "status": "ONLINE",
+      "last_verified": "2026-12-15",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg"
+      },
+      "categories": [
+        "Awareness & Beliefs"
+      ],
+      "sort_at": "2026-12-15T20:20:27.464053+00:00",
+      "pin_position": 829
+    },
+    {
+      "id": "bMqkzA",
+      "alt_id": "bMqkzA",
+      "title": "Rad Dad Est. 2026 Dog Dad Graphic Tee Design",
+      "url": "https://viralstyle.com/c/bMqkzA",
+      "image": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg"
+      },
+      "price": 22.0,
+      "currency": "USD",
+      "description": "Level up your dad style with this fun and playful Rad Dad Est. 2026 design! Featuring a vibrant blue pup in a iconic dancing pose, bold lettering, paw prints, and daisy accents, this design is perfect for new dads, dog dads, or any dad who loves a cheerful, retro-inspired vibe.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Animals"
+      ],
+      "pin_position": 849,
+      "sort_at": "2026-12-15T20:20:27.464053+00:00"
+    },
+    {
+      "id": "zp6QMD",
+      "alt_id": "zp6QMD",
+      "title": "ot Enough Sage in the World Funny Botanical Vintage Shirt",
+      "url": "https://viralstyle.com/c/zp6QMD",
+      "image": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg",
+      "images": {
+        "T-Shirts": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg"
+      },
+      "price": 22.0,
+      "currency": "USD",
+      "description": "Show your wild side with this vintage-inspired botanical design featuring sage leaves, delicate flowers, butterflies, and a moon. Perfect for plant lovers, nature enthusiasts, and fans of sarcastic humor. A unique style for everyday wear or gifting.",
+      "product_type": "T-Shirts",
+      "product_types": [
+        "T-Shirts"
+      ],
+      "product_name": "Unisex Cotton Tee",
+      "status": "ONLINE",
+      "source": "viralstyle-known",
+      "first_seen": "2026-12-15",
+      "last_seen": "2026-12-15",
+      "last_verified": "2026-12-15",
+      "categories": [
+        "Interests"
+      ],
+      "pin_position": 858,
+      "sort_at": "2026-12-15T20:20:27.464053+00:00"
+    },
     {
       "id": "mississippi-goddam-block-tee-retro-stat",
       "alt_id": "GkJQlY",
@@ -148,7 +764,7 @@
         "Funny & Quotes"
       ],
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
-      "pin_position": 862
+      "pin_position": 885
     },
     {
       "id": "good-people-get-tired-motivational-quote",
@@ -176,7 +792,7 @@
         "Funny & Quotes"
       ],
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
-      "pin_position": 864
+      "pin_position": 887
     },
     {
       "id": "gridiron-bound-run-it-back-retro-footba",
@@ -5071,34 +5687,6 @@
       "sort_at": "2026-12-15T17:45:48.043412+00:00"
     },
     {
-      "id": "bMqkzA",
-      "alt_id": "bMqkzA",
-      "title": "Rad Dad Est. 2026 Dog Dad Graphic Tee Design",
-      "url": "https://viralstyle.com/c/bMqkzA",
-      "image": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg"
-      },
-      "price": 22.0,
-      "currency": "USD",
-      "description": "Level up your dad style with this fun and playful Rad Dad Est. 2026 design! Featuring a vibrant blue pup in a iconic dancing pose, bold lettering, paw prints, and daisy accents, this design is perfect for new dads, dog dads, or any dad who loves a cheerful, retro-inspired vibe.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Animals"
-      ],
-      "pin_position": 180,
-      "sort_at": "2026-12-15T17:45:47.043412+00:00"
-    },
-    {
       "id": "cool-mum-est-2026-australian-heeler-s",
       "alt_id": "W2PqMa",
       "title": "Cool Mum Est. 2026 Australian Heeler Style Graphic",
@@ -5293,34 +5881,6 @@
       ],
       "pin_position": 171,
       "sort_at": "2026-12-15T17:45:39.043412+00:00"
-    },
-    {
-      "id": "zp6QMD",
-      "alt_id": "zp6QMD",
-      "title": "ot Enough Sage in the World Funny Botanical Vintage Shirt",
-      "url": "https://viralstyle.com/c/zp6QMD",
-      "image": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg"
-      },
-      "price": 22.0,
-      "currency": "USD",
-      "description": "Show your wild side with this vintage-inspired botanical design featuring sage leaves, delicate flowers, butterflies, and a moon. Perfect for plant lovers, nature enthusiasts, and fans of sarcastic humor. A unique style for everyday wear or gifting.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Interests"
-      ],
-      "pin_position": 189,
-      "sort_at": "2026-12-15T17:45:38.043412+00:00"
     },
     {
       "id": "funny-honesty-quote-if-i-ever-say-do-yo",
@@ -12521,34 +13081,6 @@
       "sort_at": "2026-12-15T17:37:57.043412+00:00"
     },
     {
-      "id": "warning-just-had-my-knee-replaced-funny",
-      "alt_id": "9AEVWP",
-      "title": "Warning Just Had My Knee Replaced Funny Knee Surgery Humor",
-      "url": "https://viralstyle.com/c/9AEVWP",
-      "image": "https://assets.viralstyle.com/campaigns/e620073d-0a58-c9f4-61fd-bb748366e480/23olzo-7lbvxxb-zbl2olg-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "A hilarious knee replacement humor design for surgery survivors and recovery warriors. Perfect for anyone with a new knee, a sarcastic attitude, and a great sense of humor.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/e620073d-0a58-c9f4-61fd-bb748366e480/23olzo-7lbvxxb-zbl2olg-front-large.jpg"
-      },
-      "categories": [
-        "Funny & Quotes"
-      ],
-      "pin_position": 624,
-      "sort_at": "2026-12-15T17:37:54.043412+00:00"
-    },
-    {
       "id": "three-alligators-green-moon-t-shirt",
       "alt_id": "8LbD3a",
       "title": "Three Alligators Green Moon T-Shirt",
@@ -12573,7 +13105,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 629,
+      "pin_position": 630,
       "sort_at": "2026-12-15T17:37:53.043412+00:00"
     },
     {
@@ -12601,7 +13133,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 654,
+      "pin_position": 657,
       "sort_at": "2026-12-15T17:37:28.043412+00:00"
     },
     {
@@ -12629,7 +13161,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 655,
+      "pin_position": 658,
       "sort_at": "2026-12-15T17:37:27.043412+00:00"
     },
     {
@@ -12657,7 +13189,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 659,
+      "pin_position": 664,
       "sort_at": "2026-12-15T17:37:23.043412+00:00"
     },
     {
@@ -12685,7 +13217,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 660,
+      "pin_position": 665,
       "sort_at": "2026-12-15T17:37:22.043412+00:00"
     },
     {
@@ -12713,7 +13245,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 661,
+      "pin_position": 666,
       "sort_at": "2026-12-15T17:37:21.043412+00:00"
     },
     {
@@ -12741,7 +13273,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 668,
+      "pin_position": 673,
       "sort_at": "2026-12-15T17:37:14.043412+00:00"
     },
     {
@@ -12769,7 +13301,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 669,
+      "pin_position": 674,
       "sort_at": "2026-12-15T17:37:13.043412+00:00"
     },
     {
@@ -12797,7 +13329,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 670,
+      "pin_position": 675,
       "sort_at": "2026-12-15T17:37:12.043412+00:00"
     },
     {
@@ -12825,7 +13357,7 @@
       "categories": [
         "Age"
       ],
-      "pin_position": 674,
+      "pin_position": 680,
       "sort_at": "2026-12-15T17:37:08.043412+00:00"
     },
     {
@@ -12853,7 +13385,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 680,
+      "pin_position": 686,
       "sort_at": "2026-12-15T17:37:02.043412+00:00"
     },
     {
@@ -12881,7 +13413,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 686,
+      "pin_position": 693,
       "sort_at": "2026-12-15T17:36:56.043412+00:00"
     },
     {
@@ -12909,7 +13441,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 689,
+      "pin_position": 697,
       "sort_at": "2026-12-15T17:36:53.043412+00:00"
     },
     {
@@ -12937,7 +13469,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 692,
+      "pin_position": 700,
       "sort_at": "2026-12-15T17:36:50.043412+00:00"
     },
     {
@@ -12965,7 +13497,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 697,
+      "pin_position": 705,
       "sort_at": "2026-12-15T17:36:45.043412+00:00"
     },
     {
@@ -12993,7 +13525,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 702,
+      "pin_position": 712,
       "sort_at": "2026-12-15T17:36:40.043412+00:00"
     },
     {
@@ -13021,7 +13553,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 705,
+      "pin_position": 715,
       "sort_at": "2026-12-15T17:36:37.043412+00:00"
     },
     {
@@ -13049,7 +13581,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 706,
+      "pin_position": 716,
       "sort_at": "2026-12-15T17:36:36.043412+00:00"
     },
     {
@@ -13077,7 +13609,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 708,
+      "pin_position": 718,
       "sort_at": "2026-12-15T17:36:34.043412+00:00"
     },
     {
@@ -13105,7 +13637,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 709,
+      "pin_position": 719,
       "sort_at": "2026-12-15T17:36:33.043412+00:00"
     },
     {
@@ -13133,7 +13665,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 710,
+      "pin_position": 720,
       "sort_at": "2026-12-15T17:36:32.043412+00:00"
     },
     {
@@ -13161,7 +13693,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 711,
+      "pin_position": 721,
       "sort_at": "2026-12-15T17:36:31.043412+00:00"
     },
     {
@@ -13189,7 +13721,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 712,
+      "pin_position": 722,
       "sort_at": "2026-12-15T17:36:30.043412+00:00"
     },
     {
@@ -13217,7 +13749,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 715,
+      "pin_position": 726,
       "sort_at": "2026-12-15T17:36:27.043412+00:00"
     },
     {
@@ -13245,7 +13777,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 716,
+      "pin_position": 727,
       "sort_at": "2026-12-15T17:36:26.043412+00:00"
     },
     {
@@ -13273,7 +13805,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 717,
+      "pin_position": 728,
       "sort_at": "2026-12-15T17:36:25.043412+00:00"
     },
     {
@@ -13301,7 +13833,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 718,
+      "pin_position": 729,
       "sort_at": "2026-12-15T17:36:24.043412+00:00"
     },
     {
@@ -13329,7 +13861,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 723,
+      "pin_position": 736,
       "sort_at": "2026-12-15T17:36:19.043412+00:00"
     },
     {
@@ -13357,7 +13889,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 734,
+      "pin_position": 749,
       "sort_at": "2026-12-15T17:36:08.043412+00:00"
     },
     {
@@ -13385,7 +13917,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 739,
+      "pin_position": 754,
       "sort_at": "2026-12-15T17:36:03.043412+00:00"
     },
     {
@@ -13413,7 +13945,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 743,
+      "pin_position": 758,
       "sort_at": "2026-12-15T17:35:59.043412+00:00"
     },
     {
@@ -13441,7 +13973,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 744,
+      "pin_position": 759,
       "sort_at": "2026-12-15T17:35:58.043412+00:00"
     },
     {
@@ -13469,7 +14001,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 745,
+      "pin_position": 760,
       "sort_at": "2026-12-15T17:35:57.043412+00:00"
     },
     {
@@ -13497,7 +14029,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 746,
+      "pin_position": 761,
       "sort_at": "2026-12-15T17:35:56.043412+00:00"
     },
     {
@@ -13525,7 +14057,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 748,
+      "pin_position": 764,
       "sort_at": "2026-12-15T17:35:54.043412+00:00"
     },
     {
@@ -13553,7 +14085,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 749,
+      "pin_position": 765,
       "sort_at": "2026-12-15T17:35:53.043412+00:00"
     },
     {
@@ -13581,7 +14113,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 751,
+      "pin_position": 767,
       "sort_at": "2026-12-15T17:35:51.043412+00:00"
     },
     {
@@ -13609,7 +14141,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 752,
+      "pin_position": 768,
       "sort_at": "2026-12-15T17:35:50.043412+00:00"
     },
     {
@@ -13637,7 +14169,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 753,
+      "pin_position": 769,
       "sort_at": "2026-12-15T17:35:49.043412+00:00"
     },
     {
@@ -13665,7 +14197,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 754,
+      "pin_position": 772,
       "sort_at": "2026-12-15T17:35:48.043412+00:00"
     },
     {
@@ -13693,7 +14225,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 755,
+      "pin_position": 773,
       "sort_at": "2026-12-15T17:35:47.043412+00:00"
     },
     {
@@ -13721,7 +14253,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 757,
+      "pin_position": 775,
       "sort_at": "2026-12-15T17:35:45.043412+00:00"
     },
     {
@@ -13749,7 +14281,7 @@
       "categories": [
         "Occupations"
       ],
-      "pin_position": 758,
+      "pin_position": 776,
       "sort_at": "2026-12-15T17:35:44.043412+00:00"
     },
     {
@@ -13777,7 +14309,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 760,
+      "pin_position": 778,
       "sort_at": "2026-12-15T17:35:42.043412+00:00"
     },
     {
@@ -13805,7 +14337,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 761,
+      "pin_position": 779,
       "sort_at": "2026-12-15T17:35:41.043412+00:00"
     },
     {
@@ -13833,7 +14365,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 762,
+      "pin_position": 780,
       "sort_at": "2026-12-15T17:35:40.043412+00:00"
     },
     {
@@ -13861,7 +14393,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 764,
+      "pin_position": 782,
       "sort_at": "2026-12-15T17:35:38.043412+00:00"
     },
     {
@@ -13889,7 +14421,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 765,
+      "pin_position": 783,
       "sort_at": "2026-12-15T17:35:37.043412+00:00"
     },
     {
@@ -13917,7 +14449,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 766,
+      "pin_position": 784,
       "sort_at": "2026-12-15T17:35:36.043412+00:00"
     },
     {
@@ -13945,7 +14477,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 767,
+      "pin_position": 785,
       "sort_at": "2026-12-15T17:35:35.043412+00:00"
     },
     {
@@ -13973,7 +14505,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 772,
+      "pin_position": 791,
       "sort_at": "2026-12-15T17:35:30.043412+00:00"
     },
     {
@@ -14001,7 +14533,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 776,
+      "pin_position": 795,
       "sort_at": "2026-12-15T17:35:26.043412+00:00"
     },
     {
@@ -14029,7 +14561,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 788,
+      "pin_position": 807,
       "sort_at": "2026-12-15T17:35:14.043412+00:00"
     },
     {
@@ -14057,7 +14589,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 792,
+      "pin_position": 812,
       "sort_at": "2026-12-15T17:35:10.043412+00:00"
     },
     {
@@ -14085,7 +14617,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 793,
+      "pin_position": 813,
       "sort_at": "2026-12-15T17:35:09.043412+00:00"
     },
     {
@@ -14113,7 +14645,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 795,
+      "pin_position": 815,
       "sort_at": "2026-12-15T17:35:07.043412+00:00"
     },
     {
@@ -14141,7 +14673,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 796,
+      "pin_position": 816,
       "sort_at": "2026-12-15T17:35:06.043412+00:00"
     },
     {
@@ -14169,7 +14701,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 797,
+      "pin_position": 817,
       "sort_at": "2026-12-15T17:35:05.043412+00:00"
     },
     {
@@ -14197,7 +14729,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 798,
+      "pin_position": 818,
       "sort_at": "2026-12-15T17:35:04.043412+00:00"
     },
     {
@@ -14225,7 +14757,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 805,
+      "pin_position": 825,
       "sort_at": "2026-12-15T17:34:57.043412+00:00"
     },
     {
@@ -14253,7 +14785,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 807,
+      "pin_position": 827,
       "sort_at": "2026-12-15T17:34:55.043412+00:00"
     },
     {
@@ -14281,7 +14813,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 809,
+      "pin_position": 830,
       "sort_at": "2026-12-15T17:34:53.043412+00:00"
     },
     {
@@ -14309,7 +14841,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 810,
+      "pin_position": 831,
       "sort_at": "2026-12-15T17:34:52.043412+00:00"
     },
     {
@@ -14337,7 +14869,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 811,
+      "pin_position": 832,
       "sort_at": "2026-12-15T17:34:51.043412+00:00"
     },
     {
@@ -14365,7 +14897,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 812,
+      "pin_position": 833,
       "sort_at": "2026-12-15T17:34:50.043412+00:00"
     },
     {
@@ -14393,7 +14925,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 813,
+      "pin_position": 834,
       "sort_at": "2026-12-15T17:34:49.043412+00:00"
     },
     {
@@ -14421,7 +14953,7 @@
       "categories": [
         "Occupations"
       ],
-      "pin_position": 822,
+      "pin_position": 843,
       "sort_at": "2026-12-15T17:34:40.043412+00:00"
     },
     {
@@ -14449,7 +14981,7 @@
       "categories": [
         "Schools & Colleges"
       ],
-      "pin_position": 823,
+      "pin_position": 844,
       "sort_at": "2026-12-15T17:34:39.043412+00:00"
     },
     {
@@ -14477,7 +15009,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 844,
+      "pin_position": 867,
       "sort_at": "2026-12-15T17:34:18.043412+00:00"
     },
     {
@@ -14505,7 +15037,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 859,
+      "pin_position": 882,
       "sort_at": "2026-12-15T17:34:03.043412+00:00"
     },
     {
@@ -14533,62 +15065,8 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 860,
+      "pin_position": 883,
       "sort_at": "2026-12-15T17:34:02.043412+00:00"
-    },
-    {
-      "id": "zionism-home-bold-distressed-typography",
-      "alt_id": "GkJRAM",
-      "title": "Zionism Home Bold Distressed Typography Statement Design",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "url": "https://viralstyle.com/nicolasanna/zionism-home-bold-distressed-typography",
-      "image": "https://assets.viralstyle.com/campaigns/cd5e0a43-6e67-40f4-3904-d63859469ecd/1agebk-y0oxrmk-bxypabm-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Make a bold statement with this Zionism Home design featuring distressed dark lettering and a rugged vintage style. Ideal for people interested in political expression, statement apparel, and minimalist typography. A striking choice for casual wear and everyday outfits.",
-      "source": "viralstyle-known",
-      "last_verified": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/cd5e0a43-6e67-40f4-3904-d63859469ecd/1agebk-y0oxrmk-bxypabm-front-large.jpg"
-      },
-      "categories": [
-        "Interests"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "when-black-women-show-up-sht-gets-handled",
-      "alt_id": "lw86Xy",
-      "title": "When Black Women Show Up Sh*t Gets Handled T-Shirt",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "url": "https://viralstyle.com/nicolasanna/when-black-women-show-up-sht-gets-handled",
-      "image": "https://assets.viralstyle.com/campaigns/c25bd3be-e47d-bfc4-f145-4123311d442c/kjaakb-4anelz3-ray4av7-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "When black women show up sh*t gets handled t-shirt — bold funny statement shirt. Perfect gift for strong black women, friends and family who get things done.",
-      "source": "viralstyle-known",
-      "last_verified": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/c25bd3be-e47d-bfc4-f145-4123311d442c/kjaakb-4anelz3-ray4av7-front-large.jpg"
-      },
-      "categories": [
-        "Funny & Quotes"
-      ],
-      "sort_at": "2026-12-15"
     },
     {
       "id": "white-of-the-year",
@@ -14624,33 +15102,6 @@
       "sort_at": "2026-12-15"
     },
     {
-      "id": "zp6w5X",
-      "alt_id": "zp6w5X",
-      "title": "Ruby Sue Votes Blue Funny Political Humor T-Shirt Design",
-      "url": "https://viralstyle.com/nicolasanna/ruby-sue-votes-blue-funny-political-humo",
-      "image": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "A humorous political parody featuring a nostalgic character, playful donkey illustration, and bold blue voting theme. Perfect for fans of satire, retro pop culture, political jokes, and sarcastic humor. Great for casual wear and funny gifts.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
       "id": "limited-edetion",
       "alt_id": "lww11y",
       "title": "LIMITED EDETION",
@@ -14674,33 +15125,6 @@
       },
       "categories": [
         "Funny & Quotes"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "kick-hate-out",
-      "alt_id": "0YlkxQ",
-      "title": "Kick Hate Out",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "url": "https://viralstyle.com/nicolasanna/kick-hate-out",
-      "image": "https://assets.viralstyle.com/campaigns/25f3bb53-f78b-4024-b10b-a1ef496944bc/rndzbg-evgqb9o-vop0rq8-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold political cartoon celebrating unity, strength, and standing up for change",
-      "source": "viralstyle-known",
-      "last_verified": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/25f3bb53-f78b-4024-b10b-a1ef496944bc/rndzbg-evgqb9o-vop0rq8-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
       ],
       "sort_at": "2026-12-15"
     },
@@ -14736,195 +15160,6 @@
       "sort_at": "2026-12-15"
     },
     {
-      "id": "M51pyM",
-      "alt_id": "M51pyM",
-      "title": "How to Talk to a Racist Funny Vintage Design",
-      "url": "https://viralstyle.com/nicolasanna/how-to-talk-to-a-racist-funny-vintage-de",
-      "image": "https://assets.viralstyle.com/campaigns/4335d45a-099c-1484-5545-94ec0da82851/7ev3lk-7lbz5zq-zbl0xjp-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/4335d45a-099c-1484-5545-94ec0da82851/7ev3lk-7lbz5zq-zbl0xjp-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold vintage comic-style design with humorous social commentary. Perfect for fans of retro artwork and statement apparel.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "free-palestine-go-birds-funny-protest-de",
-      "alt_id": "3LM1X0",
-      "title": "Free Palestine Go Birds Funny Protest Design",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "url": "https://viralstyle.com/nicolasanna/free-palestine-go-birds-funny-protest-de",
-      "image": "https://assets.viralstyle.com/campaigns/2ff3cedc-4d8e-5154-9907-73da83c29316/bmbvnz-58yzpxx-lkyrj81-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold protest-inspired design featuring a cardboard sign and bird illustration. Perfect for supporters of freedom, Eagles fans, and streetwear lovers",
-      "source": "viralstyle-known",
-      "last_verified": "2026-12-15",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/2ff3cedc-4d8e-5154-9907-73da83c29316/bmbvnz-58yzpxx-lkyrj81-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "BALG8O",
-      "alt_id": "BALG8O",
-      "title": "Equal Hurts Nobody Equality and Justice Graphic",
-      "url": "https://viralstyle.com/nicolasanna/equal-hurts-nobody-equality-and-justice",
-      "image": "https://assets.viralstyle.com/campaigns/3931df78-25f2-8874-e909-7e0764a48d48/vz4zzk-7lbpz1e-zbl0ye1-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/3931df78-25f2-8874-e909-7e0764a48d48/vz4zzk-7lbpz1e-zbl0ye1-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "A bold equality and justice design celebrating fairness, respect, and equal rights. Perfect for supporters of kindness, freedom, and equality.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "Z4meXZ",
-      "alt_id": "Z4meXZ",
-      "title": "Dat Bitch Funny Election Cartoon T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/dat-bitch-funny-election-cartoon-t-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/09e25b0c-1445-06b4-6540-7325dd80bbb0/olxyxz-jnyabke-2m9yj6k-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/09e25b0c-1445-06b4-6540-7325dd80bbb0/olxyxz-jnyabke-2m9yj6k-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Make a bold statement with this funny election cartoon design. Perfect for political humor fans, sarcastic personalities, and anyone who loves witty election-themed style.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "W2PZr4",
-      "alt_id": "W2PZr4",
-      "title": "Chinga Tu MAGA Funny Political Satire Anti MAGA Protest Humor Design",
-      "url": "https://viralstyle.com/nicolasanna/chinga-tu-maga-funny-political-satire-an",
-      "image": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold political satire design featuring a Spanish slogan, stars, and a red-white-black patriotic layout. Perfect for political humor fans, free speech supporters, protest enthusiasts, and anyone who enjoys edgy political statements. Great for T-shirts, hoodies, and stickers.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "6v68Qq",
-      "alt_id": "6v68Qq",
-      "title": "Burn the Patriarchy Dragon Fantasy Feminist T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/burn-the-patriarchy-dragon-fantasy-femin",
-      "image": "https://assets.viralstyle.com/campaigns/0dc86c9f-4d5f-dad4-2998-cf28c6278f64/zp2ql2-0m84mel-mbylmdz-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/0dc86c9f-4d5f-dad4-2998-cf28c6278f64/zp2ql2-0m84mel-mbylmdz-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Make a bold statement with this fierce dragon and fiery castle design. Perfect for fantasy lovers, strong women, and anyone celebrating empowerment, equality, and rebellion.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Animals"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
-      "id": "blond-man-with-glasses-and-rifle-graphic",
-      "alt_id": "bMqv8k",
-      "title": "Blond Man with Glasses and Rifle Graphic",
-      "url": "https://viralstyle.com/nicolasanna/blond-man-with-glasses-and-rifle-graphic",
-      "image": "https://assets.viralstyle.com/campaigns/588152b0-593f-6a34-41b7-fe1b01641fad/k5kzq6-vopn3ea-kzk855j-front-large.jpg",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/588152b0-593f-6a34-41b7-fe1b01641fad/k5kzq6-vopn3ea-kzk855j-front-large.jpg"
-      },
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold military-inspired design featuring a blond man with glasses holding a rifle. Perfect for fans of edgy, rugged, and tactical-style artwork.",
-      "product_type": "T-Shirts",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "product_name": "Unisex Cotton Tee",
-      "status": "ONLINE",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-15",
-      "last_seen": "2026-12-15",
-      "last_verified": "2026-12-15",
-      "categories": [
-        "Funny & Quotes"
-      ],
-      "sort_at": "2026-12-15"
-    },
-    {
       "id": "anti-trump-shirt",
       "title": "Anti trump shirt",
       "url": "https://viralstyle.com/nicolasanna/anti-trump-shirt",
@@ -14956,114 +15191,6 @@
         "Awareness & Beliefs"
       ],
       "sort_at": "2026-12-15"
-    },
-    {
-      "id": "stop-pretending-your-racism-is-patriotis",
-      "alt_id": "8LbEWl",
-      "title": "Stop Pretending Your Racism Is Patriotism",
-      "url": "https://viralstyle.com/nicolasanna/stop-pretending-your-racism-is-patriotis",
-      "image": "https://assets.viralstyle.com/campaigns/7b84e9bd-5553-5e34-490e-3292710c194c/3lmopw-lknxaq5-zqajgbo-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold patriotic typography with a powerful social message, featuring vintage red, white, and blue graphics. Perfect for statement apparel.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/7b84e9bd-5553-5e34-490e-3292710c194c/3lmopw-lknxaq5-zqajgbo-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "sogi-saves-lives-colorful-equality-and",
-      "alt_id": "3LMDaG",
-      "title": "SOGI Saves Lives Colorful Equality and Inclusion Design",
-      "url": "https://viralstyle.com/nicolasanna/sogi-saves-lives-colorful-equality-and",
-      "image": "https://assets.viralstyle.com/campaigns/d1169a71-a264-e6c4-6513-54c3ae871c1e/lzvdlp-3wkm0d5-dvmnoxd-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Celebrate equality, respect, and inclusion with this colorful SOGI Saves Lives design. A positive message supporting diversity, acceptance, and belonging for everyone.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/d1169a71-a264-e6c4-6513-54c3ae871c1e/lzvdlp-3wkm0d5-dvmnoxd-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "political-opinion-funny-shirt",
-      "alt_id": "AGZo50",
-      "title": "Political Opinion Funny Shirt",
-      "url": "https://viralstyle.com/nicolasanna/political-opinion-funny-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bold political humor design for people who enjoy sharing opinions and expressing themselves",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "obama-are-you-coming-home-soon-funny-pol",
-      "alt_id": "7E9poo",
-      "title": "Obama Are You Coming Home Soon Funny Political Humor T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/obama-are-you-coming-home-soon-funny-pol",
-      "image": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Bring a laugh with this funny political humor design featuring the U.S. Capitol and the phrase “Obama, Are You Coming Home Soon? The Babysitter Is Weird.” Perfect for fans of political satire, sarcastic jokes, and humorous graphic tees. A playful conversation starter and gift idea.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-14"
     },
     {
       "id": "moonlit-anime-legends-epic-black-and-w",
@@ -15126,33 +15253,6 @@
       "sort_at": "2026-12-14"
     },
     {
-      "id": "habibi-call-el-sayed-senator-t-shirt",
-      "alt_id": "3LM1Ow",
-      "title": "Habibi Call El-Sayed Senator T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/habibi-call-el-sayed-senator-t-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Habibi, Call El-Sayed Senator! A funny and stylish statement tee with elegant white text on black. Soft, comfortable cotton, perfect for everyday wear, casual outings, and anyone who loves a clever, confident look.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
       "id": "funny-skeleton-quote-graphic-tee-sarcast",
       "alt_id": "M51yp9",
       "title": "Funny Skeleton Quote Graphic Tee Sarcastic Living Once Humor Shirt",
@@ -15176,60 +15276,6 @@
       },
       "categories": [
         "Entertainment"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "evil-azzi-vs-azzi-t-shirt",
-      "alt_id": "RqLobp",
-      "title": "Evil Azzi Vs. Azzi T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/evil-azzi-vs-azzi-t-shirt",
-      "image": "https://assets.viralstyle.com/campaigns/e3b0dc7e-4294-c7a4-0d0f-9f8e0796c6d9/z49e7k-58y1b81-vopnzaa-front-large.jpg",
-      "price": 21.99,
-      "currency": "USD",
-      "description": "Evil Azzi vs. Azzi basketball fan t-shirt. Two players face off in black and white with EVIL AZZI VS. AZZI in bold white letters. A fun gift for basketball fans.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/e3b0dc7e-4294-c7a4-0d0f-9f8e0796c6d9/z49e7k-58y1b81-vopnzaa-front-large.jpg"
-      },
-      "categories": [
-        "Entertainment"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "everything-hurts-and-im-mad-at-the-gove",
-      "alt_id": "8LbEeM",
-      "title": "Everything Hurts and I'm Mad at the Government",
-      "url": "https://viralstyle.com/nicolasanna/everything-hurts-and-im-mad-at-the-gove",
-      "image": "https://assets.viralstyle.com/campaigns/3083516f-51f3-e3b4-6106-ef431b4f59ed/lzvle3-yqy6jbp-qe1lwvm-front-large.jpg",
-      "price": 25.99,
-      "currency": "USD",
-      "description": "Funny political humor design with bold retro lettering and sparkles. Perfect for everyday wear and humor lovers.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "Tank Tops",
-      "product_name": "Women's Muscle Tank",
-      "product_types": [
-        "Tank Tops"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "Tank Tops": "https://assets.viralstyle.com/campaigns/3083516f-51f3-e3b4-6106-ef431b4f59ed/lzvle3-yqy6jbp-qe1lwvm-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
       ],
       "sort_at": "2026-12-14"
     },
@@ -15260,33 +15306,6 @@
         "Sweatshirts": "https://assets.viralstyle.com/campaigns/2e405eaa-4d02-0dc4-dddf-358fa71218d9/GkAAle-58emGQD-LKlLYlK-front-large.jpg",
         "Long Sleeve": "https://assets.viralstyle.com/campaigns/2e405eaa-4d02-0dc4-dddf-358fa71218d9/GkAAle-BaZz8QK-3WOrkO7-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/2e405eaa-4d02-0dc4-dddf-358fa71218d9/GkAAle-OK3MRWJ-BaZzlZE-front-large.jpg"
-      },
-      "categories": [
-        "Funny & Quotes"
-      ],
-      "sort_at": "2026-12-14"
-    },
-    {
-      "id": "blue-was-never-my-color-funny-meme",
-      "alt_id": "0YlkKY",
-      "title": "Blue Was Never My Color Funny Meme",
-      "url": "https://viralstyle.com/nicolasanna/blue-was-never-my-color-funny-meme",
-      "image": "https://assets.viralstyle.com/campaigns/b2a8d8dd-52f9-7df4-e5fc-8cbe844e9324/d8npvx-2m9rgyz-9m1nz3n-front-large.jpg",
-      "price": 25.0,
-      "currency": "USD",
-      "description": "Bold black and white meme design featuring two men and a funny quote. Perfect for humor lovers and meme fans.",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-15",
-      "product_type": "T-Shirts",
-      "product_name": "Unisex Cotton Tee",
-      "product_types": [
-        "T-Shirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-15",
-      "images": {
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/b2a8d8dd-52f9-7df4-e5fc-8cbe844e9324/d8npvx-2m9rgyz-9m1nz3n-front-large.jpg"
       },
       "categories": [
         "Funny & Quotes"
