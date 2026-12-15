@@ -110,3 +110,5 @@ appear here automatically on the next hourly sync, subject to final rules.
 **Fast sync:** Pinterest pins are merged every hour; API verification is
 diffed against a cache, rechecking catalog buy links daily in stalest-first
 240/hour batches (8-way bounded parallel), then new candidates.
+
+Background photo: "T-Shirts on a Rack" by Ali Babajahdi on Pexels (free license), optimized locally as `assets/background.jpg` / `assets/background-mobile.jpg`.

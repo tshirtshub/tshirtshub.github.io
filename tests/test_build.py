@@ -82,7 +82,7 @@ class RenderTest(unittest.TestCase):
     def test_css_mobile_nav_and_card_consistency_hooks(self):
         for needle in ("@media(max-width:640px)", ".nav nav{order:3",
                        "text-overflow:ellipsis", ".card .buy{margin-top:auto",
-                       ".pagination[hidden]{display:none}", "prefers-reduced-motion", "tee-drift", ".dd-menu", "border:1px solid var(--line);border-radius:999px"):
+                       ".pagination[hidden]{display:none}", "prefers-reduced-motion", "background.jpg", ".dd-menu", "border:1px solid var(--line);border-radius:999px"):
             self.assertIn(needle, build.CSS)
 
     def test_js_splash_trap_and_filters_no_search(self):
