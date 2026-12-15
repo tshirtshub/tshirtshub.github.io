@@ -138,8 +138,39 @@ def product_slug_from_url(url):
     m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)", url or "")
     return m.group(1) if m else ""
 
+# --- Content filter (2026-12-15) ------------------------------------------
+# Only inoffensive products: no profanity, insults, hate/violence, sexual
+# content, alcohol/weed, religion/occult symbols, or divisive/questionable
+# themes. Checked on title+description in sync, build and validate.
+CONTENT_BLOCKED = {
+    # profanity
+    "fuck", "fucking", "fck", "f*ck", "f*cking", "shit", "bitch", "ass",
+    "asshole", "damn", "crap", "bastard", "whore", "slut", "dick", "pussy",
+    "cock", "piss",
+    # insults
+    "stupid", "idiot", "moron", "dumb", "ugly", "loser", "shut up", "fat",
+    # hate / violence / divisive
+    "hate", "nazi", "klan", "racist", "fascist", "antifascist",
+    "anti-fascist", "kill", "murder", "corpse", "cannibal", "war crimes",
+    "abort", "abortion", "trump", "zionism", "zionist", "palestine",
+    "anne frank", "abolish ice",
+    # sexual
+    "sex", "sexy", "porn", "nude", "naked", "boob", "boobs", "horny",
+    "erotic", "lick it",
+    # religion / occult / holiday symbols
+    "christmas", "santa", "halloween", "witch", "demon", "easter",
+    "heaven", "hell",
+}
+def content_blocked(product):
+    text = f"{product.get('title','')} {product.get('description','')}".lower()
+    text = text.replace("santa fe", "")  # place name, not Santa Claus
+    return any(re.search(rf"(?<![a-z0-9]){re.escape(t)}(?![a-z0-9])", text)
+               for t in CONTENT_BLOCKED)
+
 def quality_reason(product, exclusions):
     """Return '' if clean/sellable, else the removal reason."""
+    if content_blocked(product):
+        return "content-filter"
     if is_excluded(product, exclusions):
         return "excluded"
     if product_slug_from_url(product.get("url", "")) in set(exclusions.get("excluded_slugs", [])):

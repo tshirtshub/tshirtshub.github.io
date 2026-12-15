@@ -107,3 +107,14 @@ plus campaigns never pinned/recorded publicly, which are not publicly
 discoverable; adding campaigns to a public ViralStyle collection (or
 exporting dashboard URLs into `data/known-campaigns.json`) makes them appear
 here automatically on the next hourly sync, subject to the clean rules.
+
+**Content filter:** only inoffensive products are kept — profanity, insults,
+hate/violence, sexual content, alcohol/weed, religion/occult/holiday
+symbols (incl. Christmas/Santa/Halloween), and divisive/questionable themes
+are removed in sync, build and validate (64 removed 2026-12-15).
+
+**Fast sync:** discovery (collection + Pinterest + marketplace) is diffed
+against a 7-day verification cache; each hour only new/unknown candidates
+plus the stalest catalog slice (120) are rechecked, 8-way bounded parallel.
+Measured 49–59s per full sync locally (was ~8 min sequential). Ended/problem
+products drop on their recheck; full catalog rechecks over ~4 hourly runs.

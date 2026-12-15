@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Gently sync public ViralStyle storefront products into data/products.json.
+"""Fast incremental sync: discovery diff + verification cache +
+bounded parallel checks (only new/changed/stale candidates each hour).
+Gently sync public ViralStyle storefront products into data/products.json.
 
 Runs every hour from GitHub Actions. Resumable/incremental: each run
 re-checks page 1 (newest products) and continues backfill from
@@ -8,6 +10,7 @@ advances the cursor past unfetched pages. Pruning requires two complete
 catalog cycles where a synced product was absent. Stdlib only.
 """
 import argparse, gzip, html, http.cookiejar, json, re, sys, time, urllib.error, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -251,7 +254,7 @@ def merge_products(existing, found, exclusions, today):
             by_url.pop(old_url, None); old["url"] = prod["url"]; by_url[prod["url"]] = old
         if old:
             changed = False
-            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_name"):
+            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_name", "last_verified"):
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
                     old[key] = prod[key]; changed = True
             if not prod.get("image") and old.get("image") and not normalize_image(old["image"]):
@@ -475,9 +478,32 @@ def main():
     excluded_slugs = set(exclusions.get("excluded_slugs", []))
     candidates = [c for c in candidates if not (c[0] == "slug" and c[1] in excluded_slugs)]
     candidates = missing_type_slugs + [c for c in candidates if c not in set(missing_type_slugs)]
-    batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 60)))
-    cursor = 0 if missing_type_slugs else (int(state.get("known_cursor", 0)) % len(candidates) if candidates else 0)
-    batch = [candidates[(cursor + i) % len(candidates)] for i in range(min(batch_size, len(candidates)))] if candidates else []
+    # Fast incremental verification: cache every candidate result for
+    # verify_cache_days; each hour verify only (a) new/unknown candidates,
+    # then (b) the stalest catalog products, in bounded parallel. Ended /
+    # problem products are dropped as soon as their recheck comes due
+    # (full catalog rechecked over ~4 hourly runs at batch=120).
+    batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 120)))
+    cache_days = float(cfg["sync"].get("verify_cache_days", 7))
+    now_ts = time.time()
+    cache = {k: v for k, v in (state.get("candidate_cache") or {}).items()
+             if now_ts - float(v.get("ts", 0)) < 30 * 86400}
+    catalog_slugs = {product_slug_from_url(p.get("url", "")) for p in products}
+    catalog_alt = {p.get("alt_id") for p in products if p.get("alt_id")}
+    def cand_key(c): return f"{c[0]}:{c[1]}"
+    def cache_fresh(c):
+        v = cache.get(cand_key(c))
+        return bool(v and now_ts - float(v.get("ts", 0)) < cache_days * 86400)
+    def in_catalog(c):
+        return c[1] in catalog_slugs if c[0] == "slug" else c[1] in catalog_alt
+    new_cands = [c for c in candidates if not in_catalog(c) and not cache_fresh(c)]
+    stale_cands = [c for c in candidates if in_catalog(c) and not cache_fresh(c)]
+    # Stalest first: oldest cache timestamp (uncached = 0) first.
+    stale_cands.sort(key=lambda c: float((cache.get(cand_key(c)) or {}).get("ts", 0)))
+    batch = (missing_type_slugs + new_cands + stale_cands)[:batch_size]
+    batch = list(dict.fromkeys(batch))
+    print(f"verify plan: candidates={len(candidates)} new={len(new_cands)} stale={len(stale_cands)} "
+          f"cached_fresh={len(candidates)-len(new_cands)-len(stale_cands)} batch={len(batch)}")
     if batch and not token:
         try: token = public_token(cfg)
         except Exception as e: print(f"public token failed ({e}); known verification skipped")
@@ -490,39 +516,57 @@ def main():
             (kind == "id" and p.get("alt_id") == value))]
         removed_ended += len(products) - len(kept)
         products = kept
-    for kind, value in batch:
-        if not token: break
-        checked += 1
+    def verify_one(kind, value):
+        """Returns (status, product_or_None); status: ok/rejected/ended/ratelimit/error."""
+        if kind == "id" and value in set(exclusions.get("campaign_ids", [])):
+            return ("excluded", None)
         try:
             slug = value
             if kind == "id":
-                if value in set(exclusions.get("campaign_ids", [])):
-                    rejected_known += 1; totals["excluded"] += 1; continue
                 slug = slug_from_campaign_html(fetch(f"https://viralstyle.com/c/{value}?_escaped_fragment_=", cfg))
                 if not slug:
-                    rejected_known += 1; drop_existing(kind, value); continue
-                time.sleep(delay)
+                    return ("ended", None)
             payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
             prod = parse_campaign_api(payload)
-            if not prod:
-                rejected_known += 1; drop_existing(kind, value); continue
-            if quality_reason(prod, exclusions):
-                rejected_known += 1; drop_existing(kind, value); continue
-            discovered += 1; verified_known += 1
-            products, stats, seen = merge_products(products, [prod], exclusions, today)
-            for k in totals: totals[k] += stats[k]
+            if not prod or quality_reason(prod, exclusions):
+                return ("ended", None)
+            return ("ok", prod)
         except urllib.error.HTTPError as e:
-            rejected_known += 1
             if e.code in (404, 410):
-                drop_existing(kind, value)
+                return ("ended", None)
             if e.code in (403, 429):
-                print(f"known verification stopped on HTTP {e.code}; cursor preserved at checked={checked}")
-                break
+                return ("ratelimit", None)
+            return ("error", None)
         except Exception:
-            rejected_known += 1
-        time.sleep(delay)
-    if candidates and checked:
-        state["known_cursor"] = (cursor + checked) % len(candidates)
+            return ("error", None)
+    if batch and token:
+        workers = max(1, min(16, int(cfg["sync"].get("parallel_workers", 8))))
+        t0 = time.time()
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {pool.submit(verify_one, k, v): (k, v) for k, v in batch}
+            for fut in as_completed(futures):
+                kind, value = futures[fut]
+                status, prod = fut.result()
+                checked += 1
+                if status == "ok":
+                    cache[cand_key((kind, value))] = {"ts": now_ts, "status": "ok"}
+                    discovered += 1; verified_known += 1
+                    prod["last_verified"] = today
+                    products, stats, seen = merge_products(products, [prod], exclusions, today)
+                    for k in totals: totals[k] += stats[k]
+                elif status in ("ended", "excluded"):
+                    cache[cand_key((kind, value))] = {"ts": now_ts, "status": status}
+                    rejected_known += 1
+                    if status == "excluded": totals["excluded"] += 1
+                    drop_existing(kind, value)
+                elif status == "ratelimit":
+                    print("known verification hit HTTP 403/429; remaining results kept, cache not poisoned")
+                    rejected_known += 1
+                else:
+                    rejected_known += 1  # transient: no cache, retry next hour
+        print(f"verify done: checked={checked} workers={workers} elapsed={time.time()-t0:.1f}s")
+    state["candidate_cache"] = cache
+    state["known_cursor"] = 0
     products, final_removed = clean_products(products, exclusions)
     if final_removed:
         from collections import Counter

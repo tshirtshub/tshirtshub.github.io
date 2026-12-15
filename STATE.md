@@ -223,3 +223,15 @@ sync exactly every 24 hours.
 - Remaining gap to 822: ended/excluded/duplicate/generic/no-image plus
   never-pinned/recorded campaigns are not publicly discoverable. Close it
   via public collection with all campaigns or dashboard URL export.
+
+## Content filter + fast sync — 2026-12-15
+- Content filter (store_common CONTENT_BLOCKED, title+description):
+  profanity/insults/hate/violence/sexual/alcohol/weed/religion-occult-
+  holiday symbols/divisive-questionable. Removed 64 from 495.
+- Fast sync: 7-day candidate verification cache in sync-state, diff
+  discovery, new-first + stalest slice 120/hour, 8 parallel workers,
+  ratelimit-safe (no cache poisoning). Two measured runs: 59s and 49s
+  total incl. Pinterest/collection/marketplace discovery; verify step
+  32s/22s for 120 checks. Catalog after: 431 clean (T-Shirts 406,
+  Hoodies 16, Long Sleeve 6, Sweatshirts 2, Tank Tops 1; mugs filtered).
+- 39 tests pass, build/validate OK.

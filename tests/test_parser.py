@@ -3,7 +3,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import sync
 from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
-from store_common import categorize, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
+from store_common import categorize, content_blocked, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
 
@@ -210,7 +210,7 @@ class CleanCatalogTest(unittest.TestCase):
         return {"title": title, "url": f"https://viralstyle.com/nicolasanna/{slug}",
                 "image": image, "price": price, "product_type": typ, "description": ""}
     def test_clean_removes_generic_no_image_and_duplicates(self):
-        from store_common import clean_products
+        from store_common import clean_products, content_blocked
         products = [
             self._p("Shirt", "shirt"),
             self._p("Are You Okay Funny", "are-you-okay", image=""),
@@ -229,3 +229,18 @@ class CleanCatalogTest(unittest.TestCase):
             {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},
             {"creator_slug": "other", "uri": "/other/tee", "campaign_slug": "tee"}]}}
         self.assertEqual(sync.parse_marketplace_hits(payload), [("slug", "habibi-tee")])
+
+
+class ContentFilterTest(unittest.TestCase):
+    def test_blocks_offensive(self):
+        for title in ["FUCK TRUMP", "Stupid People", "I HATE YOU", "Sexy Man",
+                      "Santa Christmas Tee", "Witch Halloween", "Abolish Ice",
+                      "Dear Eyelashes"]:
+            desc = "do your fucking thing" if title == "Dear Eyelashes" else ""
+            self.assertTrue(content_blocked({"title": title, "description": desc,
+                                             "url": "https://viralstyle.com/nicolasanna/x"}), title)
+    def test_allows_clean(self):
+        for title in ["Blue Sky Santa Fe Retro", "Cancer Fighter Pink Ribbon",
+                      "Fight AIDS Not People", "Crazy Bestie Quote"]:
+            self.assertFalse(content_blocked({"title": title, "description": "",
+                                              "url": "https://viralstyle.com/nicolasanna/x"}), title)
