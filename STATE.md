@@ -247,3 +247,23 @@ sync exactly every 24 hours.
 - Full re-verification: 538 products. Gap to 822 dashboard campaigns is
   undiscovered (never pinned/recorded publicly; no public seller endpoint)
   plus religion/LGBTQ/copyright exclusions. Caps: none discovered.
+
+## Final rules + Pinterest-primary — 2026-12-15
+- Mohamed clarified: no-image and duplicates OUT; everything else with a
+  real image IN (old/ended/generic/offensive/political/alcohol/weed);
+  exclude only religion, LGBTQ/mithliya and copyright-removed IDs.
+- Pinterest is primary: 860 pins -> 625 pin products (pin image/title,
+  Buy -> exact ViralStyle destination), merged/enriched by campaign API,
+  collection, known campaigns and marketplace. Pin product remains if API
+  returns no data. Pinterest loading-GIF images are rejected as no-image.
+- Blank-image visual audit excluded slugs shirt, canadas-already-great,
+  fluorine-uranium-carbon-potassium-titani (blank) and my-shirt (LGBTQ
+  image under generic title).
+- Duplicate-design dedupe (core-token/fuzzy, type-overlap aware; generic
+  titles with different designs kept). Type filter only advertises types
+  with matching mockup image; per-type images search all API colours.
+- Full sync: checked 1,089 candidates; final catalog 504 (available-as
+  T-Shirts 487, Hoodies 193, Long Sleeve 149, Sweatshirts 94, Other 22,
+  Tank Tops 3, Mugs 1, Caps & Hats 0 discovered). 40 tests pass;
+  build/validate OK. Gap to 822 = exclusions/no-image/duplicates plus
+  never-pinned/recorded campaigns (no public seller endpoint).

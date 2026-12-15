@@ -44,7 +44,7 @@ def normalize_image(src):
     src = html.unescape(str(src or "")).strip()
     if src.startswith("//"):
         src = "https:" + src
-    if src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower() or "icon-thumbnails" in src.lower() or "shirt_render" in src.lower():
+    if src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower() or "icon-thumbnails" in src.lower() or "shirt_render" in src.lower() or ("pinimg.com" in src.lower() and src.lower().split("?")[0].endswith(".gif")):
         return ""
     return src
 
@@ -215,11 +215,14 @@ def parse_campaign_api(payload):
     for item in products:
         typ=product_type_from_name(item.get("name",""), item.get("product_group",""))
         if not typ or typ in images: continue
-        item_colors=item.get("colors") or []
-        item_color=next((c for c in item_colors if c.get("is_default")), item_colors[0] if item_colors else {})
         item_side=str(item.get("default_side") or "FRONT").lower()
-        item_image=item_color.get(item_side+"_url") or item_color.get("front_url") or item_color.get("back_url") or ""
-        if normalize_image(item_image): images[typ]=normalize_image(item_image)
+        item_colors=sorted(item.get("colors") or [], key=lambda c: not c.get("is_default"))
+        for item_color in item_colors:
+            item_image=item_color.get(item_side+"_url") or item_color.get("front_url") or item_color.get("back_url") or ""
+            if normalize_image(item_image):
+                images[typ]=normalize_image(item_image);break
+    if not normalize_image(image) and images:
+        image=next(iter(images.values()))
     alt=normalize_url(d.get("alternate_url",""))
     return {"id":campaign_id(url),"alt_id":campaign_id(alt) if alt else "","title":clean(d.get("name","")),
             "product_type":product_type_from_name(product.get("name",""), product.get("product_group","")) or "Other Products",
@@ -264,9 +267,19 @@ def merge_products(existing, found, exclusions, today):
             by_url.pop(old_url, None); old["url"] = prod["url"]; by_url[prod["url"]] = old
         if old:
             changed = False
-            for key in ("title", "image", "price", "description", "currency", "alt_id", "source", "product_type", "product_types", "product_name", "images", "status", "last_verified"):
+            # Pinterest is the primary discovery/image source, but richer
+            # ViralStyle API data wins where it already exists. Pin data
+            # only fills gaps on an existing product.
+            keys=("title", "image", "description") if prod.get("source")=="pinterest-board" else (
+                "title", "image", "price", "description", "currency", "alt_id", "source",
+                "product_type", "product_types", "product_name", "images", "status", "last_verified")
+            for key in keys:
                 if prod.get(key) not in (None, "") and prod[key] != old.get(key):
+                    if prod.get("source")=="pinterest-board" and old.get(key) not in (None, ""):
+                        continue
                     old[key] = prod[key]; changed = True
+            if prod.get("source")=="pinterest-board" and not old.get("images") and old.get("image"):
+                old["images"]={old.get("product_type") or "Other Products":old["image"]}
             old["last_seen"] = today
             updated += int(changed)
         else:
@@ -334,6 +347,41 @@ def parse_pinterest_pins(pins):
             seen.add(url); out.append(("slug", m.group(1)))
     return out
 
+def parse_pinterest_products(pins):
+    """Products from every board pin: pin image/title + ViralStyle destination.
+
+    This is the primary catalog route. API verification later enriches
+    price/type/status; a pin with a real image is listable even if the
+    campaign API no longer returns data.
+    """
+    out, seen = [], set()
+    for pin in pins or []:
+        if not isinstance(pin, dict):
+            continue
+        url = normalize_url(html.unescape(str(pin.get("link") or "")).split("?")[0])
+        if not url or url in seen:
+            continue
+        images = pin.get("images") or {}
+        image = ""
+        for key in ("orig", "736x", "564x", "474x", "236x"):
+            value = images.get(key) or {}
+            image = normalize_image(value.get("url", "") if isinstance(value, dict) else value)
+            if image:
+                break
+        if not image:
+            continue
+        title = clean(pin.get("title") or pin.get("grid_title") or pin.get("description") or humanize_slug(url))
+        if not title:
+            continue
+        seen.add(url)
+        out.append({"id": campaign_id(url), "alt_id": campaign_id(url) if "/c/" in url else "",
+                    "title": title, "url": url, "image": image,
+                    "images": {"Other Products": image}, "price": None,
+                    "currency": "USD", "description": clean(pin.get("description") or ""),
+                    "product_type": "Other Products", "product_types": ["Other Products"],
+                    "product_name": "", "status": "ONLINE", "source": "pinterest-board"})
+    return out
+
 def parse_marketplace_hits(payload):
     """nicolasanna campaign slugs from a public marketplace API page."""
     out=[]
@@ -360,7 +408,7 @@ def discover_marketplace_candidates(cfg, token, state, delay):
     state["marketplace_pages_last_run"] = pages
     return found
 
-def discover_pinterest_candidates(cfg, delay):
+def discover_pinterest_pins(cfg, delay):
     """Page the public board feed (gated=false exposes destination links).
 
     The 951-pin board is the discovery index for campaigns that are not in
@@ -394,16 +442,12 @@ def discover_pinterest_candidates(cfg, delay):
         if not data or bookmark == "-end-":
             break
         time.sleep(delay)
+    return pins
+
+def discover_pinterest_candidates(cfg, delay):
+    pins=discover_pinterest_pins(cfg, delay)
     return parse_pinterest_pins(pins), len(pins)
 
-
-def placeholder_product(slug, alt_id=""):
-    """Ended/unavailable campaign with no API data: designed placeholder card."""
-    return {"id": slug, "alt_id": alt_id, "title": slug.replace("-", " ").title(),
-            "url": f"https://viralstyle.com/nicolasanna/{slug}", "image": "",
-            "price": None, "currency": "USD", "description": "",
-            "product_type": "Other Products", "product_types": ["Other Products"],
-            "product_name": "", "status": "ENDED", "source": "viralstyle-known"}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -421,7 +465,7 @@ def main():
     products, pre_removed = clean_products(products, exclusions)
     if pre_removed:
         from collections import Counter
-        print(f"clean catalog: removed {len(pre_removed)} problem/duplicate products {dict(Counter(r for _, r in pre_removed))}")
+        print(f"clean catalog: removed {len(pre_removed)} final-rule products {dict(Counter(r for _, r in pre_removed))}")
     today = datetime.now(timezone.utc).date().isoformat()
     delay = float(cfg["sync"].get("request_delay_seconds", 1.5))
     totals = {"added": 0, "updated": 0, "excluded": 0}
@@ -429,6 +473,25 @@ def main():
     seen_cycle = set(state.get("seen_in_cycle", []))
     fetched = 0
     cycle_complete = False
+    pin_candidates = []
+    # 0) Pinterest primary route: every pin with a real image becomes a
+    # product pointing at its ViralStyle destination; API data enriches it.
+    try:
+        pins = discover_pinterest_pins(cfg, delay)
+        pin_products = parse_pinterest_products(pins)
+        pin_candidates = parse_pinterest_pins(pins)
+        print(f"pinterest board: {len(pins)} pins, {len(pin_products)} pin products, "
+              f"{len(pin_candidates)} unique ViralStyle destinations")
+        state["pinterest_pins_last_run"] = len(pins)
+        state["pinterest_candidates_last_run"] = len(pin_candidates)
+        if pin_products:
+            fetched += 1
+            discovered += len(pin_products)
+            products, stats, seen = merge_products(products, pin_products, exclusions, today)
+            seen_cycle |= seen
+            for k in totals: totals[k] += stats[k]
+    except Exception as e:
+        print(f"pinterest discovery failed ({e}); using known candidates only")
     token = ""
     # 1) Public collection API: exact titles/prices/images for the collection.
     try:
@@ -475,15 +538,8 @@ def main():
         m = re.search(r"/nicolasanna/([A-Za-z0-9-]+)$", p.get("url", ""))
         if m and not p.get("product_type"):
             missing_type_slugs.append(("slug", m.group(1)))
-    try:
-        pin_candidates, pin_count = discover_pinterest_candidates(cfg, delay)
-        print(f"pinterest board: {pin_count} pins, {len(pin_candidates)} unique ViralStyle destinations")
-        seen_candidates = set(candidates)
+    if pin_candidates:
         candidates = pin_candidates + [c for c in candidates if c not in set(pin_candidates)]
-        state["pinterest_pins_last_run"] = pin_count
-        state["pinterest_candidates_last_run"] = len(pin_candidates)
-    except Exception as e:
-        print(f"pinterest discovery failed ({e}); using known candidates only")
     if token:
         try:
             market_candidates = discover_marketplace_candidates(cfg, token, state, delay)
@@ -502,9 +558,9 @@ def main():
     batch_size = max(0, args.known_batch if args.known_batch is not None else int(cfg["sync"].get("known_batch_per_run", 120)))
     cache_days = float(cfg["sync"].get("verify_cache_days", 7))
     now_ts = time.time()
-    if state.get("rules_version") != 3:
+    if state.get("rules_version") != 4:
         state["candidate_cache"] = {}
-        state["rules_version"] = 3
+        state["rules_version"] = 4
     cache = {k: v for k, v in (state.get("candidate_cache") or {}).items()
              if now_ts - float(v.get("ts", 0)) < 30 * 86400}
     catalog_slugs = {product_slug_from_url(p.get("url", "")) for p in products}
@@ -548,16 +604,14 @@ def main():
             payload = fetch_json(f"{API_BASE}/public/clients/nicolasanna/campaigns/{slug}", cfg, token)
             prod = parse_campaign_api(payload)
             if not prod:
-                prod = placeholder_product(slug, value if kind == "id" else "")
-            if quality_reason(prod, exclusions):
+                return ("ended", None)  # pin product, if any, stays listed
+            reason = quality_reason(prod, exclusions)
+            if reason and reason != "no-real-image":
                 return ("excluded", None)
             return ("ok", prod)
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
-                if slug:
-                    prod = placeholder_product(slug, value if kind == "id" else "")
-                    return ("excluded", None) if quality_reason(prod, exclusions) else ("ok", prod)
-                return ("ended", None)
+                return ("ended", None)  # no placeholder; pin image may remain
             if e.code in (403, 429):
                 return ("ratelimit", None)
             return ("error", None)

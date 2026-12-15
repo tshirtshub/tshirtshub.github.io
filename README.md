@@ -16,31 +16,28 @@ commit catalog → deploy GitHub Pages. GitHub may delay scheduled runs.
 ViralStyle does not expose a public "all campaigns by seller" list, so sync
 combines every legitimate public source available:
 
-1. **Collection API** (`api.customers.viralstyle.com`, public token): exact
-   title, USD price, image and campaign URL for the public collection
-   `Unique-T-Shirt-Designs-Collection` (a subset of the ~800 campaigns).
-2. **Known-campaign verification**: `data/known-campaigns.json` holds campaign
-   IDs/slugs from Mohamed's own records and Pinterest discovery. Each run
-   verifies a rotating batch; a candidate is added only if the public campaign
-   API confirms it is `ONLINE`, owned by `nicolasanna`, and not
-   copyright-violating. Exclusions (`data/exclusions.json`) are always enforced.
-3. **Pinterest board destinations** (public board feed) and a rotating
-   **marketplace scan** (newest + one rotating page; the marketplace API has
-   no working seller filter) feed new candidates into verification.
+1. **Pinterest board (primary route)**: every pin on the public T-shirts Hub
+   board with a real pin image becomes a product using the pin image/title;
+   clicking Buy opens that pin's exact ViralStyle destination.
+2. **ViralStyle campaign API** enriches pin/known products with exact title,
+   USD price, status, product types and per-type mockup images. Richer API
+   data wins; pin data fills gaps, so a pin product stays listed even if the
+   campaign API no longer returns it.
+3. **Collection API + known campaigns + marketplace scan** add candidates
+   beyond the board. Exclusions (`data/exclusions.json`) always apply.
 4. Prerendered storefront HTML remains as fallback if the API fails.
 
-**Clean-catalog rules (enforced every sync, build and validate):** only
-products with a real mockup image, proper non-generic title, USD price,
-known product type and working `nicolasanna` buy link are kept. Generic
-titles ("Shirt", "Limited edition", "Nice shirt"…), no-image/placeholder,
-blank-mockup, ended/FAILED, duplicate same design/title, and excluded
-religion/alcohol/weed/copyright campaigns are removed automatically and
-never reintroduced. Verified-ended campaigns are dropped when their
-rotating check returns not-ONLINE/404.
+**Final catalog rules (enforced every sync, build and validate):** include
+everything with a real image — old/ended/FAILED, generic titles, offensive,
+political, alcohol and weed designs included. Exclude only religion-related,
+LGBTQ/mithliya, copyright-removed IDs, products without a real image
+(including blank mockups and Pinterest loading-GIF placeholders), and
+duplicate designs. No placeholder cards are rendered. A product type is
+only filterable when that type's own mockup image exists, so Hoodies, Mugs
+and Caps filters show only that type with its matching image.
 
 Fetch failure never wipes the catalog. Foreign-currency prices are never
-stored as USD. On 2026-12-14 this raised the catalog from 77 to 184 verified
-products; expansion toward all campaigns continues via Pinterest discovery.
+stored as USD.
 
 ## Site
 
@@ -55,9 +52,8 @@ products; expansion toward all campaigns continues via Pinterest discovery.
   filters**, clear "Showing X of N — page P of T" count, pagination by
   default, **Load more** while filtering. There is no site search.
 - Product-type categories (T-Shirts, Hoodies, Mugs, Caps & Hats, etc.) come
-  from each campaign's default ViralStyle product in the public API — never
-  guessed from the design title; unknown-type products are held out of the
-  clean catalog until typed.
+  from ViralStyle API products — never guessed from the design title.
+  Pinterest-only products stay in Other Products until API data types them.
   Topic categories mirror ViralStyle marketplace groupings plus Funny & Quotes.
 - Strict grid: fixed card/image aspect ratios, single-line category labels,
   aligned titles/prices/buttons, two-row mobile header with all links visible,
@@ -97,24 +93,18 @@ Google Search Console.
 
 ## Catalog coverage
 
-495 clean verified products (2026-12-15; T-Shirts 467, Hoodies 17, Long
-Sleeve 6, Sweatshirts 2, Mugs 2, Tank Tops 1), discovered hourly from the
-public ViralStyle collection API, Pinterest board destinations, marketplace
-scan, and recorded campaign links; every product is verified as an ONLINE
-`nicolasanna` campaign before publishing. The seller dashboard total (822)
-includes ended, excluded, duplicate, generic-title and no-image campaigns
-plus campaigns never pinned/recorded publicly, which are not publicly
-discoverable; adding campaigns to a public ViralStyle collection (or
-exporting dashboard URLs into `data/known-campaigns.json`) makes them appear
-here automatically on the next hourly sync, subject to the clean rules.
+504 products (2026-12-15 final rules; available-as counts with matching
+mockups: T-Shirts 487, Hoodies 193, Long Sleeve 149, Sweatshirts 94,
+Other Products 22, Tank Tops 3, Mugs 1, Caps & Hats 0 discovered).
+Discovery: 860 Pinterest pins → 625 pin products/destinations, merged with
+ViralStyle API, collection, known campaigns and marketplace scan; full
+verification checked 1,089 candidates. The seller dashboard total (822)
+includes religion/LGBTQ/copyright exclusions, no-image and duplicate
+campaigns, plus campaigns never pinned/recorded publicly, which are not
+publicly discoverable; adding campaigns to a public ViralStyle collection
+(or exporting dashboard URLs into `data/known-campaigns.json`) makes them
+appear here automatically on the next hourly sync, subject to final rules.
 
-**Content filter:** only inoffensive products are kept — profanity, insults,
-hate/violence, sexual content, alcohol/weed, religion/occult/holiday
-symbols (incl. Christmas/Santa/Halloween), and divisive/questionable themes
-are removed in sync, build and validate (64 removed 2026-12-15).
-
-**Fast sync:** discovery (collection + Pinterest + marketplace) is diffed
-against a 7-day verification cache; each hour only new/unknown candidates
-plus the stalest catalog slice (120) are rechecked, 8-way bounded parallel.
-Measured 49–59s per full sync locally (was ~8 min sequential). Ended/problem
-products drop on their recheck; full catalog rechecks over ~4 hourly runs.
+**Fast sync:** Pinterest pins are merged every hour; API verification is
+diffed against a 7-day cache, rechecking only new/unknown candidates plus
+the stalest catalog slice (120/hour), 8-way bounded parallel.

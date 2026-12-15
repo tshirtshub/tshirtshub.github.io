@@ -2,7 +2,7 @@ import sys, unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import sync
-from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_storefront_page, prune_absent, slug_from_campaign_html
+from sync import merge_products, normalize_image, normalize_url, parse_campaign_api, parse_collection_api, parse_pagination, parse_pinterest_pins, parse_pinterest_products, parse_storefront_page, prune_absent, slug_from_campaign_html
 from store_common import categorize, content_blocked, is_excluded, load_json, product_slug, product_type, product_type_from_name, slugify
 
 EXCLUSIONS = load_json("data/exclusions.json", {})
@@ -210,7 +210,7 @@ class CleanCatalogTest(unittest.TestCase):
     def _p(self, title, slug, price=21.99, image="https://assets.viralstyle.com/x-front.jpg", typ="T-Shirts"):
         return {"title": title, "url": f"https://viralstyle.com/nicolasanna/{slug}",
                 "image": image, "price": price, "product_type": typ, "description": ""}
-    def test_clean_removes_generic_no_image_and_duplicates(self):
+    def test_final_rules_no_image_duplicates_religion_lgbtq_only(self):
         from store_common import clean_products, content_blocked
         products = [
             self._p("Shirt", "shirt"),
@@ -218,12 +218,28 @@ class CleanCatalogTest(unittest.TestCase):
             self._p("Tuck Frump Political Humor", "tuck-frump-political-humor"),
             self._p("TUCK FRUMP", "tuck-frump", price=25.99),
             self._p("Limited edition", "limited-edition"),
-            self._p("I like dogs", "i-like-dogs"),
+            self._p("Limited edition", "limited-edition-2"),
+            self._p("Jesus Saves", "jesus-saves"),
+            self._p("Gay Pride", "gay-pride"),
+            self._p("FUCK TRUMP Beer Weed", "fuck-trump-beer-weed"),
             self._p("Good Design Quote", "good-design"),
         ]
-        kept, removed = clean_products(products, {"excluded_slugs": ["i-like-dogs"]})
-        self.assertEqual(len(kept), 6)  # generic/no-image/duplicate/political kept
-        self.assertEqual(len(removed), 1)
+        kept, removed = clean_products(products, {})
+        self.assertEqual([p["title"] for p in kept],
+                         ["Shirt", "Tuck Frump Political Humor", "Limited edition",
+                          "Limited edition", "FUCK TRUMP Beer Weed", "Good Design Quote"])
+        self.assertEqual(sorted(r for _, r in removed),
+                         ["duplicate-design", "no-real-image", "religion-or-lgbtq", "religion-or-lgbtq"])
+    def test_pinterest_products_primary_route(self):
+        pins=[{"link":"https://viralstyle.com/c/54VEeD?utm_source=Pinterest",
+               "title":"Habibi Tee","description":"desc",
+               "images":{"736x":{"url":"https://i.pinimg.com/736x/a.jpg"}}},
+              {"link":"https://viralstyle.com/nicolasanna/no-image","title":"No Image","images":{}}]
+        rows=parse_pinterest_products(pins)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["url"],"https://viralstyle.com/c/54VEeD")
+        self.assertEqual(rows[0]["image"],"https://i.pinimg.com/736x/a.jpg")
+        self.assertEqual(rows[0]["source"],"pinterest-board")
     def test_marketplace_hits_only_nicolasanna(self):
         payload = {"data": {"hits": [
             {"creator_slug": "nicolasanna", "uri": "/nicolasanna/habibi-tee", "campaign_slug": "habibi-tee"},

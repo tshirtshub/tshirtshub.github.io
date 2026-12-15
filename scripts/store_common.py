@@ -107,11 +107,38 @@ def product_type(product):
     value = str((product or {}).get("product_type") or "").strip()
     return value if value in PRODUCT_TYPE_ORDER else "Other Products"
 
+def real_image_url(url):
+    url=str(url or "").strip()
+    low=url.lower()
+    return url if url.startswith("https://") and not any(x in low for x in (
+        "shirt_render","icon-thumbnails","placeholder","blank")) and not ("pinimg.com" in low and low.split("?")[0].endswith(".gif")) else ""
+
+def product_image(product):
+    """Main real image, falling back to a real per-type mockup."""
+    image=real_image_url((product or {}).get("image"))
+    if image: return image
+    for value in ((product or {}).get("images") or {}).values():
+        image=real_image_url(value)
+        if image: return image
+    return ""
+
 def product_types(product):
-    """Every API product type available on the campaign, default first."""
+    """Available types with a matching mockup, default type first.
+
+    A type is only advertised/filterable when its own mockup image exists,
+    so Hoodies/Mugs/Caps filters never show another product's image.
+    Pinterest-only products have one pin image and stay Other Products
+    until ViralStyle API data supplies the real type(s).
+    """
+    images=(product or {}).get("images") or {}
     values=[]
     for value in [product_type(product)] + list((product or {}).get("product_types") or []):
-        if value in PRODUCT_TYPE_ORDER and value not in values:
+        if value not in PRODUCT_TYPE_ORDER or value in values:
+            continue
+        if images:
+            if real_image_url(images.get(value)):
+                values.append(value)
+        elif value==product_type(product) and product_image(product):
             values.append(value)
     return values or ["Other Products"]
 
@@ -130,7 +157,7 @@ TITLE_FILLER = {
     "humour", "vintage", "retro", "sarcastic", "sarcasm", "gift", "hoodie",
     "sweatshirt", "mug", "tank", "top", "long", "sleeve", "unisex",
     "cotton", "premium", "classic", "style", "apparel", "wear", "political",
-    "statement", "couples", "his", "hers", "the",
+    "statement", "couples", "the",
     "a", "an", "and", "for", "with", "of", "to", "in", "on",
 }
 
@@ -146,10 +173,10 @@ def product_slug_from_url(url):
     m = re.search(r"viralstyle\.com/nicolasanna/([A-Za-z0-9-]+)", url or "")
     return m.group(1) if m else ""
 
-# --- Inclusion filter (2026-12-15, supersedes clean/content removal) -----
-# Include everything (ended, no-image, generic, duplicate, profanity,
-# politics, alcohol/weed) EXCEPT religion and LGBTQ themes. Copyright IDs
-# are enforced through exclusions.json.
+# --- Inclusion filter (2026-12-15 final rules) ---------------------------
+# Include everything with a real image (ended, generic, profanity,
+# politics, alcohol/weed) EXCEPT religion, LGBTQ themes, copyright IDs,
+# no-image products and duplicates.
 CONTENT_BLOCKED = {
     # religion / occult / religious holidays and symbols
     "jesus", "christ", "christian", "church", "cross", "bible", "god",
@@ -171,30 +198,93 @@ def content_blocked(product):
                for t in CONTENT_BLOCKED)
 
 def quality_reason(product, exclusions):
-    """Return '' if included, else religion/LGBTQ/copyright exclusion."""
+    """Return '' if included, else the final-rule exclusion reason."""
     if is_excluded(product, exclusions):
         return "excluded"
     if product_slug_from_url(product.get("url", "")) in set(exclusions.get("excluded_slugs", [])):
         return "excluded"
     if content_blocked(product):
         return "religion-or-lgbtq"
+    if not product_image(product):
+        return "no-real-image"
     return ""
 
 def _keep_rank(product):
+    status_rank={"ONLINE":0,"FAILED":1,"ENDED":2}.get(str(product.get("status") or "ONLINE").upper(),1)
     type_rank = PRODUCT_TYPE_ORDER.index(product_type(product)) if product_type(product) in PRODUCT_TYPE_ORDER else 99
-    return (type_rank, float(product.get("price") or 999),
-            0 if "front" in str(product.get("image", "")) else 1,
+    return (status_rank,
+            0 if "front" in str(product_image(product)) else 1,
+            -len(product_types(product)),
+            -len([v for v in (product.get("images") or {}).values() if real_image_url(v)]),
+            type_rank, float(product.get("price") or 999),
             -len(normalize_title(product.get("title", ""))))
 
 def clean_products(products, exclusions):
-    """Keep every product except religion/LGBTQ/copyright exclusions.
+    """Apply final rules and remove duplicate designs.
 
-    Ended, no-image, generic-title, duplicate and offensive/political
-    campaigns are intentionally kept per Mohamed's 2026-12-15 order.
-    Exact duplicate URLs are collapsed by merge_products, not here.
+    Kept: every product with a real image, including ended, generic-title,
+    offensive, political, alcohol and weed designs. Removed: religion,
+    LGBTQ, copyright/excluded slugs, no-real-image, exact duplicate URLs,
+    and duplicate designs (identical core tokens or >=0.8 Jaccard /
+    >=0.9 containment for meaningful titles). Generic titles such as
+    "Nice shirt" are not treated as duplicates of each other because the
+    campaigns carry different designs; blank/LGBTQ image cases are slug-
+    excluded after visual audit.
     """
-    kept, removed = [], []
-    for p in products:
+    removed, candidates = [], []
+    seen_urls=set()
+    for raw in products:
+        p=dict(raw)
+        p["image"]=product_image(p)
         reason = quality_reason(p, exclusions)
-        (removed if reason else kept).append((p, reason) if reason else p)
-    return kept, removed
+        url=str(p.get("url") or "")
+        if not reason and url in seen_urls:
+            reason="duplicate-url"
+        if reason:
+            removed.append((p, reason))
+        else:
+            seen_urls.add(url); candidates.append(p)
+    parent=list(range(len(candidates)))
+    def find(i):
+        while parent[i]!=i:
+            parent[i]=parent[parent[i]];i=parent[i]
+        return i
+    def union(i,j):
+        ri,rj=find(i),find(j)
+        if ri!=rj:parent[rj]=ri
+    def types_overlap(i,j):
+        return bool(set(product_types(candidates[i])) & set(product_types(candidates[j])))
+    token_sets=[design_tokens(p) for p in candidates]
+    meaningful=[normalize_title(p.get("title","")) not in GENERIC_TITLES and len(tokens)>=2
+                for p,tokens in zip(candidates,token_sets)]
+    by_core={}
+    for i,tokens in enumerate(token_sets):
+        if meaningful[i]:by_core.setdefault(tuple(sorted(tokens)),[]).append(i)
+    for group in by_core.values():
+        for j in group[1:]:
+            if types_overlap(group[0],j):union(group[0],j)
+    index={}
+    for i,tokens in enumerate(token_sets):
+        if meaningful[i]:
+            for t in tokens:index.setdefault(t,[]).append(i)
+    compared=set()
+    for ids in index.values():
+        if len(ids)>60:continue
+        for a_pos in range(len(ids)):
+            for b_pos in range(a_pos+1,len(ids)):
+                i,j=ids[a_pos],ids[b_pos]
+                if (i,j) in compared or find(i)==find(j):continue
+                compared.add((i,j))
+                a,b=token_sets[i],token_sets[j]
+                if min(len(a),len(b))<3 or not types_overlap(i,j):continue
+                inter=len(a&b)
+                if inter and (inter/len(a|b)>=0.8 or inter/min(len(a),len(b))>=0.9):
+                    union(i,j)
+    groups={}
+    for i in range(len(candidates)):groups.setdefault(find(i),[]).append(i)
+    kept=[]
+    for group in groups.values():
+        group.sort(key=lambda i:_keep_rank(candidates[i]))
+        kept.append((group[0],candidates[group[0]]))
+        for i in group[1:]:removed.append((candidates[i],"duplicate-design"))
+    return [p for _,p in sorted(kept)], removed

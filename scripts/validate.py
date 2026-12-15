@@ -16,12 +16,14 @@ def main():
     seen_urls = set()
     kept, removed = clean_products(products, exclusions)
     if len(kept) != len(products):
-        errors.append(f"catalog contains religion/LGBTQ/copyright exclusions: {[(x.get('title'), r) for x, r in removed[:5]]}")
+        errors.append(f"catalog violates final rules: {[(x.get('title'), r) for x, r in removed[:5]]}")
     for p in products:
         if is_excluded(p, exclusions) or content_blocked(p):
             errors.append(f"excluded product present: {p['url']}")
         if not p.get("title") or not p.get("url", "").startswith("https://viralstyle.com/"):
             errors.append(f"bad product record: {p}")
+        if not str(p.get("image") or "").startswith("https://"):
+            errors.append(f"product without real image: {p.get('url')}")
         if p.get("url") in seen_urls:
             errors.append(f"duplicate product url: {p['url']}")
         seen_urls.add(p.get("url"))
@@ -157,6 +159,8 @@ def main():
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
     if "product_types" not in app_js or ".includes(typeVal)" not in app_js:
         errors.append("shop type filter does not filter by available product_types")
+    if "no-image" in app_js or any("no-image" in page.read_text(encoding="utf-8") for page in html_files):
+        errors.append("placeholder no-image card present (final rules require real images)")
     if shop.count("<option") < 5:
         errors.append("shop category filter has too few options (template leak?)")
     buy_links = 0

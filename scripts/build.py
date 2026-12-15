@@ -92,9 +92,6 @@ section{padding:40px 0}
 .card:hover{transform:translateY(-5px);border-color:#46536f;box-shadow:0 22px 44px rgba(0,0,0,.45)}
 .thumb{aspect-ratio:1;background:#f4f4f5;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.no-image{width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:24px;background:linear-gradient(145deg,#2a2140,#141926 55%,#3a2410);color:var(--text)}
-.no-image strong{display:block;font-size:1.05rem;line-height:1.35;margin:8px 0}
-.no-image small{color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .status{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted);font-size:.72rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
 .status.ended{color:#ffb02e;border-color:#6b4a12}
 .card:hover .thumb img{transform:scale(1.045)}
@@ -234,8 +231,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let catalog=[];
 try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
 function card(p){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
-const typeSelEl=document.querySelector('#product-type');const wanted=typeSelEl?typeSelEl.value:'';const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
-const media=shownImage?`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`:`<span class="no-image"><span><small>T-shirts Hub</small><strong>${esc(p.title)}</strong><small>${esc(types.join(' · '))}</small></span></span>`;
+const typeSelEl=document.querySelector('#product-type');const wanted=typeSelEl?typeSelEl.value:'';if(wanted&&types.includes(wanted))types.sort((a,b)=>(a===wanted?-1:b===wanted?1:0));const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
+const media=`<img loading="lazy" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
 const ended=p.status&&p.status!=='ONLINE';
 return `<article class="card"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(types.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
@@ -328,8 +325,9 @@ def real_image(p):
 def card(p, eager=False, image_type=""):
     image = (p.get("images") or {}).get(image_type) or real_image(p)
     types = product_types(p)
-    media = (f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">'
-             if image else f'<span class="no-image"><span><small>{esc(BRAND)}</small><strong>{esc(p["title"])}</strong><small>{esc(" · ".join(types))}</small></span></span>')
+    if image_type in types:
+        types = [image_type] + [t for t in types if t != image_type]
+    media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"])}">' 
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     ended = str(p.get("status") or "ONLINE").upper() != "ONLINE"
     status = f'<span class="status ended">{esc(p.get("status"))}</span>' if ended else ""
@@ -404,8 +402,8 @@ def main():
         p["slug"] = product_slug(p, taken)
         p["path"] = f"/products/{p['slug']}/"
         p["categories"] = categorize(p)
-        p["product_type"] = product_type(p)
         p["product_types"] = product_types(p)
+        p["product_type"] = p["product_types"][0]
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
@@ -460,7 +458,7 @@ def main():
     def type_tiles(limit=None):
         tiles = ""
         for t, items in (ordered_types[:limit] if limit else ordered_types):
-            img = next((x["image"] for x in items if x.get("image") and x["product_type"] == t),
+            img = next(((x.get("images") or {}).get(t) for x in items if (x.get("images") or {}).get(t)),
                        next((x["image"] for x in items if x.get("image")), ""))
             tiles += (f'<a class="cat-tile" href="/types/{slugify(t)}/">'
                       + (f'<img loading="lazy" decoding="async" width="600" height="450" src="{esc(img)}" alt="{esc(t)} designs">' if img else "")
@@ -544,8 +542,7 @@ def main():
         if len(related) < 4:
             related += [x for x in products if x is not p and x not in related][:4 - len(related)]
         image = real_image(p)
-        img = (f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">' if image else
-               f'<span class="no-image"><span><small>{esc(BRAND)}</small><strong>{esc(p["title"])}</strong><small>{esc(" · ".join(p["product_types"]))}</small></span></span>')
+        img = f'<img decoding="async" width="900" height="900" src="{esc(image)}" alt="{esc(p["title"])}">' 
         desc = p["_desc"]
         schema = [{"@context": "https://schema.org", "@type": "Product", "name": p["title"],
                    "description": desc, "url": BASE + p["path"], "brand": {"@type": "Brand", "name": BRAND},
