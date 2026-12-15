@@ -256,7 +256,7 @@ footer .logo{font-size:1.24rem}
 .contact-card{display:flex;flex-direction:column}.contact-card .btn{margin-top:auto;width:100%;min-height:50px}
 .chips{justify-content:flex-start}.chip{min-height:42px;padding:9px 16px}
 .toolbar .reset{min-width:112px}
-@media(max-width:760px){.nav nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.nav nav a{padding:10px 3px;font-size:.84rem}.splash-actions .btn,.splash-actions .pin-btn{flex:1 1 100%}}
+@media(max-width:760px){.nav nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.nav nav a{padding:10px 3px;font-size:.84rem}.splash-actions .btn,.splash-actions .pin-btn{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -268,12 +268,15 @@ JS = r"""
 const splash=document.querySelector('#splash');
 if(splash){
 const enter=splash.querySelector('#enter-shop');
+const seen=()=>{try{return sessionStorage.getItem('th-splash-seen')==='1';}catch(e){return false;}};
 const showSplash=()=>{splash.hidden=false;document.body.classList.add('locked');};
-const close=()=>{splash.hidden=true;document.body.classList.remove('locked');
+const hideSplash=()=>{splash.hidden=true;document.body.classList.remove('locked');};
+const close=()=>{try{sessionStorage.setItem('th-splash-seen','1');}catch(e){}
+hideSplash();
 const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
-showSplash();if(enter)enter.focus({preventScroll:true});
+if(seen()){hideSplash();}else{showSplash();if(enter)enter.focus({preventScroll:true});}
 if(enter)enter.addEventListener('click',close);
-window.addEventListener('pageshow',e=>{if(e.persisted)showSplash();});
+window.addEventListener('pageshow',e=>{if(e.persisted){if(seen())hideSplash();else showSplash();}});
 splash.addEventListener('keydown',e=>{
 if(e.key==='Escape'){close();return;}
 if(e.key!=='Tab')return;
@@ -405,7 +408,7 @@ def splash_html(path, images=None):
 <p class="splash-sub" id="splash-desc">Funny, viral, quote and streetwear designs \u2014 tees, hoodies, mugs and more. Choose your favourite and buy securely on ViralStyle.</p>
 {media}
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">{enter_label}</button>{pin_btn("My Pins")}</div>
-<p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p>
+<p class="splash-note">Secure checkout, printing &amp; shipping by ViralStyle</p><script>try{{if(sessionStorage.getItem('th-splash-seen')==='1')document.getElementById('splash').hidden=true;}}catch(e){{}}</script>
 </div></div>"""
 
 def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large",
@@ -438,13 +441,13 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
 <body>{splash_html(path, splash_images)}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
-<nav aria-label="Main"><a href="/"{ ' aria-current="page"' if path == "/" else ""}>Home</a><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/about/"{current("/about/")}>About</a><a href="/contact/"{current("/contact/")}>Contact</a></nav>{pin_btn("My Pins")}</div></header>
+<nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/contact/"{current("/contact/")}>Contact</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated hourly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/about/">About &amp; how buying works</a><a href="/contact/">Contact &amp; custom designs</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and colour and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""

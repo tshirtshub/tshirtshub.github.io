@@ -184,8 +184,12 @@ def main():
         txt = (dist / rel_page).read_text(encoding="utf-8") if (dist / rel_page).exists() else ""
         if re.search(r"\b\d+ designs\b|Showing \d+ of \d+|Shop all \d+|class=\"chip\"[^>]*>[^<]*\(\d+\)|sort by price", txt):
             errors.append(f"visible product count must not show in {rel_page} (sync changes it)")
-    if "localStorage" in app_js or "showSplash()" not in app_js:
-        errors.append("welcome splash must show on every load without stored entered state")
+    if "localStorage" in app_js or "sessionStorage" not in app_js or "th-splash-seen" not in app_js:
+        errors.append("welcome splash must show only on first entry per session (sessionStorage flag)")
+    nav_m = re.search(r'<nav aria-label="Main">(.*?)</nav>', home)
+    nav_links = re.findall(r">([^<]+)</a>", nav_m.group(1)) if nav_m else []
+    if nav_links != ["Shop", "Categories", "Contact", "About"]:
+        errors.append(f"top nav must be Shop/Categories/Contact/About (no Home, About last), got {nav_links}")
     for rel_page in ("index.html", "contact/index.html", "shop/index.html"):
         txt = (dist / rel_page).read_text(encoding="utf-8") if (dist / rel_page).exists() else ""
         if 'id="splash"' not in txt or 'id="enter-shop"' not in txt or "Welcome to" not in txt:

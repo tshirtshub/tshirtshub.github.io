@@ -122,9 +122,11 @@ if __name__ == "__main__":
 
 
 class RedesignTest(unittest.TestCase):
-    def test_splash_always_shows_no_storage(self):
+    def test_splash_once_per_session_no_home_nav(self):
         self.assertIn("showSplash()", build.JS)
         self.assertIn("pageshow", build.JS)
+        self.assertIn("sessionStorage", build.JS)
+        self.assertIn("th-splash-seen", build.JS)
         self.assertNotIn("localStorage", build.JS)
         html = build.layout("T", "D", "/", "<h1>x</h1>")
         self.assertIn('id="splash"', html)
@@ -132,7 +134,11 @@ class RedesignTest(unittest.TestCase):
         contact = build.layout("T", "D", "/contact/", "<h1>x</h1>")
         self.assertIn('id="splash"', contact)
         self.assertLess(contact.find('id="splash"'), contact.find("<header>"))
-        self.assertIn(">Home</a>", contact)
+        self.assertNotIn(">Home</a>", contact)
+        nav = contact.split('<nav aria-label="Main">')[1].split("</nav>")[0]
+        self.assertLess(nav.find(">Shop</a>"), nav.find(">Categories</a>"))
+        self.assertLess(nav.find(">Categories</a>"), nav.find(">Contact</a>"))
+        self.assertLess(nav.find(">Contact</a>"), nav.find(">About</a>"))
         self.assertIn("/assets/app.js?v=", html)
         self.assertIn("/assets/style.css?v=", html)
 

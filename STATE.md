@@ -363,3 +363,10 @@ sync exactly every 24 hours.
 - To close 511->822 gap: Mohamed adds all campaigns to a public
   collection (then it syncs directly, no pinning needed) or exports
   dashboard campaign URLs into data/known-campaigns.json.
+
+- 2026-12-15 22:27 Mohamed order supersedes splash-every-page: welcome
+  splash shows ONLY on first entry per session (sessionStorage
+  th-splash-seen set on Enter/Esc; internal nav/reloads/bfcache within
+  session do not reshow; new session shows again). Top nav: Shop /
+  Categories / Contact / About — Home button removed, About last
+  (footer About last too). Logo still links home.
