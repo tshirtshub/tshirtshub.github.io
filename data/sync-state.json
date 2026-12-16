@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-16T18:23:46.119401+00:00",
+  "last_run": "2026-12-16T18:55:33.841222+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -728,17 +728,17 @@
   "fetched_pages_last_run": 1,
   "known_cursor": 0,
   "known_candidates": 975,
-  "known_checked_last_run": 240,
-  "known_verified_last_run": 240,
+  "known_checked_last_run": 99,
+  "known_verified_last_run": 99,
   "known_rejected_last_run": 0,
   "pinterest_pins_last_run": 864,
   "pinterest_candidates_last_run": 629,
-  "marketplace_cursor": 2400,
+  "marketplace_cursor": 2448,
   "marketplace_pages_last_run": [
     0,
     48,
     96,
-    2352
+    2400
   ],
   "removed_ended_last_run": 0,
   "clean_removed_last_run": 4,
@@ -760,7 +760,7 @@
       "status": "ok"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797359949.1966686,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff": {
@@ -820,7 +820,7 @@
       "status": "ok"
     },
     "slug:nice-shirtfj": {
-      "ts": 1797445396.5233383,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:make-america-minneapolis": {
@@ -844,11 +844,11 @@
       "status": "ok"
     },
     "slug:limited-edition3": {
-      "ts": 1797445396.5233383,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:limited-edition": {
-      "ts": 1797445396.5233383,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:im-coming-to-the-cottage": {
@@ -924,7 +924,7 @@
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1797445396.5233383,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:eeat-the-rich": {
@@ -1056,7 +1056,7 @@
       "status": "ok"
     },
     "slug:when-im-loved-correctly-i-do-more-gaggi": {
-      "ts": 1797356950.2419388,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff-funny-peac": {
@@ -1184,7 +1184,7 @@
       "status": "ok"
     },
     "slug:shirt-of-today": {
-      "ts": 1797356950.2419388,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:lw8zDL": {
@@ -3840,7 +3840,7 @@
       "status": "ok"
     },
     "slug:epilepsy-awareness-funny-low-energy-sar": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:etro-ankylosaurus-club-tail-bonk-funny-l": {
@@ -3920,7 +3920,7 @@
       "status": "ok"
     },
     "slug:funny-deer-hunting-humor-distressed-typo": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny-facepalm-political-humor": {
@@ -3928,7 +3928,7 @@
       "status": "ok"
     },
     "slug:funny-dog-humor-distressed-typography-gr": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny-flirting-anxiety-quote-t-shirt-des": {
@@ -3944,7 +3944,7 @@
       "status": "ok"
     },
     "slug:funny-high-school-reunion-joke-vintage": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny-hiking-skeleton-graphic-tee-vintag": {
@@ -3952,7 +3952,7 @@
       "status": "ok"
     },
     "slug:funny-italian-girl-quote-graphic-tee-sar": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny-i-voted-political-humor-t-shirt-e": {
@@ -3988,7 +3988,7 @@
       "status": "ok"
     },
     "slug:funny-sarcastic-hes-an-idiot-typography": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny-rugby-player-gift": {
@@ -4056,7 +4056,7 @@
       "status": "ok"
     },
     "slug:gods-drunkest-driver-funny-vintage-quot": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:gothic-reaper-and-ghosts-dark-fantasy-ar": {
@@ -4080,7 +4080,7 @@
       "status": "ok"
     },
     "slug:hi-hater-bye-hater-funny-sarcastic-quote": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:he-wanted-a-wall-funny-blue-map": {
@@ -4120,7 +4120,7 @@
       "status": "ok"
     },
     "slug:i-identify-as-a-threat-funny-sarcastic": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:i-bite-back": {
@@ -4176,7 +4176,7 @@
       "status": "ok"
     },
     "slug:im-kyle-clark-vintage-distressed-varsit": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:im-proof-therapy-works-funny-quote": {
@@ -4220,7 +4220,7 @@
       "status": "ok"
     },
     "slug:just-a-dad-who-always-came-back-with-the": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:its-time-for-the-matriarchy": {
@@ -4244,7 +4244,7 @@
       "status": "ok"
     },
     "slug:kind-of-rude-potato-funny-retro-typograp": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:love-empathy-compassion-kindness-shirt": {
@@ -4420,7 +4420,7 @@
       "status": "ok"
     },
     "slug:retro-vintage-humor-someone-cares-funny": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:revolution": {
@@ -4528,7 +4528,7 @@
       "status": "ok"
     },
     "slug:stanky-leg-bear-down-2026-retro-football": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:stay-kids": {
@@ -4544,7 +4544,7 @@
       "status": "ok"
     },
     "slug:surely-not-everybody-will-wang-chung-ton": {
-      "ts": 1797316140.001044,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:straight-looking": {
@@ -4552,27 +4552,27 @@
       "status": "ok"
     },
     "slug:surviving-purely-out-o-f-spite": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:sweet-potato-vintage-retro-typography-de": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:talarico-hinojosa-texas-floral-design": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:thank-you-ronaldo-portugal": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:the-blueprint-progressive-era-design": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:talarico-vintage-texas-logo": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:taylor-swifthh": {
@@ -4588,15 +4588,15 @@
       "status": "broken-or-ended-link"
     },
     "slug:the-canadian-house-hippo": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:the-electric-company": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:therapy-is-not-enough-i-need-to-fight-my": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:this-is-for-the-gays-t-shirt": {
@@ -4604,75 +4604,75 @@
       "status": "broken-or-ended-link"
     },
     "slug:the-crow-smokes": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:the-hot-unmarried-aunty": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:the-light-inside-is-broken-but-i-still-w": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:the-pickle-loverfh": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:this-meeting-needed-a-medieval-makeover": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:two-small-years-funny-milestone-design": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:tiger-mountain-kung-fu-dragon-and-tiger": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:three-alligators-green-moon-t-shirt": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:trust-my-gut-funny-sarcastic-quote-typog": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:untrimmed-unhinged": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:true-crime-detective-couch-division": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:tuck-frump": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:turtles": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:wait-until-the-six-seven-generation-funn": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:veterans-day-honor-and-remember-t-shirt": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:wait-whar": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:we-are-america": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:we-are-all-fauci": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:we-are-the-descendants-of-our-ancestors": {
@@ -4680,19 +4680,19 @@
       "status": "broken-or-ended-link"
     },
     "slug:we-are-american": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:we-did-not-care": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:what-is-done-in-love-is-done-well": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:where-do-you-want-to-sleep-retro-horror": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:when-black-women-show-up-sht-gets-handl": {
@@ -4704,51 +4704,51 @@
       "status": "broken-or-ended-link"
     },
     "slug:we-should-have-built-a-wall-fighting-i": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:whitney": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:westrrn-strong": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:whoopty-fuckin-do-funny-quote-design": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:wish-i-lacked-critical-thinking-skills-f": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:wrestling-legends-superstar-collage": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:yasssss-blue-hearts-funny-positive-vibes": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:you-know-youre-getting-old-funny-doctors": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:woke-just-means-you-give-a-damn-about-o": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:you-died-listening-to-rfk-jr": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:youve-got-an-enemy-in-pennsylvania": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:zohran": {
-      "ts": 1797316309.8702543,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:0YlbBo": {
@@ -4916,23 +4916,23 @@
       "status": "excluded"
     },
     "id:zp6QMD": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:bMqkzA": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:GkJRAM": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:lw86Xy": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:0YlkxQ": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:D8EPmE": {
@@ -4940,67 +4940,67 @@
       "status": "ok"
     },
     "id:M51pyM": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:blond-man-with-glasses-and-rifle-graphic": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:BALG8O": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:3LM1X0": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:W2PZr4": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:Z4meXZ": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:6v68Qq": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:8LbEWl": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:3LMDaG": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:zp6w5X": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:AGZo50": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:7E9poo": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:3LM1Ow": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:8LbEeM": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:RqLobp": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "id:0YlkKY": {
-      "ts": 1797318067.8925145,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:how-to-talk-to-a-racist-funny-vintage-de": {
@@ -5108,55 +5108,55 @@
       "status": "ok"
     },
     "slug:bitches-with-tattoos-fuck-better": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:can-i-pee-in-your-butt": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:i-have-the-really-good-ar-sex-type-of-au": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:duck-you-you-ducking-duck": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:everything-is-a-dildo": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:funny": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:filick-my-bic": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:fuck-trum": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:touch-them": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:leches": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:is-he-dead-yet": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:free-palestine": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:Sscan-i-lick-it": {
-      "ts": 1797357015.7595723,
+      "ts": 1797447325.7158573,
       "status": "ok"
     },
     "slug:toni-centered-portrait-high-contrast-bl8": {
