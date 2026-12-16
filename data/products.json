@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:30:21.431124+00:00",
+  "generated_at": "2026-12-16T18:23:46.767303+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
@@ -15258,7 +15258,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited Edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-16",
       "alt_id": "W2m5xG",
