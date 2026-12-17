@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:40:42.792734+00:00",
+  "generated_at": "2026-12-17T19:44:06.767447+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
@@ -53,7 +53,7 @@
       "product_name": "Comfort Colors Boxy Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 1,
+      "pin_position": 0,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -81,7 +81,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 2,
+      "pin_position": 1,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -109,7 +109,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 3,
+      "pin_position": 2,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -139,7 +139,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 4,
+      "pin_position": 3,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -169,7 +169,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 5,
+      "pin_position": 4,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -197,7 +197,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 6,
+      "pin_position": 5,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -225,7 +225,7 @@
       "product_name": "Comfort Colors Boxy Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 7,
+      "pin_position": 6,
       "first_seen": "2026-12-17",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
@@ -265,14 +265,14 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 141,
+      "pin_position": 140,
       "sort_at": "2026-12-17T00:36:52.140999+00:00"
     },
     {
       "id": "obama-are-you-coming-home-soon-funny-pol",
       "alt_id": "7E9poo",
       "title": "Obama Are You Coming Home Soon Funny Political Humor T-Shirt",
-      "url": "https://viralstyle.com/c/7E9poo",
+      "url": "https://viralstyle.com/nicolasanna/obama-are-you-coming-home-soon-funny-pol",
       "image": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -286,7 +286,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/83887f1f-3418-d424-0d81-4fd26c9d013b/rndo2z-lkywqwm-4anm6ee-back-large.jpg"
       },
@@ -362,7 +362,7 @@
       "id": "habibi-call-el-sayed-senator-t-shirt",
       "alt_id": "3LM1Ow",
       "title": "Habibi Call El-Sayed Senator T-Shirt",
-      "url": "https://viralstyle.com/c/3LM1Ow",
+      "url": "https://viralstyle.com/nicolasanna/habibi-call-el-sayed-senator-t-shirt",
       "image": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -376,7 +376,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/a3ed61e2-89b1-57f4-015b-accdfb377f7d/x214o2-a1ydpkm-0m8bg3k-front-large.jpg"
       },
@@ -390,7 +390,7 @@
       "id": "political-opinion-funny-shirt",
       "alt_id": "AGZo50",
       "title": "Political Opinion Funny Shirt",
-      "url": "https://viralstyle.com/c/AGZo50",
+      "url": "https://viralstyle.com/nicolasanna/political-opinion-funny-shirt",
       "image": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -404,7 +404,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4bbf3dd8-dcf7-4b24-b1ff-72ebd4b7a87a/w25kv4-zqaxpyo-wmvxne4-back-large.jpg"
       },
@@ -454,7 +454,7 @@
       "id": "warning-just-had-my-knee-replaced-funny",
       "alt_id": "9AEVWP",
       "title": "Warning Just Had My Knee Replaced Funny Knee Surgery Humor",
-      "url": "https://viralstyle.com/nicolasanna/warning-just-had-my-knee-replaced-funny",
+      "url": "https://viralstyle.com/c/9AEVWP",
       "image": "https://assets.viralstyle.com/campaigns/e620073d-0a58-c9f4-61fd-bb748366e480/23olzo-7lbvxxb-zbl2olg-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -482,7 +482,7 @@
       "id": "zp6w5X",
       "alt_id": "zp6w5X",
       "title": "Ruby Sue Votes Blue Funny Political Humor T-Shirt Design",
-      "url": "https://viralstyle.com/c/zp6w5X",
+      "url": "https://viralstyle.com/nicolasanna/ruby-sue-votes-blue-funny-political-humo",
       "image": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/5c5ebf50-ae44-7324-9d05-5576c8a080d1/8llb9a-qe1kbpa-y0owowz-front-large.jpg"
@@ -499,7 +499,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Awareness & Beliefs"
       ],
@@ -510,7 +510,7 @@
       "id": "W2PZr4",
       "alt_id": "W2PZr4",
       "title": "Chinga Tu MAGA Funny Political Satire Anti MAGA Protest Humor Design",
-      "url": "https://viralstyle.com/c/W2PZr4",
+      "url": "https://viralstyle.com/nicolasanna/chinga-tu-maga-funny-political-satire-an",
       "image": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/f395699d-cb11-92c4-a1a2-97848af8a870/54px71-dvmyz1e-gn4lzzy-front-large.jpg"
@@ -527,7 +527,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Awareness & Beliefs"
       ],
@@ -613,8 +613,8 @@
       "status": "ONLINE",
       "source": "viralstyle-known",
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
-      "last_verified": "2026-12-16",
+      "last_seen": "2026-12-17",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ],
@@ -1062,7 +1062,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 9,
+      "pin_position": 8,
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
@@ -1094,7 +1094,7 @@
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 10,
+      "pin_position": 9,
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
@@ -1124,7 +1124,7 @@
       "product_name": "Women's Crew Tee",
       "status": "ONLINE",
       "source": "viralstyle-known",
-      "pin_position": 12,
+      "pin_position": 11,
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
@@ -1216,7 +1216,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 14,
+      "pin_position": 12,
       "sort_at": "2026-12-15T17:48:47.043412+00:00"
     },
     {
@@ -1244,7 +1244,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 15,
+      "pin_position": 14,
       "sort_at": "2026-12-15T17:48:46.043412+00:00"
     },
     {
@@ -1274,7 +1274,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 16,
+      "pin_position": 15,
       "sort_at": "2026-12-15T17:48:45.043412+00:00"
     },
     {
@@ -1304,7 +1304,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 17,
+      "pin_position": 16,
       "sort_at": "2026-12-15T17:48:44.043412+00:00"
     },
     {
@@ -1360,7 +1360,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 18,
+      "pin_position": 17,
       "sort_at": "2026-12-15T17:48:42.043412+00:00"
     },
     {
@@ -1390,7 +1390,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 19,
+      "pin_position": 18,
       "sort_at": "2026-12-15T17:48:41.043412+00:00"
     },
     {
@@ -1474,7 +1474,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 24,
+      "pin_position": 23,
       "sort_at": "2026-12-15T17:48:34.043412+00:00"
     },
     {
@@ -1536,7 +1536,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 27,
+      "pin_position": 26,
       "sort_at": "2026-12-15T17:48:29.043412+00:00"
     },
     {
@@ -1566,7 +1566,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 28,
+      "pin_position": 27,
       "sort_at": "2026-12-15T17:48:28.043412+00:00"
     },
     {
@@ -1596,7 +1596,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 29,
+      "pin_position": 28,
       "sort_at": "2026-12-15T17:48:27.043412+00:00"
     },
     {
@@ -1630,7 +1630,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 30,
+      "pin_position": 29,
       "sort_at": "2026-12-15T17:48:26.043412+00:00"
     },
     {
@@ -1662,7 +1662,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 31,
+      "pin_position": 30,
       "sort_at": "2026-12-15T17:48:25.043412+00:00"
     },
     {
@@ -1694,7 +1694,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 32,
+      "pin_position": 31,
       "sort_at": "2026-12-15T17:48:24.043412+00:00"
     },
     {
@@ -1724,7 +1724,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 33,
+      "pin_position": 32,
       "sort_at": "2026-12-15T17:48:23.043412+00:00"
     },
     {
@@ -1758,7 +1758,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 34,
+      "pin_position": 33,
       "sort_at": "2026-12-15T17:48:22.043412+00:00"
     },
     {
@@ -1790,7 +1790,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 35,
+      "pin_position": 34,
       "sort_at": "2026-12-15T17:48:21.043412+00:00"
     },
     {
@@ -1820,7 +1820,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 37,
+      "pin_position": 36,
       "sort_at": "2026-12-15T17:48:19.043412+00:00"
     },
     {
@@ -1850,7 +1850,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 38,
+      "pin_position": 37,
       "sort_at": "2026-12-15T17:48:18.043412+00:00"
     },
     {
@@ -1880,7 +1880,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 39,
+      "pin_position": 38,
       "sort_at": "2026-12-15T17:48:17.043412+00:00"
     },
     {
@@ -1910,7 +1910,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 40,
+      "pin_position": 39,
       "sort_at": "2026-12-15T17:48:16.043412+00:00"
     },
     {
@@ -1940,7 +1940,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 41,
+      "pin_position": 40,
       "sort_at": "2026-12-15T17:48:15.043412+00:00"
     },
     {
@@ -1970,7 +1970,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 42,
+      "pin_position": 41,
       "sort_at": "2026-12-15T17:48:14.043412+00:00"
     },
     {
@@ -1998,7 +1998,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 43,
+      "pin_position": 42,
       "sort_at": "2026-12-15T17:48:13.043412+00:00"
     },
     {
@@ -2024,9 +2024,9 @@
       "source": "viralstyle-known",
       "pin_position": 35,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:48:12.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -2058,7 +2058,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 44,
+      "pin_position": 43,
       "sort_at": "2026-12-15T17:48:11.043412+00:00"
     },
     {
@@ -2088,7 +2088,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 47,
+      "pin_position": 46,
       "sort_at": "2026-12-15T17:48:08.043412+00:00"
     },
     {
@@ -2114,9 +2114,9 @@
       "source": "viralstyle-known",
       "pin_position": 40,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:48:07.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -2150,7 +2150,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 48,
+      "pin_position": 47,
       "sort_at": "2026-12-15T17:48:06.043412+00:00"
     },
     {
@@ -2182,7 +2182,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 49,
+      "pin_position": 48,
       "sort_at": "2026-12-15T17:48:05.043412+00:00"
     },
     {
@@ -2212,7 +2212,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 50,
+      "pin_position": 49,
       "sort_at": "2026-12-15T17:48:04.043412+00:00"
     },
     {
@@ -2244,7 +2244,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 51,
+      "pin_position": 50,
       "sort_at": "2026-12-15T17:48:03.043412+00:00"
     },
     {
@@ -2274,7 +2274,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 53,
+      "pin_position": 52,
       "sort_at": "2026-12-15T17:48:01.043412+00:00"
     },
     {
@@ -2304,7 +2304,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 54,
+      "pin_position": 53,
       "sort_at": "2026-12-15T17:48:00.043412+00:00"
     },
     {
@@ -2334,7 +2334,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 55,
+      "pin_position": 54,
       "sort_at": "2026-12-15T17:47:59.043412+00:00"
     },
     {
@@ -2360,9 +2360,9 @@
       "source": "viralstyle-known",
       "pin_position": 49,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:47:58.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -2394,7 +2394,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 56,
+      "pin_position": 55,
       "sort_at": "2026-12-15T17:47:57.043412+00:00"
     },
     {
@@ -2428,7 +2428,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 57,
+      "pin_position": 56,
       "sort_at": "2026-12-15T17:47:56.043412+00:00"
     },
     {
@@ -2458,7 +2458,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 58,
+      "pin_position": 57,
       "sort_at": "2026-12-15T17:47:55.043412+00:00"
     },
     {
@@ -2488,7 +2488,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 59,
+      "pin_position": 58,
       "sort_at": "2026-12-15T17:47:54.043412+00:00"
     },
     {
@@ -2518,7 +2518,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 60,
+      "pin_position": 59,
       "sort_at": "2026-12-15T17:47:53.043412+00:00"
     },
     {
@@ -2550,7 +2550,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 61,
+      "pin_position": 60,
       "sort_at": "2026-12-15T17:47:52.043412+00:00"
     },
     {
@@ -2582,7 +2582,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 62,
+      "pin_position": 61,
       "sort_at": "2026-12-15T17:47:51.043412+00:00"
     },
     {
@@ -2616,7 +2616,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 63,
+      "pin_position": 62,
       "sort_at": "2026-12-15T17:47:50.043412+00:00"
     },
     {
@@ -2652,7 +2652,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 64,
+      "pin_position": 63,
       "sort_at": "2026-12-15T17:47:49.043412+00:00"
     },
     {
@@ -2686,7 +2686,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 65,
+      "pin_position": 64,
       "sort_at": "2026-12-15T17:47:48.043412+00:00"
     },
     {
@@ -2720,7 +2720,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 66,
+      "pin_position": 65,
       "sort_at": "2026-12-15T17:47:47.043412+00:00"
     },
     {
@@ -2754,7 +2754,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 68,
+      "pin_position": 67,
       "sort_at": "2026-12-15T17:47:45.043412+00:00"
     },
     {
@@ -2784,18 +2784,18 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 71,
+      "pin_position": 70,
       "sort_at": "2026-12-15T17:47:42.043412+00:00"
     },
     {
       "id": "when-im-loved-correctly-i-do-more-gaggi",
       "title": "WHEN I'M LOVED CORRECTLY I DO MORE GAGGING THAN NAGGING",
       "url": "https://viralstyle.com/nicolasanna/when-im-loved-correctly-i-do-more-gaggi",
-      "image": "https://assets.viralstyle.com/campaigns/8b99eedd-a41e-3e54-6500-76181f67bda1/Z42zPZ-0mkba6r-mb26XWe-front-large.jpg",
-      "price": 39.99,
+      "image": "https://assets.viralstyle.com/campaigns/8b99eedd-a41e-3e54-6500-76181f67bda1/Z42zPZ-bXv620l-reO63ko-front-large.jpg",
+      "price": 21.99,
       "currency": "USD",
       "description": "Limited edition",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "status": "ONLINE",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-17",
@@ -2807,7 +2807,7 @@
         "Long Sleeve"
       ],
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/8b99eedd-a41e-3e54-6500-76181f67bda1/Z42zPZ-APmo4yR-onPDm80-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/8b99eedd-a41e-3e54-6500-76181f67bda1/Z42zPZ-bXv620l-reO63ko-front-large.jpg",
@@ -2846,7 +2846,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 75,
+      "pin_position": 74,
       "sort_at": "2026-12-15T17:47:37.043412+00:00"
     },
     {
@@ -2878,7 +2878,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 76,
+      "pin_position": 75,
       "sort_at": "2026-12-15T17:47:36.043412+00:00"
     },
     {
@@ -2910,7 +2910,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 77,
+      "pin_position": 76,
       "sort_at": "2026-12-15T17:47:35.043412+00:00"
     },
     {
@@ -2944,7 +2944,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 78,
+      "pin_position": 77,
       "sort_at": "2026-12-15T17:47:34.043412+00:00"
     },
     {
@@ -2976,7 +2976,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 79,
+      "pin_position": 78,
       "sort_at": "2026-12-15T17:47:33.043412+00:00"
     },
     {
@@ -3008,7 +3008,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 80,
+      "pin_position": 79,
       "sort_at": "2026-12-15T17:47:32.043412+00:00"
     },
     {
@@ -3040,7 +3040,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 81,
+      "pin_position": 80,
       "sort_at": "2026-12-15T17:47:31.043412+00:00"
     },
     {
@@ -3072,7 +3072,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 82,
+      "pin_position": 81,
       "sort_at": "2026-12-15T17:47:30.043412+00:00"
     },
     {
@@ -3104,7 +3104,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 83,
+      "pin_position": 82,
       "sort_at": "2026-12-15T17:47:29.043412+00:00"
     },
     {
@@ -3136,7 +3136,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 85,
+      "pin_position": 84,
       "sort_at": "2026-12-15T17:47:25.043412+00:00"
     },
     {
@@ -3170,7 +3170,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 86,
+      "pin_position": 85,
       "sort_at": "2026-12-15T17:47:24.043412+00:00"
     },
     {
@@ -3202,7 +3202,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 88,
+      "pin_position": 87,
       "sort_at": "2026-12-15T17:47:22.043412+00:00"
     },
     {
@@ -3234,7 +3234,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 89,
+      "pin_position": 88,
       "sort_at": "2026-12-15T17:47:21.043412+00:00"
     },
     {
@@ -3266,7 +3266,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 90,
+      "pin_position": 89,
       "sort_at": "2026-12-15T17:47:20.043412+00:00"
     },
     {
@@ -3298,7 +3298,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 91,
+      "pin_position": 90,
       "sort_at": "2026-12-15T17:47:19.043412+00:00"
     },
     {
@@ -3332,7 +3332,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 92,
+      "pin_position": 91,
       "sort_at": "2026-12-15T17:47:18.043412+00:00"
     },
     {
@@ -3366,7 +3366,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 93,
+      "pin_position": 92,
       "sort_at": "2026-12-15T17:47:17.043412+00:00"
     },
     {
@@ -3398,7 +3398,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 94,
+      "pin_position": 93,
       "sort_at": "2026-12-15T17:47:16.043412+00:00"
     },
     {
@@ -3430,7 +3430,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 95,
+      "pin_position": 94,
       "sort_at": "2026-12-15T17:47:15.043412+00:00"
     },
     {
@@ -3462,7 +3462,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 96,
+      "pin_position": 95,
       "sort_at": "2026-12-15T17:47:14.043412+00:00"
     },
     {
@@ -3494,7 +3494,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 97,
+      "pin_position": 96,
       "sort_at": "2026-12-15T17:47:13.043412+00:00"
     },
     {
@@ -3526,7 +3526,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 98,
+      "pin_position": 97,
       "sort_at": "2026-12-15T17:47:12.043412+00:00"
     },
     {
@@ -3558,7 +3558,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 99,
+      "pin_position": 98,
       "sort_at": "2026-12-15T17:47:11.043412+00:00"
     },
     {
@@ -3586,9 +3586,9 @@
       "source": "viralstyle-known",
       "pin_position": 97,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:47:10.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Animals"
       ]
@@ -3622,7 +3622,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 100,
+      "pin_position": 99,
       "sort_at": "2026-12-15T17:47:09.043412+00:00"
     },
     {
@@ -3650,9 +3650,9 @@
       "source": "viralstyle-known",
       "pin_position": 101,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:47:06.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -3688,7 +3688,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 102,
+      "pin_position": 101,
       "sort_at": "2026-12-15T17:47:05.043412+00:00"
     },
     {
@@ -3716,9 +3716,9 @@
       "source": "viralstyle-known",
       "pin_position": 103,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:47:04.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -3752,7 +3752,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 103,
+      "pin_position": 102,
       "sort_at": "2026-12-15T17:47:03.043412+00:00"
     },
     {
@@ -3786,7 +3786,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 104,
+      "pin_position": 103,
       "sort_at": "2026-12-15T17:47:02.043412+00:00"
     },
     {
@@ -3820,7 +3820,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 105,
+      "pin_position": 104,
       "sort_at": "2026-12-15T17:47:01.043412+00:00"
     },
     {
@@ -3854,7 +3854,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 106,
+      "pin_position": 105,
       "sort_at": "2026-12-15T17:47:00.043412+00:00"
     },
     {
@@ -3882,9 +3882,9 @@
       "source": "viralstyle-known",
       "pin_position": 108,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:59.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -3918,7 +3918,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 107,
+      "pin_position": 106,
       "sort_at": "2026-12-15T17:46:58.043412+00:00"
     },
     {
@@ -3952,7 +3952,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 108,
+      "pin_position": 107,
       "sort_at": "2026-12-15T17:46:57.043412+00:00"
     },
     {
@@ -3982,7 +3982,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 109,
+      "pin_position": 108,
       "sort_at": "2026-12-15T17:46:56.043412+00:00"
     },
     {
@@ -4010,9 +4010,9 @@
       "source": "viralstyle-known",
       "pin_position": 112,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:55.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -4046,7 +4046,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 110,
+      "pin_position": 109,
       "sort_at": "2026-12-15T17:46:54.043412+00:00"
     },
     {
@@ -4076,9 +4076,9 @@
       "source": "viralstyle-known",
       "pin_position": 114,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:53.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Awareness & Beliefs"
       ]
@@ -4112,7 +4112,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 112,
+      "pin_position": 111,
       "sort_at": "2026-12-15T17:46:51.043412+00:00"
     },
     {
@@ -4146,7 +4146,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 113,
+      "pin_position": 112,
       "sort_at": "2026-12-15T17:46:50.043412+00:00"
     },
     {
@@ -4180,7 +4180,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 114,
+      "pin_position": 113,
       "sort_at": "2026-12-15T17:46:49.043412+00:00"
     },
     {
@@ -4214,7 +4214,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 115,
+      "pin_position": 114,
       "sort_at": "2026-12-15T17:46:48.043412+00:00"
     },
     {
@@ -4248,7 +4248,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 116,
+      "pin_position": 115,
       "sort_at": "2026-12-15T17:46:47.043412+00:00"
     },
     {
@@ -4282,7 +4282,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 117,
+      "pin_position": 116,
       "sort_at": "2026-12-15T17:46:46.043412+00:00"
     },
     {
@@ -4312,9 +4312,9 @@
       "source": "viralstyle-known",
       "pin_position": 122,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:45.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -4346,9 +4346,9 @@
       "source": "viralstyle-known",
       "pin_position": 123,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:44.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -4384,7 +4384,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 118,
+      "pin_position": 117,
       "sort_at": "2026-12-15T17:46:43.043412+00:00"
     },
     {
@@ -4418,7 +4418,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 119,
+      "pin_position": 118,
       "sort_at": "2026-12-15T17:46:42.043412+00:00"
     },
     {
@@ -4452,7 +4452,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 120,
+      "pin_position": 119,
       "sort_at": "2026-12-15T17:46:41.043412+00:00"
     },
     {
@@ -4486,7 +4486,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 121,
+      "pin_position": 120,
       "sort_at": "2026-12-15T17:46:40.043412+00:00"
     },
     {
@@ -4520,7 +4520,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 122,
+      "pin_position": 121,
       "sort_at": "2026-12-15T17:46:39.043412+00:00"
     },
     {
@@ -4550,7 +4550,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 123,
+      "pin_position": 122,
       "sort_at": "2026-12-15T17:46:38.043412+00:00"
     },
     {
@@ -4584,7 +4584,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 124,
+      "pin_position": 123,
       "sort_at": "2026-12-15T17:46:37.043412+00:00"
     },
     {
@@ -4618,7 +4618,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 125,
+      "pin_position": 124,
       "sort_at": "2026-12-15T17:46:36.043412+00:00"
     },
     {
@@ -4652,7 +4652,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 126,
+      "pin_position": 125,
       "sort_at": "2026-12-15T17:46:35.043412+00:00"
     },
     {
@@ -4686,7 +4686,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 127,
+      "pin_position": 126,
       "sort_at": "2026-12-15T17:46:34.043412+00:00"
     },
     {
@@ -4720,7 +4720,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 128,
+      "pin_position": 127,
       "sort_at": "2026-12-15T17:46:33.043412+00:00"
     },
     {
@@ -4754,7 +4754,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 129,
+      "pin_position": 128,
       "sort_at": "2026-12-15T17:46:32.043412+00:00"
     },
     {
@@ -4784,7 +4784,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 130,
+      "pin_position": 129,
       "sort_at": "2026-12-15T17:46:31.043412+00:00"
     },
     {
@@ -4814,9 +4814,9 @@
       "source": "viralstyle-known",
       "pin_position": 138,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:29.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Funny & Quotes"
       ]
@@ -4852,7 +4852,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 132,
+      "pin_position": 131,
       "sort_at": "2026-12-15T17:46:28.043412+00:00"
     },
     {
@@ -4886,7 +4886,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 133,
+      "pin_position": 132,
       "sort_at": "2026-12-15T17:46:27.043412+00:00"
     },
     {
@@ -4920,7 +4920,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 134,
+      "pin_position": 133,
       "sort_at": "2026-12-15T17:46:26.043412+00:00"
     },
     {
@@ -4954,7 +4954,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 135,
+      "pin_position": 134,
       "sort_at": "2026-12-15T17:46:25.043412+00:00"
     },
     {
@@ -4988,7 +4988,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 136,
+      "pin_position": 135,
       "sort_at": "2026-12-15T17:46:24.043412+00:00"
     },
     {
@@ -5022,7 +5022,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 137,
+      "pin_position": 136,
       "sort_at": "2026-12-15T17:46:23.043412+00:00"
     },
     {
@@ -5056,7 +5056,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 138,
+      "pin_position": 137,
       "sort_at": "2026-12-15T17:46:22.043412+00:00"
     },
     {
@@ -5090,7 +5090,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 139,
+      "pin_position": 138,
       "sort_at": "2026-12-15T17:46:21.043412+00:00"
     },
     {
@@ -5124,7 +5124,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 140,
+      "pin_position": 139,
       "sort_at": "2026-12-15T17:46:20.043412+00:00"
     },
     {
@@ -5158,7 +5158,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 142,
+      "pin_position": 141,
       "sort_at": "2026-12-15T17:46:18.043412+00:00"
     },
     {
@@ -5192,7 +5192,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 0,
+      "pin_position": 142,
       "sort_at": "2026-12-15T17:46:17.043412+00:00"
     },
     {
@@ -5604,9 +5604,9 @@
       "source": "viralstyle-known",
       "pin_position": 164,
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-16",
+      "last_seen": "2026-12-17",
       "sort_at": "2026-12-15T17:46:03.043412+00:00",
-      "last_verified": "2026-12-16",
+      "last_verified": "2026-12-17",
       "categories": [
         "Awareness & Beliefs"
       ]
@@ -6639,7 +6639,7 @@
       "id": "retro-purple-cat-cute-cartoon-tee-desig",
       "alt_id": "9AEYzY",
       "title": "Retro Purple Cat Cute Cartoon Tee Design",
-      "url": "https://viralstyle.com/nicolasanna/retro-purple-cat-cute-cartoon-tee-desig",
+      "url": "https://viralstyle.com/c/9AEYzY",
       "image": "https://assets.viralstyle.com/campaigns/63c0e3e4-39fc-3d44-0531-bf8e0bec0620/yppb2x-n8p3kd0-apoywl5-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6669,7 +6669,7 @@
       "id": "they-missed-one-salem-1692-vintage-typog",
       "alt_id": "aOy3lx",
       "title": "They Missed One Salem 1692 Vintage Typography Tee Design",
-      "url": "https://viralstyle.com/nicolasanna/they-missed-one-salem-1692-vintage-typog",
+      "url": "https://viralstyle.com/c/aOy3lx",
       "image": "https://assets.viralstyle.com/campaigns/ff00a913-870f-77c4-9955-18c01c2e7dcb/njw2qz-raym1x7-kzkdq7g-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6701,7 +6701,7 @@
       "id": "its-a-smith-thing-vintage-family-name",
       "alt_id": "YEJn3x",
       "title": "It's a Smith Thing Vintage Family Name Tee Design",
-      "url": "https://viralstyle.com/c/YEJn3x",
+      "url": "https://viralstyle.com/nicolasanna/its-a-smith-thing-vintage-family-name",
       "image": "https://assets.viralstyle.com/campaigns/e975e5ca-9f94-baf4-71a9-e6d13c1fa093/w25yqj-4anev4k-raymea6-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6761,7 +6761,7 @@
       "id": "hump-daaay-funny-camel-wednesday-humor",
       "alt_id": "qJy2Ly",
       "title": "Hump Daaay Funny Camel Wednesday Humor",
-      "url": "https://viralstyle.com/nicolasanna/hump-daaay-funny-camel-wednesday-humor",
+      "url": "https://viralstyle.com/c/qJy2Ly",
       "image": "https://assets.viralstyle.com/campaigns/bce2c517-3d8b-92f4-a12d-638ece68e39a/9armzq-apozqb5-onb8w4o-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6789,7 +6789,7 @@
       "id": "magic-school-bus-retro-cartoon-adventur",
       "alt_id": "GkJ96M",
       "title": "Magic School Bus Retro Cartoon Adventure Design",
-      "url": "https://viralstyle.com/nicolasanna/magic-school-bus-retro-cartoon-adventur",
+      "url": "https://viralstyle.com/c/GkJ96M",
       "image": "https://assets.viralstyle.com/campaigns/f602aa73-4122-a8e4-edf9-4dd34bc59664/3lmp9a-n8p5bpn-apozyp8-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6963,7 +6963,7 @@
       "price": 21.99,
       "source": "viralstyle-known",
       "title": "I Wasn't the Favorite Child Funny Family Humor T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/i-wasnt-the-favorite-child-funny-famil",
+      "url": "https://viralstyle.com/c/nJl17r",
       "alt_id": "nJl17r",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
@@ -7013,7 +7013,7 @@
       "id": "in-this-house-we-believe-funny-positive",
       "alt_id": "lw8B75",
       "title": "In This House We Believe Funny Positive Family Humor",
-      "url": "https://viralstyle.com/nicolasanna/in-this-house-we-believe-funny-positive",
+      "url": "https://viralstyle.com/c/lw8B75",
       "image": "https://assets.viralstyle.com/campaigns/a8e791d6-8c0c-2894-9148-69a50397712c/w25lbw-1mvkllk-58ybeze-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7069,7 +7069,7 @@
       "id": "girls-be-like-im-a-doll-funny-chucky-ho",
       "alt_id": "zp6Gml",
       "title": "Girls Be Like I'm a Doll Funny Chucky Horror Humor Shirt",
-      "url": "https://viralstyle.com/nicolasanna/girls-be-like-im-a-doll-funny-chucky-ho",
+      "url": "https://viralstyle.com/c/zp6Gml",
       "image": "https://assets.viralstyle.com/campaigns/aa99ebd6-be55-bbb4-4162-bbd68ce0e80c/yppmvk-4anp0ye-raybov9-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7125,7 +7125,7 @@
       "id": "big-scary-radical-left-agenda-equality",
       "alt_id": "oLvx0r",
       "title": "Big Scary Radical Left Agenda Equality Love Wins Funny Political Shirt",
-      "url": "https://viralstyle.com/nicolasanna/big-scary-radical-left-agenda-equality",
+      "url": "https://viralstyle.com/c/oLvx0r",
       "image": "https://assets.viralstyle.com/campaigns/c9f72f4d-f8a9-bfd4-e944-f22a2cf6431c/ovaxl5-a1yr5op-0m89wwq-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7153,7 +7153,7 @@
       "id": "im-nicer-than-my-face-looks-funny-sarc",
       "alt_id": "54VbxE",
       "title": "I'm Nicer Than My Face Looks Funny Sarcastic Quote Shirt",
-      "url": "https://viralstyle.com/nicolasanna/im-nicer-than-my-face-looks-funny-sarc",
+      "url": "https://viralstyle.com/c/54VbxE",
       "image": "https://assets.viralstyle.com/campaigns/827c3186-3b2a-6004-e508-2fef3ab5ac12/njwv80-qe19mqz-y0o315e-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7181,7 +7181,7 @@
       "id": "lk-know-vintage-distressed-circle-logo-t",
       "alt_id": "k5GpW6",
       "title": "LK KNOW Vintage Distressed Circle Logo TShirt",
-      "url": "https://viralstyle.com/nicolasanna/lk-know-vintage-distressed-circle-logo-t",
+      "url": "https://viralstyle.com/c/k5GpW6",
       "image": "https://assets.viralstyle.com/campaigns/f951a5cf-5535-f594-91bd-9a4dfb4b3994/z497qz-vkad0xn-jnyedr1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7209,7 +7209,7 @@
       "id": "blink-if-you-want-me-graphic-design",
       "alt_id": "m4vZRw",
       "title": "BLINK IF YOU WANT ME Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/blink-if-you-want-me-graphic-design",
+      "url": "https://viralstyle.com/c/m4vZRw",
       "image": "https://assets.viralstyle.com/campaigns/569e2b6f-aa54-1a94-4d9f-5fe897717b92/olxvxw-58y28lv-lkybee4-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10667,7 +10667,7 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/nicolasanna/im-havin-100-000-beers-funny-beer-mug",
+      "url": "https://viralstyle.com/c/JxamB0",
       "image": "https://assets.viralstyle.com/campaigns/3d20f050-82e8-5e34-21f4-8f9ecd6fbb15/ovad98-58yrw7k-vopxbme-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10717,7 +10717,7 @@
       "id": "obama-2028-political-humor-shirt-rules",
       "alt_id": "0YleLr",
       "title": "Obama 2028 Political Humor Shirt Rules Dont Exist Anymore Funny Patriotic Des",
-      "url": "https://viralstyle.com/nicolasanna/obama-2028-political-humor-shirt-rules",
+      "url": "https://viralstyle.com/c/0YleLr",
       "image": "https://assets.viralstyle.com/campaigns/24b48e56-f05f-a304-35f9-12e0e51b3290/jxg9gq-xxk0eym-8gzyemm-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10745,7 +10745,7 @@
       "id": "if-you-see-me-running-funny-sarcastic-hu",
       "alt_id": "vZXzMB",
       "title": "If You See Me Running Funny Sarcastic Humor Quote",
-      "url": "https://viralstyle.com/c/vZXzMB",
+      "url": "https://viralstyle.com/nicolasanna/if-you-see-me-running-funny-sarcastic-hu",
       "image": "https://assets.viralstyle.com/campaigns/0c45457e-3803-3b74-e1d0-6b2668c71373/bmbkbo-jnyoy90-2m9gyw7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10829,7 +10829,7 @@
       "id": "funny-sassy-quote-t-shirt-the-second-i",
       "alt_id": "k5Gz0G",
       "title": "Funny Sassy Quote T-Shirt The Second I Learn How to Argue Without Crying",
-      "url": "https://viralstyle.com/c/k5Gz0G",
+      "url": "https://viralstyle.com/nicolasanna/funny-sassy-quote-t-shirt-the-second-i",
       "image": "https://assets.viralstyle.com/campaigns/cd3f8b62-244b-3f94-e54f-74252a7e7384/zp2qnx-rexblav-eo3x9k9-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10969,7 +10969,7 @@
       "id": "colorful-hockey-team-logo-design",
       "alt_id": "JxamRZ",
       "title": "Colorful Hockey Team Logo Design",
-      "url": "https://viralstyle.com/nicolasanna/colorful-hockey-team-logo-design",
+      "url": "https://viralstyle.com/c/JxamRZ",
       "image": "https://assets.viralstyle.com/campaigns/fbded929-f057-6c14-b599-223f7b805a7c/x21qga-n8pxkl3-aporw50-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11025,7 +11025,7 @@
       "id": "gulf-of-mexico-sea-turtle-vintage-design",
       "alt_id": "vZXzOB",
       "title": "Gulf of Mexico Sea Turtle Vintage Design",
-      "url": "https://viralstyle.com/nicolasanna/gulf-of-mexico-sea-turtle-vintage-design",
+      "url": "https://viralstyle.com/c/vZXzOB",
       "image": "https://assets.viralstyle.com/campaigns/88ac337c-a631-cd24-8db6-6da51bf79603/xrbpmp-7lbznk2-zbl0z3z-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11137,7 +11137,7 @@
       "id": "chicken-game-funny-cartoon-chicken-humor",
       "alt_id": "6v61ZE",
       "title": "Chicken Game Funny Cartoon Chicken Humor",
-      "url": "https://viralstyle.com/nicolasanna/chicken-game-funny-cartoon-chicken-humor",
+      "url": "https://viralstyle.com/c/6v61ZE",
       "image": "https://assets.viralstyle.com/campaigns/0278d2e4-b114-67e4-4994-10215553fd7a/aomqka-n8pxrwp-pazb0l1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11165,7 +11165,7 @@
       "id": "that-one-please-funny-speech-bubble-desi",
       "alt_id": "8LbEox",
       "title": "That One Please Funny Speech Bubble Design",
-      "url": "https://viralstyle.com/nicolasanna/that-one-please-funny-speech-bubble-desi",
+      "url": "https://viralstyle.com/c/8LbEox",
       "image": "https://assets.viralstyle.com/campaigns/ee22c54f-c101-f3c4-359b-b36a96626d31/lwp9oz-aporoqg-onbg9xw-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11193,7 +11193,7 @@
       "id": "cute-cartoon-character-wheel-design",
       "alt_id": "nJlR3w",
       "title": "Cute Cartoon Character Wheel Design",
-      "url": "https://viralstyle.com/nicolasanna/cute-cartoon-character-wheel-design",
+      "url": "https://viralstyle.com/c/nJlR3w",
       "image": "https://assets.viralstyle.com/campaigns/8bfa4aec-4f8a-ea54-452a-4d50400680c4/jxgkb1-4an7nkp-raynr3b-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11221,7 +11221,7 @@
       "id": "a-womans-place-is-in-the-dome",
       "alt_id": "m4v2o0",
       "title": "A Woman's Place Is in the Dome",
-      "url": "https://viralstyle.com/nicolasanna/a-womans-place-is-in-the-dome",
+      "url": "https://viralstyle.com/c/m4v2o0",
       "image": "https://assets.viralstyle.com/campaigns/6a7ef71d-436f-7994-d964-acb574b53e05/ova3k8-yqypnzx-qe1lzvz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11249,7 +11249,7 @@
       "id": "dont-test-me-funny-quote",
       "alt_id": "7E9xa4",
       "title": "Don't Test Me Funny Quote",
-      "url": "https://viralstyle.com/nicolasanna/dont-test-me-funny-quote",
+      "url": "https://viralstyle.com/c/7E9xa4",
       "image": "https://assets.viralstyle.com/campaigns/4980855d-1148-79d4-c9d1-122e6f93af0f/7ev3aw-4an76z3-rayn0q7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11361,7 +11361,7 @@
       "id": "al-buqqis-texghanistan-funny-road-sign",
       "alt_id": "rnmOQa",
       "title": "Al Buqqi's Texghanistan Funny Road Sign",
-      "url": "https://viralstyle.com/nicolasanna/al-buqqis-texghanistan-funny-road-sign",
+      "url": "https://viralstyle.com/c/rnmOQa",
       "image": "https://assets.viralstyle.com/campaigns/848f6352-f624-8b44-59fb-b03b416d2d4b/qep52x-rexbgeg-eo3xmkq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11389,7 +11389,7 @@
       "id": "feel-the-bern-graphic",
       "alt_id": "8LbEPW",
       "title": "Feel the Bern Graphic",
-      "url": "https://viralstyle.com/nicolasanna/feel-the-bern-graphic",
+      "url": "https://viralstyle.com/c/8LbEPW",
       "image": "https://assets.viralstyle.com/campaigns/e6cdbe47-45b4-e424-c184-8d081cbe6557/d8nxpd-y0ojkkk-balrxov-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11417,7 +11417,7 @@
       "id": "i-did-that-texas-funny-political-design",
       "alt_id": "3LMpPW",
       "title": "I Did That Texas Funny Political Design",
-      "url": "https://viralstyle.com/nicolasanna/i-did-that-texas-funny-political-design",
+      "url": "https://viralstyle.com/c/3LMpPW",
       "image": "https://assets.viralstyle.com/campaigns/ef7c047d-c04a-0774-fded-74b164037a0f/rndz1o-yqy6jma-qe1lwo5-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11445,7 +11445,7 @@
       "id": "he-wanted-a-wall-funny-blue-map",
       "alt_id": "rnmOVe",
       "title": "He Wanted a Wall Funny Blue Map",
-      "url": "https://viralstyle.com/nicolasanna/he-wanted-a-wall-funny-blue-map",
+      "url": "https://viralstyle.com/c/rnmOVe",
       "image": "https://assets.viralstyle.com/campaigns/9d5e17b0-4f8a-2734-b549-e0626ac5eb06/yevx3r-wkq215o-6yp7xp4-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11473,7 +11473,7 @@
       "id": "basketball-victory-duo",
       "alt_id": "zp64VX",
       "title": "Basketball Victory Duo",
-      "url": "https://viralstyle.com/nicolasanna/basketball-victory-duo",
+      "url": "https://viralstyle.com/c/zp64VX",
       "image": "https://assets.viralstyle.com/campaigns/25cb803e-6db7-5654-4d91-c5ef2445d895/yevxqr-jnyvobr-2m9yxoz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11501,7 +11501,7 @@
       "id": "dont-bro-me-if-you-dont-know-me",
       "alt_id": "9AE2Yo",
       "title": "Don't Bro Me If You Don't Know Me",
-      "url": "https://viralstyle.com/nicolasanna/dont-bro-me-if-you-dont-know-me",
+      "url": "https://viralstyle.com/c/9AE2Yo",
       "image": "https://assets.viralstyle.com/campaigns/76772194-9604-eca4-e1cc-f742217f11b6/aombom-mxylba9-okbqy4k-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11529,7 +11529,7 @@
       "id": "funny-i-voted-political-humor-t-shirt-e",
       "alt_id": "W2PKx4",
       "title": "Funny I Voted Political Humor T-Shirt Election Day",
-      "url": "https://viralstyle.com/nicolasanna/funny-i-voted-political-humor-t-shirt-e",
+      "url": "https://viralstyle.com/c/W2PKx4",
       "image": "https://assets.viralstyle.com/campaigns/2d6e7d2b-2890-48a4-51f5-811babc17f2c/m5pwp1-1mvv7b3-58y1z3d-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11557,7 +11557,7 @@
       "id": "not-in-the-mood-approach-with-coffee-des",
       "alt_id": "QElxmX",
       "title": "Not In The Mood Approach With Coffee Design",
-      "url": "https://viralstyle.com/nicolasanna/not-in-the-mood-approach-with-coffee-des",
+      "url": "https://viralstyle.com/c/QElxmX",
       "image": "https://assets.viralstyle.com/campaigns/dae7c80d-21f1-63f4-89a9-e3e6114b02b7/qep9xx-7lbp6gq-zbl7eep-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11585,7 +11585,7 @@
       "id": "worlds-best-ex-gf-typography-design",
       "alt_id": "9AE2aP",
       "title": "World's Best Ex GF Typography Design",
-      "url": "https://viralstyle.com/nicolasanna/worlds-best-ex-gf-typography-design",
+      "url": "https://viralstyle.com/c/9AE2aP",
       "image": "https://assets.viralstyle.com/campaigns/6da54f8b-aedd-6b84-9184-d64d451a91ea/k5kza2-rex8vkb-eo3qxx6-front-large.jpg",
       "price": 22.99,
       "currency": "USD",
@@ -11613,7 +11613,7 @@
       "id": "not-that-white-typography-design",
       "alt_id": "7E9xmK",
       "title": "Not That White Typography Design",
-      "url": "https://viralstyle.com/nicolasanna/not-that-white-typography-design",
+      "url": "https://viralstyle.com/c/7E9xmK",
       "image": "https://assets.viralstyle.com/campaigns/e5656f55-1af2-cff4-05a9-b6f46e136730/olxwew-zqabmrg-wmve192-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11641,7 +11641,7 @@
       "id": "kk-slider-acoustic-guitar-graphic-desi",
       "alt_id": "3LMp25",
       "title": "K.K. Slider Acoustic Guitar Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/kk-slider-acoustic-guitar-graphic-desi",
+      "url": "https://viralstyle.com/c/3LMp25",
       "image": "https://assets.viralstyle.com/campaigns/da81886f-3364-a764-cdb4-67aae35a08cb/xrb13k-mby974k-xxknyda-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11697,7 +11697,7 @@
       "id": "tell-donald-i-want-him-to-know-it-was-me-top",
       "alt_id": "M51oLL",
       "title": "Tell Donald I Want Him To Know It Was Me T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/tell-donald-i-want-him-to-know-it-was-me-top",
+      "url": "https://viralstyle.com/c/M51oLL",
       "image": "https://assets.viralstyle.com/campaigns/ac4f360d-4199-ce64-3922-cff0398361fb/6vr8ym-xayrpqk-yqy6rea-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11865,7 +11865,7 @@
       "id": "im-white-but-im-not-that-kind-of-white",
       "alt_id": "aOy6qY",
       "title": "I'm White But I'm Not That Kind Of White T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/im-white-but-im-not-that-kind-of-white",
+      "url": "https://viralstyle.com/c/aOy6qY",
       "image": "https://assets.viralstyle.com/campaigns/202d907a-13e5-3ee4-d9ac-ee61e47911f0/1agnym-0m8omly-mby9axa-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11899,7 +11899,7 @@
       "price": 21.99,
       "source": "viralstyle-known",
       "title": "Habibi Call Me Senator T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/habibi-call-me-senator-t-shirt",
+      "url": "https://viralstyle.com/c/54VEeD",
       "alt_id": "54VEeD",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
@@ -11921,7 +11921,7 @@
       "id": "if-youre-happy-and-you-know-it-clap-you",
       "alt_id": "9AEq5Y",
       "title": "If You're Happy And You Know It Clap Your Oh Funny T-Rex T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/if-youre-happy-and-you-know-it-clap-you",
+      "url": "https://viralstyle.com/c/9AEq5Y",
       "image": "https://assets.viralstyle.com/campaigns/e621781c-2f41-a914-813b-e013bb7f2a46/e4dnrm-dvmawro-gn4vpax-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11949,7 +11949,7 @@
       "id": "gen-x-1965-1980-never-say-die-raised-on",
       "alt_id": "1ayBqR",
       "title": "Gen X 1965 1980 Never Say Die Raised On Neglect T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/gen-x-1965-1980-never-say-die-raised-on",
+      "url": "https://viralstyle.com/c/1ayBqR",
       "image": "https://assets.viralstyle.com/campaigns/baa35797-42b1-4b44-f9a7-d25b46d367e4/6vr1zm-pazqnqq-a1yxvlx-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11977,7 +11977,7 @@
       "id": "crazy-is-my-superpower-funny-pink-graff",
       "alt_id": "pG96KJ",
       "title": "Crazy Is My Superpower Funny Pink Graffiti Quote Graphic Tee",
-      "url": "https://viralstyle.com/nicolasanna/crazy-is-my-superpower-funny-pink-graff",
+      "url": "https://viralstyle.com/c/pG96KJ",
       "image": "https://assets.viralstyle.com/campaigns/5f219557-0798-1bc4-9148-650ca0dcc000/olxpxx-yqyx6b7-qe14ery-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12033,7 +12033,7 @@
       "id": "funny-rugby-player-gift",
       "alt_id": "e49bm6",
       "title": "Funny Rugby Player Gift",
-      "url": "https://viralstyle.com/nicolasanna/funny-rugby-player-gift",
+      "url": "https://viralstyle.com/c/e49bm6",
       "image": "https://assets.viralstyle.com/campaigns/1abb97a4-f94b-3594-6dc7-7367684ce787/yppr90-onb21xz-lknp8xr-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12117,7 +12117,7 @@
       "id": "i-would-bowl-a-perfect-game-funny-bowlin",
       "alt_id": "m4v6ze",
       "title": "I Would Bowl a Perfect Game Funny Bowling",
-      "url": "https://viralstyle.com/nicolasanna/i-would-bowl-a-perfect-game-funny-bowlin",
+      "url": "https://viralstyle.com/c/m4v6ze",
       "image": "https://assets.viralstyle.com/campaigns/607c29f8-7166-3554-45e8-f39a9e4e8986/qjpk7o-p9y26pr-n8prxwn-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12145,7 +12145,7 @@
       "id": "funny-adhd-ad720p-inflation-design",
       "alt_id": "0YlbXy",
       "title": "Funny ADHD AD720p Inflation Design",
-      "url": "https://viralstyle.com/nicolasanna/funny-adhd-ad720p-inflation-design",
+      "url": "https://viralstyle.com/c/0YlbXy",
       "image": "https://assets.viralstyle.com/campaigns/c0c480b8-72d9-c4e4-d55c-cf6c61f9b962/6vr1mv-yqyxvxd-qe14lrq-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12229,7 +12229,7 @@
       "id": "get-a-grip-dont-believe-the-blip",
       "alt_id": "9AEqBo",
       "title": "Get a Grip Don't Believe the Blip",
-      "url": "https://viralstyle.com/nicolasanna/get-a-grip-dont-believe-the-blip",
+      "url": "https://viralstyle.com/c/9AEqBo",
       "image": "https://assets.viralstyle.com/campaigns/f1676585-14af-49f4-c993-ee002a1d6234/qjpkbq-p9y2w1e-n8prw0w-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12257,7 +12257,7 @@
       "id": "i-can-see-but-i-cant-funny-sarcastic-qu",
       "alt_id": "wyXBEq",
       "title": "I Can See But I Can't Funny Sarcastic Quote",
-      "url": "https://viralstyle.com/nicolasanna/i-can-see-but-i-cant-funny-sarcastic-qu",
+      "url": "https://viralstyle.com/c/wyXBEq",
       "image": "https://assets.viralstyle.com/campaigns/63b80738-ae5e-ff04-ada8-8259fde0b5c1/rnd95o-evgb3be-vop4k0e-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12285,7 +12285,7 @@
       "id": "dont-flatter-yourself-funny-short-perso",
       "alt_id": "AGZD60",
       "title": "Don't Flatter Yourself Funny Short Person Quote",
-      "url": "https://viralstyle.com/nicolasanna/dont-flatter-yourself-funny-short-perso",
+      "url": "https://viralstyle.com/c/AGZD60",
       "image": "https://assets.viralstyle.com/campaigns/989de6ed-3372-0004-81e6-48002aadcf30/vkwyen-yqyvowq-qe1p75l-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -12369,7 +12369,7 @@
       "id": "donny-the-quicker-fucker-upper-funny-pol",
       "alt_id": "wyXBnV",
       "title": "Donny The Quicker Fucker Upper Funny Political Shirt",
-      "url": "https://viralstyle.com/nicolasanna/donny-the-quicker-fucker-upper-funny-pol",
+      "url": "https://viralstyle.com/c/wyXBnV",
       "image": "https://assets.viralstyle.com/campaigns/2dda6001-bbbf-6594-658d-97d88637838e/aomkmp-vkawnwa-jnygw5r-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12425,7 +12425,7 @@
       "id": "laid-back-donkey-ride",
       "alt_id": "231LWq",
       "title": "Laid Back Donkey Ride",
-      "url": "https://viralstyle.com/nicolasanna/laid-back-donkey-ride",
+      "url": "https://viralstyle.com/c/231LWq",
       "image": "https://assets.viralstyle.com/campaigns/1a3d33ac-bafa-55e4-b151-6b52c5ad066b/0yrdxg-dvmn5yk-gn4bo1e-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12453,7 +12453,7 @@
       "id": "did-you-get-paid-after-talking-about-me",
       "alt_id": "lw8a7Q",
       "title": "Did You Get Paid After Talking About Me Funny Savage Quote T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/did-you-get-paid-after-talking-about-me",
+      "url": "https://viralstyle.com/c/lw8a7Q",
       "image": "https://assets.viralstyle.com/campaigns/5ed885f1-cada-7a54-e564-64540ff8a052/bmbowq-pazre31-a1ym84m-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12481,7 +12481,7 @@
       "id": "blue-sky-santa-fe-retro-southwestern-de",
       "alt_id": "bMqO2R",
       "title": "Blue Sky Santa Fe Retro Southwestern Desert Vintage Graphic",
-      "url": "https://viralstyle.com/nicolasanna/blue-sky-santa-fe-retro-southwestern-de",
+      "url": "https://viralstyle.com/c/bMqO2R",
       "image": "https://assets.viralstyle.com/campaigns/045bd4c4-6a57-fea4-ad8a-91bb3b05111c/njwwbn-zqa9gxm-wmv5ka0-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12537,7 +12537,7 @@
       "id": "funny-personality-test-checklist-sarcas",
       "alt_id": "W2PpzJ",
       "title": "Funny Personality Test Checklist Sarcastic Humor Graphic Tee",
-      "url": "https://viralstyle.com/nicolasanna/funny-personality-test-checklist-sarcas",
+      "url": "https://viralstyle.com/c/W2PpzJ",
       "image": "https://assets.viralstyle.com/campaigns/ab87ff0b-0dd8-dbc4-3911-aaf71bcda223/gkbd5x-jnyg79a-2m9ozeb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12565,7 +12565,7 @@
       "id": "hip-hop-legend-tribute-vintage-rap-musi",
       "alt_id": "pG98DG",
       "title": "Hip Hop Legend Tribute Vintage Rap Music Collage Graphic",
-      "url": "https://viralstyle.com/nicolasanna/hip-hop-legend-tribute-vintage-rap-musi",
+      "url": "https://viralstyle.com/c/pG98DG",
       "image": "https://assets.viralstyle.com/campaigns/04ce3fd8-a1b7-88c4-9da4-372ee6215aa9/0yrdp4-bal97wo-3wkm1zq-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12593,7 +12593,7 @@
       "id": "mood-black-white-aesthetic-collage-gr",
       "alt_id": "m4v360",
       "title": "Mood Black White Aesthetic Collage Graphic Tee",
-      "url": "https://viralstyle.com/nicolasanna/mood-black-white-aesthetic-collage-gr",
+      "url": "https://viralstyle.com/c/m4v360",
       "image": "https://assets.viralstyle.com/campaigns/58f75b71-e31f-32e4-112d-d5587cb8f82d/z491o9-bxybmp7-rexdkgv-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12621,7 +12621,7 @@
       "id": "my-wife-is-brazilian-nothing-scares-me-f",
       "alt_id": "rnm9xa",
       "title": "My Wife Is Brazilian Nothing Scares Me Funny Husband Humor TShirt",
-      "url": "https://viralstyle.com/nicolasanna/my-wife-is-brazilian-nothing-scares-me-f",
+      "url": "https://viralstyle.com/c/rnm9xa",
       "image": "https://assets.viralstyle.com/campaigns/c572c87e-a0db-ce04-0579-f1f3070236a0/njwwar-8gzokpk-7lbvoq7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12649,7 +12649,7 @@
       "id": "morbidly-a-beast-vintage-distressed-typ",
       "alt_id": "GkJDDn",
       "title": "Morbidly a Beast Vintage Distressed Typography",
-      "url": "https://viralstyle.com/nicolasanna/morbidly-a-beast-vintage-distressed-typ",
+      "url": "https://viralstyle.com/c/GkJDDn",
       "image": "https://assets.viralstyle.com/campaigns/41e4a708-277a-2b64-bda0-9c86903e3419/23olkk-9m1oa4y-wkqyv11-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12705,7 +12705,7 @@
       "id": "department-of-unsolicited-male-disappoin",
       "alt_id": "YEJZZp",
       "title": "Department of Unsolicited Male Disappointment Funny Sarcastic Quote",
-      "url": "https://viralstyle.com/nicolasanna/department-of-unsolicited-male-disappoin",
+      "url": "https://viralstyle.com/c/YEJZZp",
       "image": "https://assets.viralstyle.com/campaigns/d4f651da-8cf1-73a4-0549-e7af7a0d3cdb/ovaw9k-lkybzb7-4anryem-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12789,7 +12789,7 @@
       "id": "bunch-of-pussies-cat-sketch",
       "alt_id": "PKx5PJ",
       "title": "Bunch Of Pussies Cat Sketch",
-      "url": "https://viralstyle.com/nicolasanna/bunch-of-pussies-cat-sketch",
+      "url": "https://viralstyle.com/c/PKx5PJ",
       "image": "https://assets.viralstyle.com/campaigns/c9e5302d-b57e-2384-3144-283bcaff2f93/6vrovj-rayb4we-kzka3pl-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12817,7 +12817,7 @@
       "id": "its-in-the-syllabus-funny-teacher-desig",
       "alt_id": "zp6xJ1",
       "title": "It's in the Syllabus Funny Teacher Design",
-      "url": "https://viralstyle.com/nicolasanna/its-in-the-syllabus-funny-teacher-desig",
+      "url": "https://viralstyle.com/c/zp6xJ1",
       "image": "https://assets.viralstyle.com/campaigns/2cedfd02-048f-1ee4-71f2-ab5b9f3ddfed/aomay4-jnyevv0-2m9nmg7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12961,7 +12961,7 @@
       "id": "gen-x-raised-on-hose-water-and-neglect",
       "alt_id": "9AEmLY",
       "title": "Gen X Raised on Hose Water and Neglect Funny Retro Vintage Design",
-      "url": "https://viralstyle.com/nicolasanna/gen-x-raised-on-hose-water-and-neglect",
+      "url": "https://viralstyle.com/c/9AEmLY",
       "image": "https://assets.viralstyle.com/campaigns/9c4debaf-1a31-8fb4-e5c8-8b4b53dcb8e5/23or2k-bxyrol7-rexkxwv-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13045,7 +13045,7 @@
       "id": "funny-confused-woman-sassy-reaction-sti",
       "alt_id": "BAL3PK",
       "title": "Funny Confused Woman Sassy Reaction Sticker Design",
-      "url": "https://viralstyle.com/nicolasanna/funny-confused-woman-sassy-reaction-sti",
+      "url": "https://viralstyle.com/c/BAL3PK",
       "image": "https://assets.viralstyle.com/campaigns/4dfd24c3-8a69-fa94-bd1b-656cf1e3020c/0yre5q-wkqzxyp-6ypzegq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13073,7 +13073,7 @@
       "id": "dont-care-didnt-ask-funny-hyunjin-mem",
       "alt_id": "8LbDz0",
       "title": "Don't Care Didn't Ask Funny Hyunjin Meme",
-      "url": "https://viralstyle.com/nicolasanna/dont-care-didnt-ask-funny-hyunjin-mem",
+      "url": "https://viralstyle.com/c/8LbDz0",
       "image": "https://assets.viralstyle.com/campaigns/1522495f-ff29-cff4-b198-9210ba2105b9/njw1ln-bxyrl6m-rexkeok-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13101,7 +13101,7 @@
       "id": "ms-rachel-against-the-machine-the-fight",
       "alt_id": "BALDo1",
       "title": "Ms. Rachel Against the Machine The Fight for All Children",
-      "url": "https://viralstyle.com/nicolasanna/ms-rachel-against-the-machine-the-fight",
+      "url": "https://viralstyle.com/c/BALDo1",
       "image": "https://assets.viralstyle.com/campaigns/daa84f83-cf1e-c3d4-01f3-b79d347043fe/ypp1vk-vop4qbe-xayb61k-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13129,7 +13129,7 @@
       "id": "hillman-college-vintage-retro-university",
       "alt_id": "RqLvpk",
       "title": "Hillman College Vintage Retro University Sweatshirt Design",
-      "url": "https://viralstyle.com/nicolasanna/hillman-college-vintage-retro-university",
+      "url": "https://viralstyle.com/c/RqLvpk",
       "image": "https://assets.viralstyle.com/campaigns/fd44d387-9baf-b7c4-a986-c13241f8bc4d/m4e3ae-6ypzyz4-k2maxwm-front-large.jpg",
       "price": 36.99,
       "currency": "USD",
@@ -13157,7 +13157,7 @@
       "id": "menace-casell-lightning-smoke-graphic",
       "alt_id": "Ov6W09",
       "title": "Menace Casell Lightning Smoke Graphic",
-      "url": "https://viralstyle.com/nicolasanna/menace-casell-lightning-smoke-graphic",
+      "url": "https://viralstyle.com/c/Ov6W09",
       "image": "https://assets.viralstyle.com/campaigns/a59fccfc-de35-4004-d965-0678d2c1f8d9/z491ko-mbyw4wj-xxk1l2y-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13185,7 +13185,7 @@
       "id": "alaska-halibut-kickin-butt-vintage-fish",
       "alt_id": "QEl884",
       "title": "Alaska Halibut Kickin Butt Vintage Fishing Humor",
-      "url": "https://viralstyle.com/nicolasanna/alaska-halibut-kickin-butt-vintage-fish",
+      "url": "https://viralstyle.com/c/QEl884",
       "image": "https://assets.viralstyle.com/campaigns/7888e64a-37c7-1d14-3983-68ce8af29e87/vkwy1m-dvme8rx-gn4bzll-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13213,7 +13213,7 @@
       "id": "alabama-crimson-red-letter-a-graphic",
       "alt_id": "JxaDZQ",
       "title": "Alabama Crimson Red Letter A Graphic",
-      "url": "https://viralstyle.com/nicolasanna/alabama-crimson-red-letter-a-graphic",
+      "url": "https://viralstyle.com/c/JxaDZQ",
       "image": "https://assets.viralstyle.com/campaigns/f3375bc7-3664-3824-e9ff-c6d60fd55c52/agvazg-2m9nreb-9m1omey-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -13269,7 +13269,7 @@
       "id": "funny-retro-foot-clinic-cartoon-logo",
       "alt_id": "BALD85",
       "title": "Funny Retro Foot Clinic Cartoon Logo",
-      "url": "https://viralstyle.com/nicolasanna/funny-retro-foot-clinic-cartoon-logo",
+      "url": "https://viralstyle.com/c/BALD85",
       "image": "https://assets.viralstyle.com/campaigns/17461057-f7ab-31e4-b5b0-efad746d2893/rqprl7-kzka8ba-qklxklx-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13297,7 +13297,7 @@
       "id": "ankylosing-spondylitis-warrior-funny-aw",
       "alt_id": "vZXpAK",
       "title": "Ankylosing Spondylitis Warrior Funny Awareness Ribbon Shirt",
-      "url": "https://viralstyle.com/nicolasanna/ankylosing-spondylitis-warrior-funny-aw",
+      "url": "https://viralstyle.com/c/vZXpAK",
       "image": "https://assets.viralstyle.com/campaigns/fb9523a5-1623-d6a4-f907-325ec0a75af0/k5kp8j-3wky6d5-dvmejxd-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -13325,7 +13325,7 @@
       "id": "but-im-a-weird-baker-funny-baking-love",
       "alt_id": "nJlWA0",
       "title": "But I'm a Weird Baker Funny Baking Lover Shirt",
-      "url": "https://viralstyle.com/nicolasanna/but-im-a-weird-baker-funny-baking-love",
+      "url": "https://viralstyle.com/c/nJlWA0",
       "image": "https://assets.viralstyle.com/campaigns/7fffec31-b582-8754-31a4-009120c00d09/ba931k-evgm28y-vopb9gb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13381,7 +13381,7 @@
       "id": "its-not-hoarding-if-its-vinyl",
       "alt_id": "W2Po8a",
       "title": "It's Not Hoarding If It's Vinyl",
-      "url": "https://viralstyle.com/nicolasanna/its-not-hoarding-if-its-vinyl",
+      "url": "https://viralstyle.com/c/W2Po8a",
       "image": "https://assets.viralstyle.com/campaigns/9cc6db19-9424-4884-195a-017d2f10f00d/e4dnqm-2m9q6zp-9m1ro3o-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13443,7 +13443,7 @@
       "price": 21.99,
       "source": "viralstyle-known",
       "title": "Sparkling Grillz Glam Funny Girl Aesthetic",
-      "url": "https://viralstyle.com/nicolasanna/sparkling-grillz-glam-funny-girl-aesthet",
+      "url": "https://viralstyle.com/c/aOy62a",
       "alt_id": "aOy62a",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
@@ -13465,7 +13465,7 @@
       "id": "basketball-legends-all-stars-vintage-des",
       "alt_id": "YEJAnk",
       "title": "Basketball Legends All Stars Vintage Design",
-      "url": "https://viralstyle.com/nicolasanna/basketball-legends-all-stars-vintage-des",
+      "url": "https://viralstyle.com/c/YEJAnk",
       "image": "https://assets.viralstyle.com/campaigns/63bcc9a7-7440-5634-9d79-02e7cb5e0794/gkb8yx-okb2ad4-balqrz1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13521,7 +13521,7 @@
       "id": "fannie-lou-hamer-vintage-political-histo",
       "alt_id": "QElo0Z",
       "title": "Fannie Lou Hamer Vintage Political History Activist Graphic",
-      "url": "https://viralstyle.com/nicolasanna/fannie-lou-hamer-vintage-political-histo",
+      "url": "https://viralstyle.com/c/QElo0Z",
       "image": "https://assets.viralstyle.com/campaigns/3734be8e-d936-e2a4-5d07-bd8addbb428d/pk61ae-qe145o5-y0o80q5-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13549,7 +13549,7 @@
       "id": "funny-awkwardness-humor-i-dont-need-to",
       "alt_id": "bMq69l",
       "title": "Funny Awkwardness Humor I Don't Need to Flirt Graphic Tee",
-      "url": "https://viralstyle.com/nicolasanna/funny-awkwardness-humor-i-dont-need-to",
+      "url": "https://viralstyle.com/c/bMq69l",
       "image": "https://assets.viralstyle.com/campaigns/524b1711-89bc-5364-ddd7-25233f6c61b3/kjanaz-xxk5nzv-8gzxgwz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13633,7 +13633,7 @@
       "id": "back-in-my-obnoxiously-texan-era-t-shirt",
       "alt_id": "0YlbqY",
       "title": "Back in My Obnoxiously Texan Era T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/back-in-my-obnoxiously-texan-era-t-shirt",
+      "url": "https://viralstyle.com/c/0YlbqY",
       "image": "https://assets.viralstyle.com/campaigns/ea200c7a-812d-01c4-1ddb-d1706676edf8/yevx71-58y1b99-lkygya3-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13667,7 +13667,7 @@
       "price": 21.99,
       "source": "viralstyle-known",
       "title": "Always Late But Pretty Sure Worth The Wait T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/always-late-but-pretty-sure-worth-the-wa",
+      "url": "https://viralstyle.com/c/QEloG4",
       "alt_id": "QEloG4",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
@@ -13745,7 +13745,7 @@
       "id": "dont-tell-hongjoong-graphic-design",
       "alt_id": "KJ3nWR",
       "title": "Don't Tell Hongjoong Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/dont-tell-hongjoong-graphic-design",
+      "url": "https://viralstyle.com/c/KJ3nWR",
       "image": "https://assets.viralstyle.com/campaigns/77b71715-6f72-d794-e519-ac742e8ecff6/pk6v6p-4anejwv-ray4jrk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13801,7 +13801,7 @@
       "id": "funny-facepalm-political-humor",
       "alt_id": "GkJ89q",
       "title": "Funny Facepalm Political Humor",
-      "url": "https://viralstyle.com/nicolasanna/funny-facepalm-political-humor",
+      "url": "https://viralstyle.com/c/GkJ89q",
       "image": "https://assets.viralstyle.com/campaigns/2572ce17-8f8c-8c44-a938-28dbe19c310b/ova8m5-evgzywe-vop0qqe-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13885,7 +13885,7 @@
       "id": "creepy-puppet-horror-night-design",
       "alt_id": "8LbEVo",
       "title": "Creepy Puppet Horror Night Design",
-      "url": "https://viralstyle.com/nicolasanna/creepy-puppet-horror-night-design",
+      "url": "https://viralstyle.com/c/8LbEVo",
       "image": "https://assets.viralstyle.com/campaigns/22d339a4-1c6c-4e34-6197-954d4dce99ed/3lm3ww-dvmojkk-gn46xqe-front-large.jpg",
       "price": 25.0,
       "currency": "USD",
@@ -13969,7 +13969,7 @@
       "id": "fall-japanese-red-typography",
       "alt_id": "e49nVK",
       "title": "Fall Japanese Red Typography",
-      "url": "https://viralstyle.com/nicolasanna/fall-japanese-red-typography",
+      "url": "https://viralstyle.com/c/e49nVK",
       "image": "https://assets.viralstyle.com/campaigns/0c9d5b1c-918a-f554-b189-715f55c29392/lwpzk5-y0obwz3-bxy5ma6-front-large.jpg",
       "price": 25.0,
       "currency": "USD",
@@ -14025,7 +14025,7 @@
       "id": "gothic-reaper-and-ghosts-dark-fantasy-ar",
       "alt_id": "vZXGzB",
       "title": "Gothic Reaper and Ghosts Dark Fantasy Art",
-      "url": "https://viralstyle.com/nicolasanna/gothic-reaper-and-ghosts-dark-fantasy-ar",
+      "url": "https://viralstyle.com/c/vZXGzB",
       "image": "https://assets.viralstyle.com/campaigns/e9bbddaf-c71b-2a34-3de7-97a225bacd2a/rqp8ka-okbqrz1-balr7vo-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14053,7 +14053,7 @@
       "id": "im-proof-therapy-works-funny-quote",
       "alt_id": "6v61aM",
       "title": "I'm Proof Therapy Works Funny Quote",
-      "url": "https://viralstyle.com/nicolasanna/im-proof-therapy-works-funny-quote",
+      "url": "https://viralstyle.com/c/6v61aM",
       "image": "https://assets.viralstyle.com/campaigns/e07276c8-f7a9-31c4-2184-6e05e7f424bf/olxyvw-y0ojake-bxy53wk-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -14137,7 +14137,7 @@
       "id": "funny-vote-cartoon-t-shirt-design",
       "alt_id": "QEl9rZ",
       "title": "Funny Vote Cartoon T-Shirt Design",
-      "url": "https://viralstyle.com/nicolasanna/funny-vote-cartoon-t-shirt-design",
+      "url": "https://viralstyle.com/c/QEl9rZ",
       "image": "https://assets.viralstyle.com/campaigns/c02bf5b9-b58b-6844-a9a0-a089963cab92/6vralq-mbygxxa-xxkr0pz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14193,7 +14193,7 @@
       "id": "funny-grumpy-cat-sorry-my-cat-said-no-t",
       "alt_id": "54V5pK",
       "title": "Funny Grumpy Cat Sorry, My Cat Said No T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-grumpy-cat-sorry-my-cat-said-no-t",
+      "url": "https://viralstyle.com/c/54V5pK",
       "image": "https://assets.viralstyle.com/campaigns/d907bafd-12e3-d0b4-0db7-4fc696e85e65/m4epve-k2myvwq-pazb922-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14221,7 +14221,7 @@
       "id": "funny-captain-save-a-ho-superhero-parody",
       "alt_id": "m4vDJ0",
       "title": "Funny Captain Save A Ho Superhero Parody Graphic T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-captain-save-a-ho-superhero-parody",
+      "url": "https://viralstyle.com/c/m4vDJ0",
       "image": "https://assets.viralstyle.com/campaigns/94d10a28-e89c-0604-09b2-a7442d617d53/3lm9qy-p9yjb5q-n8pxlnp-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14249,7 +14249,7 @@
       "id": "funny-dinosaur-taco-lover-im-just-her",
       "alt_id": "RqLkXb",
       "title": "Funny Dinosaur Taco Lover I'm Just Here for the Tacos T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-dinosaur-taco-lover-im-just-her",
+      "url": "https://viralstyle.com/c/RqLkXb",
       "image": "https://assets.viralstyle.com/campaigns/320a910a-bc0f-2ac4-2564-57cbe141013a/lzvn51-k2myvwr-pazb9ob-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14277,7 +14277,7 @@
       "id": "heirloom-coonery-vintage-southern-humor",
       "alt_id": "M51Wwn",
       "title": "Heirloom Coonery Vintage Southern Humor T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/heirloom-coonery-vintage-southern-humor",
+      "url": "https://viralstyle.com/c/M51Wwn",
       "image": "https://assets.viralstyle.com/campaigns/dd653507-6e43-99f4-3549-424ec46f7784/m5pyy9-wmv4m76-vka63ow-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14305,7 +14305,7 @@
       "id": "funny-whole-speedometer-racing-car-humor",
       "alt_id": "pG9zB2",
       "title": "Funny Whole Speedometer Racing Car Humor T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-whole-speedometer-racing-car-humor",
+      "url": "https://viralstyle.com/c/pG9zB2",
       "image": "https://assets.viralstyle.com/campaigns/431109ac-b901-18f4-f1f7-664088c32889/w25qo0-lkyjkbb-4ang97x-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14417,7 +14417,7 @@
       "id": "i-have-sexdaily-dyslexia-funny-sarcastic",
       "alt_id": "QEl9L6",
       "title": "I Have Sexdaily Dyslexia Funny Sarcastic Humor T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/i-have-sexdaily-dyslexia-funny-sarcastic",
+      "url": "https://viralstyle.com/c/QEl9L6",
       "image": "https://assets.viralstyle.com/campaigns/ead8db8c-00e2-b0a4-cd0f-2dd0ce13640e/e4dpq2-xayy8yo-yqypa12-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14473,7 +14473,7 @@
       "id": "first-coffee-then-chaos-raccoon-funny-co",
       "alt_id": "KJ3awp",
       "title": "First Coffee Then Chaos Raccoon Funny Coffee Lover Design",
-      "url": "https://viralstyle.com/nicolasanna/first-coffee-then-chaos-raccoon-funny-co",
+      "url": "https://viralstyle.com/c/KJ3awp",
       "image": "https://assets.viralstyle.com/campaigns/87b6341f-0f9c-95a4-2dce-2a4489cd9dc9/xrbk1n-evg9yzo-vopxye8-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14529,7 +14529,7 @@
       "id": "funny-office-humor-when-you-know-they-ta",
       "alt_id": "wyXzM1",
       "title": "Funny Office Humor When You Know They Talk About You T-Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-office-humor-when-you-know-they-ta",
+      "url": "https://viralstyle.com/c/wyXzM1",
       "image": "https://assets.viralstyle.com/campaigns/dad9c7e5-adfd-8f44-3139-52f1d4eb6d59/0yr5ry-y0owmze-bxy4vak-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14613,7 +14613,7 @@
       "id": "forever-the-free-state-freedom-celebrati",
       "alt_id": "m4vDqZ",
       "title": "Forever The Free State Freedom Celebration Graphic Patriotic Vintage Style",
-      "url": "https://viralstyle.com/nicolasanna/forever-the-free-state-freedom-celebrati",
+      "url": "https://viralstyle.com/c/m4vDqZ",
       "image": "https://assets.viralstyle.com/campaigns/0ac18d4d-d66c-3404-11fa-cef46164b9ba/eob3ba-n8pk1x9-apome3j-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14669,7 +14669,7 @@
       "id": "apologies-accepted-access-denied-funny-s",
       "alt_id": "k5Gzew",
       "title": "Apologies Accepted Access Denied Funny Sarcastic Quote Vintage Distressed Design",
-      "url": "https://viralstyle.com/nicolasanna/apologies-accepted-access-denied-funny-s",
+      "url": "https://viralstyle.com/c/k5Gzew",
       "image": "https://assets.viralstyle.com/campaigns/5342f24f-c191-94b4-0131-43c30f6813de/pgrkyq-6ypgkem-k2m688p-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -14697,7 +14697,7 @@
       "id": "im-kyle-clark-vintage-distressed-varsit",
       "alt_id": "AGZE2G",
       "title": "I'm Kyle Clark Vintage Distressed Varsity Name Design Red White Black",
-      "url": "https://viralstyle.com/nicolasanna/im-kyle-clark-vintage-distressed-varsit",
+      "url": "https://viralstyle.com/c/AGZE2G",
       "image": "https://assets.viralstyle.com/campaigns/d130751d-4b93-f454-ad3e-86eec1f06220/pgrkyl-rex4ok7-eo3gyxm-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14753,7 +14753,7 @@
       "id": "hi-hater-bye-hater-funny-sarcastic-quote",
       "alt_id": "nJlzZr",
       "title": "Hi Hater Bye Hater Funny Sarcastic Quote",
-      "url": "https://viralstyle.com/nicolasanna/hi-hater-bye-hater-funny-sarcastic-quote",
+      "url": "https://viralstyle.com/c/nJlzZr",
       "image": "https://assets.viralstyle.com/campaigns/ce80e523-4cd4-7234-f146-f5096fc54370/3lmzwr-qe1kweq-y0oweak-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14809,7 +14809,7 @@
       "id": "epilepsy-awareness-funny-low-energy-sar",
       "alt_id": "QEl5VY",
       "title": "Epilepsy Awareness Funny Low Energy Sarcastic Humor",
-      "url": "https://viralstyle.com/nicolasanna/epilepsy-awareness-funny-low-energy-sar",
+      "url": "https://viralstyle.com/c/QEl5VY",
       "image": "https://assets.viralstyle.com/campaigns/a374dfc3-9ddd-0544-99c7-79fb1155c558/8ll3ao-6ypzmqm-k2mmamb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14837,7 +14837,7 @@
       "id": "bruh-english-bulldog-funny-dog-lover-gr",
       "alt_id": "54Ve41",
       "title": "Bruh English Bulldog Funny Dog Lover Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/bruh-english-bulldog-funny-dog-lover-gr",
+      "url": "https://viralstyle.com/c/54Ve41",
       "image": "https://assets.viralstyle.com/campaigns/bab5cd01-ee89-a964-49cc-e0b645b408db/ypp5m6-bxyplyz-rexpelb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14865,7 +14865,7 @@
       "id": "im-the-sister-with-fiftyleven-kids-funn",
       "alt_id": "k5GvZA",
       "title": "Im the Sister with Fiftyleven Kids Funny Big Family Humor Design",
-      "url": "https://viralstyle.com/nicolasanna/im-the-sister-with-fiftyleven-kids-funn",
+      "url": "https://viralstyle.com/c/k5GvZA",
       "image": "https://assets.viralstyle.com/campaigns/77012e65-fdea-b3f4-694c-1f727dc6ddf9/aomold-k2mmg0z-pazxaol-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14893,7 +14893,7 @@
       "id": "elect-black-women-bold-empowerment-and-v",
       "alt_id": "oLvKkX",
       "title": "Elect Black Women Bold Empowerment and Voting Rights Design",
-      "url": "https://viralstyle.com/nicolasanna/elect-black-women-bold-empowerment-and-v",
+      "url": "https://viralstyle.com/c/oLvKkX",
       "image": "https://assets.viralstyle.com/campaigns/cef4665a-f798-4b84-e180-a2cd035d548c/wyy3mr-wkq11bq-6yp6xax-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14921,7 +14921,7 @@
       "id": "long-dong-daddy-from-cincinnati-funny",
       "alt_id": "GkJ51L",
       "title": "Long Dong Daddy from Cincinnati Funny Bold Typography Design",
-      "url": "https://viralstyle.com/nicolasanna/long-dong-daddy-from-cincinnati-funny",
+      "url": "https://viralstyle.com/c/GkJ51L",
       "image": "https://assets.viralstyle.com/campaigns/4f7bed09-ec7b-9fa4-392d-73e3e4b8055d/m5p399-okbaabl-ballyzd-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14949,7 +14949,7 @@
       "id": "cancer-fighter-pink-ribbon-strength-and",
       "alt_id": "1ay80A",
       "title": "Cancer Fighter Pink Ribbon Strength and Hope Awareness Design",
-      "url": "https://viralstyle.com/nicolasanna/cancer-fighter-pink-ribbon-strength-and",
+      "url": "https://viralstyle.com/c/1ay80A",
       "image": "https://assets.viralstyle.com/campaigns/5c00aed0-8d3d-7f54-ddb1-7bc0d45b3466/rqp9ba-ray55qj-kzkgn82-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14977,7 +14977,7 @@
       "id": "i-identify-as-a-threat-funny-sarcastic",
       "alt_id": "BALOyX",
       "title": "I Identify as a Threat Funny Sarcastic Humor Typography Design",
-      "url": "https://viralstyle.com/nicolasanna/i-identify-as-a-threat-funny-sarcastic",
+      "url": "https://viralstyle.com/c/BALOyX",
       "image": "https://assets.viralstyle.com/campaigns/9b7129c5-2797-2df4-558d-dfa6972d6404/eobxpy-xxkoo1a-8gzbq7x-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15005,7 +15005,7 @@
       "id": "dump-him-funny-sassy-girl-power-retro-ty",
       "alt_id": "7E9pez",
       "title": "Dump Him Funny Sassy Girl Power Retro Typography Design",
-      "url": "https://viralstyle.com/nicolasanna/dump-him-funny-sassy-girl-power-retro-ty",
+      "url": "https://viralstyle.com/c/7E9pez",
       "image": "https://assets.viralstyle.com/campaigns/95f8b435-1953-f1e4-8101-bce11ed0b085/0yrx94-balbax1-3wkmnqr-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15061,7 +15061,7 @@
       "id": "just-a-dad-who-always-came-back-with-the",
       "alt_id": "rnmQAV",
       "title": "Just a Dad Who Always Came Back with the Milk Funny Skeleton Dad",
-      "url": "https://viralstyle.com/nicolasanna/just-a-dad-who-always-came-back-with-the",
+      "url": "https://viralstyle.com/c/rnmQAV",
       "image": "https://assets.viralstyle.com/campaigns/acb17619-0eaa-6154-152c-a954c705c509/4zrb43-mxy1k4l-okb6oe5-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15145,7 +15145,7 @@
       "id": "kind-of-rude-potato-funny-retro-typograp",
       "alt_id": "0Yl5Xy",
       "title": "Kind of Rude Potato Funny Retro Typography",
-      "url": "https://viralstyle.com/nicolasanna/kind-of-rude-potato-funny-retro-typograp",
+      "url": "https://viralstyle.com/c/0Yl5Xy",
       "image": "https://assets.viralstyle.com/campaigns/cbf7a5f8-19ce-ae04-b945-0e31610c61d5/1ageym-qe1yzzm-y0oex2x-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15229,7 +15229,7 @@
       "id": "funny-high-school-reunion-joke-vintage",
       "alt_id": "BALO6D",
       "title": "Funny High School Reunion Joke Vintage Red Ribbon Graphic Tee",
-      "url": "https://viralstyle.com/nicolasanna/funny-high-school-reunion-joke-vintage",
+      "url": "https://viralstyle.com/c/BALO6D",
       "image": "https://assets.viralstyle.com/campaigns/e0fd05af-6db2-5884-1912-838e5e82afbc/1ag1oe-lkywpr7-4anmmmm-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -15257,7 +15257,7 @@
       "id": "funny-italian-girl-quote-graphic-tee-sar",
       "alt_id": "BALO2K",
       "title": "Funny Italian Girl Quote Graphic Tee Sarcastic Facial Expression Shirt",
-      "url": "https://viralstyle.com/nicolasanna/funny-italian-girl-quote-graphic-tee-sar",
+      "url": "https://viralstyle.com/c/BALO2K",
       "image": "https://assets.viralstyle.com/campaigns/98a9eea3-014e-4a84-ed7a-e6f9ebf3940e/pgr0ma-apozob9-onbv9qb-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -15285,7 +15285,7 @@
       "id": "funny-deer-hunting-humor-distressed-typo",
       "alt_id": "QEl18Z",
       "title": "Funny Deer Hunting Humor Distressed Typography Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/funny-deer-hunting-humor-distressed-typo",
+      "url": "https://viralstyle.com/c/QEl18Z",
       "image": "https://assets.viralstyle.com/campaigns/5bb4d3f5-fdd7-b614-7977-f01c20a89668/x21x9m-0m8l0vy-mbyv6we-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15313,7 +15313,7 @@
       "id": "funny-dog-humor-distressed-typography-gr",
       "alt_id": "bMqkOl",
       "title": "Funny Dog Humor Distressed Typography Graphic Design",
-      "url": "https://viralstyle.com/nicolasanna/funny-dog-humor-distressed-typography-gr",
+      "url": "https://viralstyle.com/c/bMqkOl",
       "image": "https://assets.viralstyle.com/campaigns/e044ff7c-18e3-e5e4-a54d-bbc8db1cf213/rqply6-mxy174a-okb6opk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -15496,7 +15496,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited Edition",
-      "source": "viralstyle-known",
+      "source": "viralstyle-collection",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-17",
       "alt_id": "W2m5xG",
