@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-16T18:55:33.841222+00:00",
+  "last_run": "2026-12-17T00:37:35.505357+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -40,6 +40,7 @@
     "https://viralstyle.com/c/1ay8xL",
     "https://viralstyle.com/c/1ayBDL",
     "https://viralstyle.com/c/1ayBqR",
+    "https://viralstyle.com/c/1ayXmz",
     "https://viralstyle.com/c/1ayYRE",
     "https://viralstyle.com/c/1aymRz",
     "https://viralstyle.com/c/1ayn0w",
@@ -72,6 +73,7 @@
     "https://viralstyle.com/c/3LMp25",
     "https://viralstyle.com/c/3LMpPW",
     "https://viralstyle.com/c/4ZMBq9",
+    "https://viralstyle.com/c/4ZMXlv",
     "https://viralstyle.com/c/4ZMlkE",
     "https://viralstyle.com/c/4ZZXbx",
     "https://viralstyle.com/c/4ZZnOP",
@@ -90,6 +92,7 @@
     "https://viralstyle.com/c/544xvV",
     "https://viralstyle.com/c/54V5pK",
     "https://viralstyle.com/c/54VEeD",
+    "https://viralstyle.com/c/54VXeK",
     "https://viralstyle.com/c/54VZKD",
     "https://viralstyle.com/c/54VZqK",
     "https://viralstyle.com/c/54VbxE",
@@ -177,6 +180,7 @@
     "https://viralstyle.com/c/EOA3Wy",
     "https://viralstyle.com/c/EOA62z",
     "https://viralstyle.com/c/EOAWMz",
+    "https://viralstyle.com/c/EOAX3y",
     "https://viralstyle.com/c/EOAobK",
     "https://viralstyle.com/c/EOAq2D",
     "https://viralstyle.com/c/EOOGJD",
@@ -187,6 +191,7 @@
     "https://viralstyle.com/c/GkJ8R7",
     "https://viralstyle.com/c/GkJ96M",
     "https://viralstyle.com/c/GkJDDn",
+    "https://viralstyle.com/c/GkJQRM",
     "https://viralstyle.com/c/GkJRAM",
     "https://viralstyle.com/c/Gkk2L7",
     "https://viralstyle.com/c/Gkk8y7",
@@ -217,6 +222,7 @@
     "https://viralstyle.com/c/KJJKOA",
     "https://viralstyle.com/c/KJJw6A",
     "https://viralstyle.com/c/LZWBG7",
+    "https://viralstyle.com/c/LZWXla",
     "https://viralstyle.com/c/LZWnDK",
     "https://viralstyle.com/c/LZWnL1",
     "https://viralstyle.com/c/M51Wwn",
@@ -281,6 +287,7 @@
     "https://viralstyle.com/c/XrrLDB",
     "https://viralstyle.com/c/XrrLwk",
     "https://viralstyle.com/c/XrrO4W",
+    "https://viralstyle.com/c/XrrYwQ",
     "https://viralstyle.com/c/YEEA32",
     "https://viralstyle.com/c/YEEZkp",
     "https://viralstyle.com/c/YEEeoQ",
@@ -431,6 +438,7 @@
     "https://viralstyle.com/c/rnmQ2L",
     "https://viralstyle.com/c/rnmQAV",
     "https://viralstyle.com/c/rnmQz4",
+    "https://viralstyle.com/c/rnmrZ7",
     "https://viralstyle.com/c/rnnOGL",
     "https://viralstyle.com/c/vZX21K",
     "https://viralstyle.com/c/vZX2QR",
@@ -725,270 +733,270 @@
     "https://viralstyle.com/nicolasanna/you-dont-scare-me-i-was-raised-by-a-mot",
     "https://viralstyle.com/nicolasanna/zero-district-0-fitness-club-tee-retro"
   ],
-  "fetched_pages_last_run": 1,
+  "fetched_pages_last_run": 2,
   "known_cursor": 0,
-  "known_candidates": 975,
-  "known_checked_last_run": 99,
-  "known_verified_last_run": 99,
-  "known_rejected_last_run": 0,
-  "pinterest_pins_last_run": 864,
-  "pinterest_candidates_last_run": 629,
-  "marketplace_cursor": 2448,
+  "known_candidates": 987,
+  "known_checked_last_run": 172,
+  "known_verified_last_run": 168,
+  "known_rejected_last_run": 4,
+  "pinterest_pins_last_run": 882,
+  "pinterest_candidates_last_run": 645,
+  "marketplace_cursor": 2496,
   "marketplace_pages_last_run": [
     0,
     48,
     96,
-    2400
+    2448
   ],
-  "removed_ended_last_run": 0,
-  "clean_removed_last_run": 4,
+  "removed_ended_last_run": 4,
+  "clean_removed_last_run": 41,
   "candidate_cache": {
     "slug:we-didnt-even-kiss": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:are-you-okay-absolutely-not-bdhut-im-funn": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:women-dont-owe-you-shit": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:we-the-people-means-everyone": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:the-shirt-of-today": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:three-snails-and-a-moon": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:train-station": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:roses-are-red-kamalas-not-black": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:reated-chivalry": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:roll-for-concentration": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:talarico-for-texas": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:sorry-cant-baseball-bye": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:strokin": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:roll-for-0-p-emotional-damage": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:r2d2": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:pink-floyd-wish-you-here-t-shirt": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:muffin": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:nice-shirtfj": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:make-america-minneapolis": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:my-tolerance-for-people-lasts-this-long": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:pbs-is-punk": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:no-balance": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:limited-edition3": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:limited-edition": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:im-coming-to-the-cottage": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:if-yall-had-just-listened-to-black-wome": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:im-that-crazy-hispanic-fan": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-want-to-cry-but-have-sht-to-do": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-have-3-dollars": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-support-womens-rights-wrongs": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-like-coffee": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-forget-what-eight-was-for": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-have-otsd": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-dont-care-how-many-girls-make-him-lau": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:he-wasnt-shot-he-didnt-win-hes-on-t": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:grantifa": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obayhma-united-states": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:gen-x-lots-of-memories-no-evidence": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:gulf-of-mexico-kennedy-center-lake-onta": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:eeat-the-rich": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:fuckmy-biscuit": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:dr-jermaine-johnson-governor": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:excuse-my-bay-area-attitude": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:dont-come-in-right-now-im-trying-to-f": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:connor-storrie-on-top-of-me-t-shirt-hea": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:black-engineer": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:cat-carrying-shirt": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:ancestral-intelligence": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:connor-storrie-mumford-sons": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:crockett-texas-tough": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:blood-stains-are-red": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:alan": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:terrible-things-are-happening-outside": {
-      "ts": 1797373732.5526147,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:ight-aids-not-people-vintage-anti-stigm": {
@@ -1008,15 +1016,15 @@
       "status": "ok"
     },
     "slug:woke-is-no-insult-compassion-grace-jus": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "excluded"
     },
     "slug:zionism-home-bold-distressed-typography": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:would-you-like-to-clarify-your-answer": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:bMM6aZ": {
@@ -1032,7 +1040,7 @@
       "status": "no-real-image"
     },
     "slug:when-black-women-show-up-sht-gets-handled": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:when-you-they-about-you-funny-excel-spre": {
@@ -1060,7 +1068,7 @@
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff-funny-peac": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:e49QWm": {
@@ -1072,7 +1080,7 @@
       "status": "copyright-removed"
     },
     "id:3LLa27": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:undiagnosed-but-something-aint-right": {
@@ -1088,7 +1096,7 @@
       "status": "ok"
     },
     "slug:tuck-frump-political-humor": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:23329o": {
@@ -1096,7 +1104,7 @@
       "status": "ok"
     },
     "id:1ayBDL": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:trust-me-people-did-not-come-here-to-hea": {
@@ -1116,11 +1124,11 @@
       "status": "ok"
     },
     "slug:texas-eagle-emblem-state-graphic": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "excluded"
     },
     "id:9AEWD4": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:they-missed-one-salem-1692-vintage-typog": {
@@ -1172,7 +1180,7 @@
       "status": "ok"
     },
     "slug:shove-that-ballroom-up-your-fat-ass-funn": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:QEExnn": {
@@ -1184,7 +1192,7 @@
       "status": "ok"
     },
     "slug:shirt-of-today": {
-      "ts": 1797447325.7158573,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:lw8zDL": {
@@ -1200,7 +1208,7 @@
       "status": "ok"
     },
     "id:x2pP2Y": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:save-the-bees-plant-some-trees-floral-c": {
@@ -1216,7 +1224,7 @@
       "status": "ok"
     },
     "id:nJlyw2": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:retro-purple-cat-cute-cartoon-tee-desig": {
@@ -1276,7 +1284,7 @@
       "status": "ok"
     },
     "id:pGGoX2": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:W22BJa": {
@@ -1304,11 +1312,11 @@
       "status": "ok"
     },
     "id:yppK0w": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:yppDnX": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:nJJoA0": {
@@ -1332,11 +1340,11 @@
       "status": "excluded"
     },
     "id:D88mBR": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:2313Ep": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:menace-casell-lightning-smoke-graphic": {
@@ -1368,7 +1376,7 @@
       "status": "ok"
     },
     "id:M51ana": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:aOO8YJ": {
@@ -1388,7 +1396,7 @@
       "status": "ok"
     },
     "slug:kick-hate-out": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:its-a-smith-thing-vintage-family-name": {
@@ -1416,7 +1424,7 @@
       "status": "ok"
     },
     "id:BAAGaM": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:im-the-sister-with-fiftyleven-kids-funn": {
@@ -1440,7 +1448,7 @@
       "status": "ok"
     },
     "slug:im-so-old-i-remember-one-bathroom-for-t": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "excluded"
     },
     "slug:if-you-see-me-running-funny-sarcastic-hu": {
@@ -1448,7 +1456,7 @@
       "status": "ok"
     },
     "id:ypp5w6": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:im-nicer-than-my-face-looks-funny-sarc": {
@@ -1480,7 +1488,7 @@
       "status": "ok"
     },
     "id:54VzZJ": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-would-bowl-a-perfect-game-funny-bowlin": {
@@ -1512,7 +1520,7 @@
       "status": "ok"
     },
     "id:8LLR8W": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-believe-in-diversity-funny-handguns-qu": {
@@ -1564,7 +1572,7 @@
       "status": "ok"
     },
     "id:aOOKK4": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:AGZK6J": {
@@ -1572,7 +1580,7 @@
       "status": "ok"
     },
     "id:aOOvkM": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:zpp8Oz": {
@@ -1592,7 +1600,7 @@
       "status": "ok"
     },
     "id:BALzkE": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:ypeqvw": {
@@ -1604,7 +1612,7 @@
       "status": "ok"
     },
     "id:EOA3Wy": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:funny-dinosaur-taco-lover-im-just-her": {
@@ -1612,7 +1620,7 @@
       "status": "ok"
     },
     "id:KJ3LXA": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:BALOGK": {
@@ -1624,7 +1632,7 @@
       "status": "ok"
     },
     "slug:free-palestine-go-birds-funny-protest-de": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:fish-or-buzz-i-always-catch-something-f": {
@@ -1656,7 +1664,7 @@
       "status": "ok"
     },
     "id:AGZen2": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:every-time-you-punch-a-nazi-graphic": {
@@ -1676,7 +1684,7 @@
       "status": "ok"
     },
     "id:4ZZXbx": {
-      "ts": 1797313142.5536568,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:did-you-get-paid-after-talking-about-me": {
@@ -1764,11 +1772,11 @@
       "status": "ok"
     },
     "id:x22WZm": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:ypp2W3": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:233b1p": {
@@ -1780,7 +1788,7 @@
       "status": "ok"
     },
     "id:k5G59G": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:YEJAmp": {
@@ -1872,7 +1880,7 @@
       "status": "ok"
     },
     "id:OvvrL1": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:8LLa4o": {
@@ -1912,7 +1920,7 @@
       "status": "ok"
     },
     "id:rnnOGL": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:aOyzr4": {
@@ -1980,7 +1988,7 @@
       "status": "ok"
     },
     "id:qJJbwo": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:LZWnL1": {
@@ -2012,7 +2020,7 @@
       "status": "ok"
     },
     "id:1aaDVw": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:QEEOvY": {
@@ -2072,7 +2080,7 @@
       "status": "ok"
     },
     "id:ypprPK": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:e49q32": {
@@ -2080,7 +2088,7 @@
       "status": "ok"
     },
     "slug:stop-pretending-your-racism-is-patriotis": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:VKEPvn": {
@@ -2092,7 +2100,7 @@
       "status": "ok"
     },
     "id:ype52K": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:lw8Rxr": {
@@ -2196,11 +2204,11 @@
       "status": "ok"
     },
     "id:pG9DMK": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:sogi-saves-lives-colorful-equality-and": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:1aanrE": {
@@ -2212,7 +2220,7 @@
       "status": "ok"
     },
     "id:544wAV": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:vZZPao": {
@@ -2260,7 +2268,7 @@
       "status": "ok"
     },
     "id:k55W5w": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:rebel-scum-since-1977-vintage-retro-str": {
@@ -2296,7 +2304,7 @@
       "status": "ok"
     },
     "id:ype8Gz": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:RqqYAe": {
@@ -2312,11 +2320,11 @@
       "status": "ok"
     },
     "id:Jxxrn0": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:M55p2L": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:m448Zw": {
@@ -2336,7 +2344,7 @@
       "status": "ok"
     },
     "id:pGGqBq": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:Gkk8y7": {
@@ -2360,7 +2368,7 @@
       "status": "ok"
     },
     "id:OvvDL5": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:obama-are-you-coming-home-soon-funny-pol": {
@@ -2380,7 +2388,7 @@
       "status": "ok"
     },
     "id:nJJbw3": {
-      "ts": 1797313266.874972,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:x2pQBA": {
@@ -2440,7 +2448,7 @@
       "status": "ok"
     },
     "id:nJl04p": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:6vvby1": {
@@ -2512,11 +2520,11 @@
       "status": "ok"
     },
     "id:6vvErm": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:x22Eoz": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:GkJ96M": {
@@ -2528,7 +2536,7 @@
       "status": "ok"
     },
     "id:e44bAL": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:1ayYRE": {
@@ -2640,11 +2648,11 @@
       "status": "ok"
     },
     "id:7EEReE": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:nJJy63": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:544Erk": {
@@ -2676,7 +2684,7 @@
       "status": "ok"
     },
     "id:x22zoO": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:1aaEJm": {
@@ -2684,7 +2692,7 @@
       "status": "ok"
     },
     "id:Z44wqX": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:3LL1kA": {
@@ -2700,7 +2708,7 @@
       "status": "ok"
     },
     "id:1aamEw": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:qJJDXy": {
@@ -2724,7 +2732,7 @@
       "status": "ok"
     },
     "id:pGGq3J": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:QEl9L6": {
@@ -2740,7 +2748,7 @@
       "status": "ok"
     },
     "id:qJJRBB": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-am-a-lover-with-or-without-a-lover-se": {
@@ -2748,7 +2756,7 @@
       "status": "ok"
     },
     "id:2332Jk": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:3LMpPW": {
@@ -2756,7 +2764,7 @@
       "status": "ok"
     },
     "id:qJyGry": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:JxaDEk": {
@@ -2844,11 +2852,11 @@
       "status": "ok"
     },
     "id:aOO67J": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:Z44wJk": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:oLvKE2": {
@@ -2880,7 +2888,7 @@
       "status": "ok"
     },
     "id:6v6rbX": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:3LM9EA": {
@@ -2904,7 +2912,7 @@
       "status": "ok"
     },
     "id:3LL1vq": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:AGZKO8": {
@@ -3064,7 +3072,7 @@
       "status": "ok"
     },
     "slug:evil-azzi-vs-azzi-t-shirt": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:e49nVK": {
@@ -3072,11 +3080,11 @@
       "status": "ok"
     },
     "slug:everything-hurts-and-im-mad-at-the-gove": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:x226RA": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:everyone-watches-womens-hockey": {
@@ -3112,11 +3120,11 @@
       "status": "ok"
     },
     "id:Jxxk7r": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:GkkXR7": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:7E9pez": {
@@ -3124,7 +3132,7 @@
       "status": "ok"
     },
     "id:ypp436": {
-      "ts": 1797315364.504406,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:XrQKMP": {
@@ -3188,7 +3196,7 @@
       "status": "ok"
     },
     "id:0YYbyK": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:crazy-bestie-protective-quote-bold-typo": {
@@ -3224,7 +3232,7 @@
       "status": "ok"
     },
     "id:x22Db2": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:call-me-new-england-massive-huguetits-f": {
@@ -3244,7 +3252,7 @@
       "status": "ok"
     },
     "id:8LbRxM": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:1ay80A": {
@@ -3252,7 +3260,7 @@
       "status": "ok"
     },
     "id:544xX9": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:Gkkr5L": {
@@ -3260,7 +3268,7 @@
       "status": "ok"
     },
     "id:7EERqx": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:GkkE3M": {
@@ -3272,7 +3280,7 @@
       "status": "ok"
     },
     "slug:blue-was-never-my-color-funny-meme": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:544w0X": {
@@ -3300,7 +3308,7 @@
       "status": "ok"
     },
     "id:e44Q9m": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:k55MZL": {
@@ -3356,7 +3364,7 @@
       "status": "ok"
     },
     "id:7EEl0b": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:anatomy-of-a-bumblebee-funny-insect-grap": {
@@ -3380,7 +3388,7 @@
       "status": "ok"
     },
     "id:vZX7aV": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:a-penny-for-your-thought-funny-quote-te": {
@@ -3416,7 +3424,7 @@
       "status": "ok"
     },
     "id:BAArmV": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:anti-fascist-street-art-stencil": {
@@ -3428,7 +3436,7 @@
       "status": "ok"
     },
     "id:x22wMO": {
-      "ts": 1797315835.3904107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:aOy62a": {
@@ -5004,11 +5012,11 @@
       "status": "ok"
     },
     "slug:how-to-talk-to-a-racist-funny-vintage-de": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:ot-enough-sage-in-the-world-funny-botani": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:ruby-sue-votes-blue-funny-political-humo": {
@@ -5016,15 +5024,15 @@
       "status": "ok"
     },
     "slug:rad-dad-est-2026-dog-dad-graphic-tee-de": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:dat-bitch-funny-election-cartoon-t-shirt": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:equal-hurts-nobody-equality-and-justice": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:chinga-tu-maga-funny-political-satire-an": {
@@ -5032,7 +5040,7 @@
       "status": "ok"
     },
     "slug:burn-the-patriarchy-dragon-fantasy-femin": {
-      "ts": 1797318144.3399317,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:3LLEw0": {
@@ -5100,7 +5108,7 @@
       "status": "ok"
     },
     "id:YEEZkp": {
-      "ts": 1797356950.2419388,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "id:KJJKOA": {
@@ -5160,31 +5168,63 @@
       "status": "ok"
     },
     "slug:toni-centered-portrait-high-contrast-bl8": {
-      "ts": 1797364468.5960107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:as-sza-said-statement-quote-tee-bold-ty": {
-      "ts": 1797364468.5960107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:mississippi-goddam-block-tee-retro-stat": {
-      "ts": 1797364468.5960107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:i-love-chicago-bears-retro-sailor-illust": {
-      "ts": 1797364468.5960107,
-      "status": "broken-or-ended-link"
+      "ts": 1797467831.947115,
+      "status": "excluded"
     },
     "slug:wisconsin-cheese-tent-park-pass-retro-o": {
-      "ts": 1797364468.5960107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:zero-district-0-fitness-club-tee-retro": {
-      "ts": 1797364468.5960107,
+      "ts": 1797467831.947115,
       "status": "ok"
     },
     "slug:ska-punk-silhouetted-figure-illustration": {
-      "ts": 1797371457.6046636,
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:1ayXmz": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:LZWXla": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:54VXeK": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:rnmrZ7": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:4ZMXlv": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:EOAX3y": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:GkJQRM": {
+      "ts": 1797467831.947115,
+      "status": "ok"
+    },
+    "id:XrrYwQ": {
+      "ts": 1797467831.947115,
       "status": "ok"
     }
   },
@@ -5213,6 +5253,7 @@
     "https://viralstyle.com/c/1ay8xL",
     "https://viralstyle.com/c/1ayBDL",
     "https://viralstyle.com/c/1ayBqR",
+    "https://viralstyle.com/c/1ayXmz",
     "https://viralstyle.com/c/1ayYRE",
     "https://viralstyle.com/c/1aymRz",
     "https://viralstyle.com/c/1ayn0w",
@@ -5231,6 +5272,7 @@
     "https://viralstyle.com/c/3LLEzA",
     "https://viralstyle.com/c/3LLRDR",
     "https://viralstyle.com/c/3LLa27",
+    "https://viralstyle.com/c/3LM1Ow",
     "https://viralstyle.com/c/3LM1Q7",
     "https://viralstyle.com/c/3LM1vy",
     "https://viralstyle.com/c/3LM953",
@@ -5239,6 +5281,7 @@
     "https://viralstyle.com/c/3LMp25",
     "https://viralstyle.com/c/3LMpPW",
     "https://viralstyle.com/c/4ZMBq9",
+    "https://viralstyle.com/c/4ZMXlv",
     "https://viralstyle.com/c/4ZMlkE",
     "https://viralstyle.com/c/4ZZXbx",
     "https://viralstyle.com/c/4ZZnOP",
@@ -5257,6 +5300,7 @@
     "https://viralstyle.com/c/544y7D",
     "https://viralstyle.com/c/54V5pK",
     "https://viralstyle.com/c/54VEeD",
+    "https://viralstyle.com/c/54VXeK",
     "https://viralstyle.com/c/54VZKD",
     "https://viralstyle.com/c/54VZqK",
     "https://viralstyle.com/c/54VbxE",
@@ -5268,9 +5312,9 @@
     "https://viralstyle.com/c/6v61aM",
     "https://viralstyle.com/c/6v6rbX",
     "https://viralstyle.com/c/6vvErm",
-    "https://viralstyle.com/c/6vvby1",
     "https://viralstyle.com/c/7E9DD7",
     "https://viralstyle.com/c/7E9pez",
+    "https://viralstyle.com/c/7E9poo",
     "https://viralstyle.com/c/7E9xa4",
     "https://viralstyle.com/c/7E9xmK",
     "https://viralstyle.com/c/7EE3Ao",
@@ -5297,6 +5341,7 @@
     "https://viralstyle.com/c/9AE2Yo",
     "https://viralstyle.com/c/9AE2aP",
     "https://viralstyle.com/c/9AEV4n",
+    "https://viralstyle.com/c/9AEVWP",
     "https://viralstyle.com/c/9AEWD4",
     "https://viralstyle.com/c/9AEYzY",
     "https://viralstyle.com/c/9AEZGQ",
@@ -5316,6 +5361,7 @@
     "https://viralstyle.com/c/AGZKnQ",
     "https://viralstyle.com/c/AGZaYn",
     "https://viralstyle.com/c/AGZen2",
+    "https://viralstyle.com/c/AGZo50",
     "https://viralstyle.com/c/BAAGaM",
     "https://viralstyle.com/c/BAArmV",
     "https://viralstyle.com/c/BAL3Lo",
@@ -5337,6 +5383,7 @@
     "https://viralstyle.com/c/EOA3Wy",
     "https://viralstyle.com/c/EOA62z",
     "https://viralstyle.com/c/EOAWMz",
+    "https://viralstyle.com/c/EOAX3y",
     "https://viralstyle.com/c/EOAobK",
     "https://viralstyle.com/c/EOAq2D",
     "https://viralstyle.com/c/EOOGJD",
@@ -5347,6 +5394,7 @@
     "https://viralstyle.com/c/GkJ8R7",
     "https://viralstyle.com/c/GkJ96M",
     "https://viralstyle.com/c/GkJDDn",
+    "https://viralstyle.com/c/GkJQRM",
     "https://viralstyle.com/c/GkJoKe",
     "https://viralstyle.com/c/GkJoWO",
     "https://viralstyle.com/c/Gkk2L7",
@@ -5358,7 +5406,6 @@
     "https://viralstyle.com/c/GkkrvY",
     "https://viralstyle.com/c/Jxa9XQ",
     "https://viralstyle.com/c/JxaDDx",
-    "https://viralstyle.com/c/JxaDEk",
     "https://viralstyle.com/c/JxaDZQ",
     "https://viralstyle.com/c/JxaKKA",
     "https://viralstyle.com/c/JxamB0",
@@ -5378,6 +5425,7 @@
     "https://viralstyle.com/c/KJ3nWR",
     "https://viralstyle.com/c/KJ3wDo",
     "https://viralstyle.com/c/LZWBG7",
+    "https://viralstyle.com/c/LZWXla",
     "https://viralstyle.com/c/LZWnDK",
     "https://viralstyle.com/c/LZWnL1",
     "https://viralstyle.com/c/LZWokm",
@@ -5433,13 +5481,13 @@
     "https://viralstyle.com/c/W22BJa",
     "https://viralstyle.com/c/W22Kx2",
     "https://viralstyle.com/c/W2PKx4",
+    "https://viralstyle.com/c/W2PZr4",
     "https://viralstyle.com/c/W2Po8a",
     "https://viralstyle.com/c/W2PoGG",
     "https://viralstyle.com/c/W2PpzJ",
     "https://viralstyle.com/c/W2PqMa",
     "https://viralstyle.com/c/W2PywK",
     "https://viralstyle.com/c/XrQ12P",
-    "https://viralstyle.com/c/XrQDkB",
     "https://viralstyle.com/c/XrQK45",
     "https://viralstyle.com/c/XrQKMP",
     "https://viralstyle.com/c/XrQKOK",
@@ -5447,7 +5495,9 @@
     "https://viralstyle.com/c/XrrLDB",
     "https://viralstyle.com/c/XrrLwk",
     "https://viralstyle.com/c/XrrO4W",
+    "https://viralstyle.com/c/XrrYwQ",
     "https://viralstyle.com/c/YEEA32",
+    "https://viralstyle.com/c/YEEZkp",
     "https://viralstyle.com/c/YEEeoQ",
     "https://viralstyle.com/c/YEJABQ",
     "https://viralstyle.com/c/YEJAmp",
@@ -5553,6 +5603,7 @@
     "https://viralstyle.com/c/nJlRb9",
     "https://viralstyle.com/c/nJlWA0",
     "https://viralstyle.com/c/nJlq0Z",
+    "https://viralstyle.com/c/nJlyw2",
     "https://viralstyle.com/c/nJlzB9",
     "https://viralstyle.com/c/nJlzZr",
     "https://viralstyle.com/c/nJlzy1",
@@ -5560,7 +5611,6 @@
     "https://viralstyle.com/c/oLvKE2",
     "https://viralstyle.com/c/oLvKQX",
     "https://viralstyle.com/c/oLvKkX",
-    "https://viralstyle.com/c/oLvo7B",
     "https://viralstyle.com/c/oLvwZz",
     "https://viralstyle.com/c/oLvwrx",
     "https://viralstyle.com/c/oLvx0r",
@@ -5599,6 +5649,7 @@
     "https://viralstyle.com/c/rnmQ2L",
     "https://viralstyle.com/c/rnmQAV",
     "https://viralstyle.com/c/rnmQz4",
+    "https://viralstyle.com/c/rnmrZ7",
     "https://viralstyle.com/c/rnnOGL",
     "https://viralstyle.com/c/vZX21K",
     "https://viralstyle.com/c/vZX2QR",
@@ -5650,6 +5701,7 @@
     "https://viralstyle.com/c/zp6QJB",
     "https://viralstyle.com/c/zp6Qaz",
     "https://viralstyle.com/c/zp6QlK",
+    "https://viralstyle.com/c/zp6w5X",
     "https://viralstyle.com/c/zp6xJ1",
     "https://viralstyle.com/c/zpp5JP",
     "https://viralstyle.com/c/zpp5kK",
@@ -5676,6 +5728,7 @@
     "https://viralstyle.com/nicolasanna/crazy-bestie-protective-quote-bold-typo",
     "https://viralstyle.com/nicolasanna/department-of-unsolicited-male-disappoin",
     "https://viralstyle.com/nicolasanna/did-you-get-paid-after-talking-about-me",
+    "https://viralstyle.com/nicolasanna/doctor-said-star-its-too-late-funny-dark",
     "https://viralstyle.com/nicolasanna/dont-bro-me-if-you-dont-know-me",
     "https://viralstyle.com/nicolasanna/el-pendejo-vintage-satire",
     "https://viralstyle.com/nicolasanna/every-time-you-punch-a-nazi-graphic",
@@ -5702,10 +5755,11 @@
     "https://viralstyle.com/nicolasanna/half-horse-half-man-funny-hybrid",
     "https://viralstyle.com/nicolasanna/heirloom-coonery-vintage-southern-humor",
     "https://viralstyle.com/nicolasanna/held-not-accountable",
+    "https://viralstyle.com/nicolasanna/hellfire-gym-demon-skull-hardcore-fitne",
     "https://viralstyle.com/nicolasanna/hillman-college-vintage-retro-university",
+    "https://viralstyle.com/nicolasanna/hold-on-im-texting-my-dad-ouija-board-g",
     "https://viralstyle.com/nicolasanna/hump-daaay-funny-camel-wednesday-humor",
     "https://viralstyle.com/nicolasanna/i-am-a-lover-with-or-without-a-lover-se",
-    "https://viralstyle.com/nicolasanna/i-believe-in-diversity-funny-handguns-qu",
     "https://viralstyle.com/nicolasanna/i-can-see-but-i-cant-funny-sarcastic-qu",
     "https://viralstyle.com/nicolasanna/i-dont-need-santa-funny-christmas",
     "https://viralstyle.com/nicolasanna/i-got-my-first-abortion-funny-retro-abo",
@@ -5804,10 +5858,12 @@
     "https://viralstyle.com/nicolasanna/tuck-frump-political-humor",
     "https://viralstyle.com/nicolasanna/ugly-and-crazy-bold-retro-text-graphic",
     "https://viralstyle.com/nicolasanna/undiagnosed-but-something-aint-right",
+    "https://viralstyle.com/nicolasanna/vasectomie-prevent-abortion",
     "https://viralstyle.com/nicolasanna/vintage-fantasy-skull-castle-design",
     "https://viralstyle.com/nicolasanna/vintage-thriller-retro-collage-graphic",
     "https://viralstyle.com/nicolasanna/vote-your-bottoms-and-ossoff-funny-peac",
     "https://viralstyle.com/nicolasanna/vulnerable-to-standing-again-inspiration",
+    "https://viralstyle.com/nicolasanna/warning-just-had-my-knee-replaced-funny",
     "https://viralstyle.com/nicolasanna/welcome-to-the-deep-end-vintage-footbal",
     "https://viralstyle.com/nicolasanna/when-you-they-about-you-funny-excel-spre",
     "https://viralstyle.com/nicolasanna/wisconsin-cheese-tent-park-pass-retro-o",
