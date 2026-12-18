@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-18T05:17:23.388271+00:00",
+  "generated_at": "2026-12-18T07:15:17.845505+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
       "id": "bMqkzA",
       "alt_id": "bMqkzA",
       "title": "Rad Dad Est. 2026 Dog Dad Graphic Tee Design",
-      "url": "https://viralstyle.com/nicolasanna/rad-dad-est-2026-dog-dad-graphic-tee-de",
+      "url": "https://viralstyle.com/c/bMqkzA",
       "image": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/25daeb29-8bbf-3274-79ab-69ef5870030b/yppdq5-gn4jybm-evgaaw3-front-large.jpg"
@@ -34,7 +34,7 @@
       "id": "zp6QMD",
       "alt_id": "zp6QMD",
       "title": "ot Enough Sage in the World Funny Botanical Vintage Shirt",
-      "url": "https://viralstyle.com/nicolasanna/ot-enough-sage-in-the-world-funny-botani",
+      "url": "https://viralstyle.com/c/zp6QMD",
       "image": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/c79953b4-d539-4994-31d1-ff2f2e3e59df/qjp0qa-kzkgqal-qkllqew-front-large.jpg"
@@ -62,7 +62,7 @@
       "id": "blue-was-never-my-color-funny-meme",
       "alt_id": "0YlkKY",
       "title": "Blue Was Never My Color Funny Meme",
-      "url": "https://viralstyle.com/nicolasanna/blue-was-never-my-color-funny-meme",
+      "url": "https://viralstyle.com/c/0YlkKY",
       "image": "https://assets.viralstyle.com/campaigns/b2a8d8dd-52f9-7df4-e5fc-8cbe844e9324/d8npvx-2m9rgyz-9m1nz3n-front-large.jpg",
       "price": 25.0,
       "currency": "USD",
@@ -979,7 +979,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 647,
+      "pin_position": 646,
       "sort_at": "2026-12-17T00:36:52.140999+00:00"
     },
     {
@@ -1008,7 +1008,7 @@
         "Awareness & Beliefs"
       ],
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
-      "pin_position": 789
+      "pin_position": 774
     },
     {
       "id": "W2PZr4",
@@ -1036,7 +1036,7 @@
         "Awareness & Beliefs"
       ],
       "sort_at": "2026-12-17T00:36:52.140999+00:00",
-      "pin_position": 804
+      "pin_position": 789
     },
     {
       "id": "ska-punk-silhouetted-figure-illustration",
@@ -1215,7 +1215,7 @@
         "Funny & Quotes"
       ],
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
-      "pin_position": 903
+      "pin_position": 887
     },
     {
       "id": "good-people-get-tired-motivational-quote",
@@ -1243,7 +1243,7 @@
         "Funny & Quotes"
       ],
       "sort_at": "2026-12-15T19:54:14.639060+00:00",
-      "pin_position": 905
+      "pin_position": 889
     },
     {
       "id": "gridiron-bound-run-it-back-retro-footba",
@@ -13402,7 +13402,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 648,
+      "pin_position": 647,
       "sort_at": "2026-12-15T17:37:53.043412+00:00"
     },
     {
@@ -13430,7 +13430,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 675,
+      "pin_position": 671,
       "sort_at": "2026-12-15T17:37:28.043412+00:00"
     },
     {
@@ -13458,7 +13458,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 676,
+      "pin_position": 672,
       "sort_at": "2026-12-15T17:37:27.043412+00:00"
     },
     {
@@ -13486,7 +13486,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 682,
+      "pin_position": 677,
       "sort_at": "2026-12-15T17:37:23.043412+00:00"
     },
     {
@@ -13514,7 +13514,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 683,
+      "pin_position": 678,
       "sort_at": "2026-12-15T17:37:22.043412+00:00"
     },
     {
@@ -13542,7 +13542,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 684,
+      "pin_position": 679,
       "sort_at": "2026-12-15T17:37:21.043412+00:00"
     },
     {
@@ -13570,7 +13570,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 691,
+      "pin_position": 686,
       "sort_at": "2026-12-15T17:37:14.043412+00:00"
     },
     {
@@ -13598,7 +13598,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 692,
+      "pin_position": 687,
       "sort_at": "2026-12-15T17:37:13.043412+00:00"
     },
     {
@@ -13626,7 +13626,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 693,
+      "pin_position": 688,
       "sort_at": "2026-12-15T17:37:12.043412+00:00"
     },
     {
@@ -13654,7 +13654,7 @@
       "categories": [
         "Age"
       ],
-      "pin_position": 698,
+      "pin_position": 693,
       "sort_at": "2026-12-15T17:37:08.043412+00:00"
     },
     {
@@ -13682,7 +13682,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 704,
+      "pin_position": 699,
       "sort_at": "2026-12-15T17:37:02.043412+00:00"
     },
     {
@@ -13710,7 +13710,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 711,
+      "pin_position": 705,
       "sort_at": "2026-12-15T17:36:56.043412+00:00"
     },
     {
@@ -13738,7 +13738,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 715,
+      "pin_position": 708,
       "sort_at": "2026-12-15T17:36:53.043412+00:00"
     },
     {
@@ -13766,7 +13766,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 718,
+      "pin_position": 711,
       "sort_at": "2026-12-15T17:36:50.043412+00:00"
     },
     {
@@ -13794,7 +13794,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 723,
+      "pin_position": 716,
       "sort_at": "2026-12-15T17:36:45.043412+00:00"
     },
     {
@@ -13822,7 +13822,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 730,
+      "pin_position": 721,
       "sort_at": "2026-12-15T17:36:40.043412+00:00"
     },
     {
@@ -13850,7 +13850,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 733,
+      "pin_position": 724,
       "sort_at": "2026-12-15T17:36:37.043412+00:00"
     },
     {
@@ -13878,7 +13878,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 734,
+      "pin_position": 725,
       "sort_at": "2026-12-15T17:36:36.043412+00:00"
     },
     {
@@ -13906,7 +13906,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 736,
+      "pin_position": 727,
       "sort_at": "2026-12-15T17:36:34.043412+00:00"
     },
     {
@@ -13934,7 +13934,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 737,
+      "pin_position": 728,
       "sort_at": "2026-12-15T17:36:33.043412+00:00"
     },
     {
@@ -13962,7 +13962,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 738,
+      "pin_position": 729,
       "sort_at": "2026-12-15T17:36:32.043412+00:00"
     },
     {
@@ -13990,7 +13990,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 739,
+      "pin_position": 730,
       "sort_at": "2026-12-15T17:36:31.043412+00:00"
     },
     {
@@ -14018,7 +14018,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 740,
+      "pin_position": 731,
       "sort_at": "2026-12-15T17:36:30.043412+00:00"
     },
     {
@@ -14046,7 +14046,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 744,
+      "pin_position": 735,
       "sort_at": "2026-12-15T17:36:27.043412+00:00"
     },
     {
@@ -14074,7 +14074,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 745,
+      "pin_position": 736,
       "sort_at": "2026-12-15T17:36:26.043412+00:00"
     },
     {
@@ -14102,7 +14102,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 746,
+      "pin_position": 737,
       "sort_at": "2026-12-15T17:36:25.043412+00:00"
     },
     {
@@ -14130,7 +14130,7 @@
       "categories": [
         "Entertainment"
       ],
-      "pin_position": 747,
+      "pin_position": 738,
       "sort_at": "2026-12-15T17:36:24.043412+00:00"
     },
     {
@@ -14158,7 +14158,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 754,
+      "pin_position": 743,
       "sort_at": "2026-12-15T17:36:19.043412+00:00"
     },
     {
@@ -14186,7 +14186,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 767,
+      "pin_position": 754,
       "sort_at": "2026-12-15T17:36:08.043412+00:00"
     },
     {
@@ -14214,7 +14214,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 772,
+      "pin_position": 759,
       "sort_at": "2026-12-15T17:36:03.043412+00:00"
     },
     {
@@ -14242,7 +14242,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 776,
+      "pin_position": 763,
       "sort_at": "2026-12-15T17:35:59.043412+00:00"
     },
     {
@@ -14270,7 +14270,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 777,
+      "pin_position": 764,
       "sort_at": "2026-12-15T17:35:58.043412+00:00"
     },
     {
@@ -14298,7 +14298,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 778,
+      "pin_position": 765,
       "sort_at": "2026-12-15T17:35:57.043412+00:00"
     },
     {
@@ -14326,7 +14326,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 779,
+      "pin_position": 766,
       "sort_at": "2026-12-15T17:35:56.043412+00:00"
     },
     {
@@ -14354,7 +14354,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 782,
+      "pin_position": 768,
       "sort_at": "2026-12-15T17:35:54.043412+00:00"
     },
     {
@@ -14382,7 +14382,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 783,
+      "pin_position": 769,
       "sort_at": "2026-12-15T17:35:53.043412+00:00"
     },
     {
@@ -14410,7 +14410,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 785,
+      "pin_position": 771,
       "sort_at": "2026-12-15T17:35:51.043412+00:00"
     },
     {
@@ -14438,7 +14438,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 786,
+      "pin_position": 772,
       "sort_at": "2026-12-15T17:35:50.043412+00:00"
     },
     {
@@ -14466,7 +14466,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 787,
+      "pin_position": 773,
       "sort_at": "2026-12-15T17:35:49.043412+00:00"
     },
     {
@@ -14494,7 +14494,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 790,
+      "pin_position": 775,
       "sort_at": "2026-12-15T17:35:48.043412+00:00"
     },
     {
@@ -14522,7 +14522,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 791,
+      "pin_position": 776,
       "sort_at": "2026-12-15T17:35:47.043412+00:00"
     },
     {
@@ -14550,7 +14550,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 793,
+      "pin_position": 778,
       "sort_at": "2026-12-15T17:35:45.043412+00:00"
     },
     {
@@ -14578,7 +14578,7 @@
       "categories": [
         "Occupations"
       ],
-      "pin_position": 794,
+      "pin_position": 779,
       "sort_at": "2026-12-15T17:35:44.043412+00:00"
     },
     {
@@ -14606,7 +14606,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 796,
+      "pin_position": 781,
       "sort_at": "2026-12-15T17:35:42.043412+00:00"
     },
     {
@@ -14634,7 +14634,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 797,
+      "pin_position": 782,
       "sort_at": "2026-12-15T17:35:41.043412+00:00"
     },
     {
@@ -14662,7 +14662,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 798,
+      "pin_position": 783,
       "sort_at": "2026-12-15T17:35:40.043412+00:00"
     },
     {
@@ -14690,7 +14690,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 800,
+      "pin_position": 785,
       "sort_at": "2026-12-15T17:35:38.043412+00:00"
     },
     {
@@ -14718,7 +14718,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 801,
+      "pin_position": 786,
       "sort_at": "2026-12-15T17:35:37.043412+00:00"
     },
     {
@@ -14746,7 +14746,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 802,
+      "pin_position": 787,
       "sort_at": "2026-12-15T17:35:36.043412+00:00"
     },
     {
@@ -14774,7 +14774,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 803,
+      "pin_position": 788,
       "sort_at": "2026-12-15T17:35:35.043412+00:00"
     },
     {
@@ -14802,7 +14802,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 809,
+      "pin_position": 794,
       "sort_at": "2026-12-15T17:35:30.043412+00:00"
     },
     {
@@ -14830,7 +14830,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 813,
+      "pin_position": 798,
       "sort_at": "2026-12-15T17:35:26.043412+00:00"
     },
     {
@@ -14858,7 +14858,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 825,
+      "pin_position": 810,
       "sort_at": "2026-12-15T17:35:14.043412+00:00"
     },
     {
@@ -14886,7 +14886,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 830,
+      "pin_position": 814,
       "sort_at": "2026-12-15T17:35:10.043412+00:00"
     },
     {
@@ -14914,7 +14914,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 831,
+      "pin_position": 815,
       "sort_at": "2026-12-15T17:35:09.043412+00:00"
     },
     {
@@ -14942,7 +14942,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 833,
+      "pin_position": 817,
       "sort_at": "2026-12-15T17:35:07.043412+00:00"
     },
     {
@@ -14970,7 +14970,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 834,
+      "pin_position": 818,
       "sort_at": "2026-12-15T17:35:06.043412+00:00"
     },
     {
@@ -14998,7 +14998,7 @@
       "categories": [
         "Awareness & Beliefs"
       ],
-      "pin_position": 835,
+      "pin_position": 819,
       "sort_at": "2026-12-15T17:35:05.043412+00:00"
     },
     {
@@ -15026,7 +15026,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 836,
+      "pin_position": 820,
       "sort_at": "2026-12-15T17:35:04.043412+00:00"
     },
     {
@@ -15054,7 +15054,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 843,
+      "pin_position": 827,
       "sort_at": "2026-12-15T17:34:57.043412+00:00"
     },
     {
@@ -15082,7 +15082,7 @@
       "categories": [
         "Funny & Quotes"
       ],
-      "pin_position": 845,
+      "pin_position": 829,
       "sort_at": "2026-12-15T17:34:55.043412+00:00"
     },
     {
@@ -15110,7 +15110,7 @@
       "categories": [
         "Family & Relationships"
       ],
-      "pin_position": 848,
+      "pin_position": 832,
       "sort_at": "2026-12-15T17:34:53.043412+00:00"
     },
     {
@@ -15138,7 +15138,7 @@
       "categories": [
         "Interests"
       ],
-      "pin_position": 849,
+      "pin_position": 833,
       "sort_at": "2026-12-15T17:34:52.043412+00:00"
     },
     {
@@ -15166,7 +15166,7 @@
       "categories": [
         "Sports"
       ],
-      "pin_position": 850,
+      "pin_position": 834,
       "sort_at": "2026-12-15T17:34:51.043412+00:00"
     },
     {
@@ -15194,7 +15194,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 851,
+      "pin_position": 835,
       "sort_at": "2026-12-15T17:34:50.043412+00:00"
     },
     {
@@ -15222,7 +15222,7 @@
       "categories": [
         "Hobbies"
       ],
-      "pin_position": 852,
+      "pin_position": 836,
       "sort_at": "2026-12-15T17:34:49.043412+00:00"
     },
     {
@@ -15250,7 +15250,7 @@
       "categories": [
         "Occupations"
       ],
-      "pin_position": 861,
+      "pin_position": 845,
       "sort_at": "2026-12-15T17:34:40.043412+00:00"
     },
     {
@@ -15278,7 +15278,7 @@
       "categories": [
         "Schools & Colleges"
       ],
-      "pin_position": 862,
+      "pin_position": 846,
       "sort_at": "2026-12-15T17:34:39.043412+00:00"
     },
     {
@@ -15306,7 +15306,7 @@
       "categories": [
         "Places"
       ],
-      "pin_position": 885,
+      "pin_position": 869,
       "sort_at": "2026-12-15T17:34:18.043412+00:00"
     },
     {
@@ -15334,7 +15334,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 900,
+      "pin_position": 884,
       "sort_at": "2026-12-15T17:34:03.043412+00:00"
     },
     {
@@ -15362,7 +15362,7 @@
       "categories": [
         "Animals"
       ],
-      "pin_position": 901,
+      "pin_position": 885,
       "sort_at": "2026-12-15T17:34:02.043412+00:00"
     },
     {
