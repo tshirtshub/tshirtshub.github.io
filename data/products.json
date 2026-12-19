@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:06:37.221902+00:00",
+  "generated_at": "2026-12-19T18:49:35.787682+00:00",
   "source": "viralstyle-public-api+known-campaign-verification",
   "products": [
     {
@@ -1351,7 +1351,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -1522,14 +1522,14 @@
       "description": "Hand-lettered white quote graphic reading A Penny For Your Thought? A Seems Little Pricey. Great for funny t-shirts, hoodies, and sarcastic novelty merch.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
       "product_types": [
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/43f14742-f1b5-3134-f56f-c4bcf332dd8e/bmb8kr-a1yjewy-0m871pr-front-large.jpg"
       },
@@ -1606,14 +1606,14 @@
       "description": "Distressed graphic featuring a technical knee joint diagram with bold aftermarket parts lettering. Great for recovery gifts, humorous tees, and hoodies.",
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
       "product_types": [
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/1f4d1d59-778a-2164-e5d9-467e02d7dfba/54pmbn-k2ml3bm-pazwxaj-front-large.jpg"
       },
@@ -1787,7 +1787,7 @@
       "title": "Big FAN OF Human Rights",
       "product_type": "Hoodies",
       "product_name": "Unisex Hoodie",
-      "url": "https://viralstyle.com/c/0YYZOY",
+      "url": "https://viralstyle.com/nicolasanna/big-fan-of-human-rights",
       "image": "https://assets.viralstyle.com/campaigns/b29d7ec3-d6bd-8b14-11e7-b1c7c0488a3b/PKR5rK-n8Rn1Kn-APmBmZ8-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -1795,7 +1795,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-19",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts",
         "Hoodies",
@@ -1853,7 +1853,7 @@
       "title": "DUCK FUKE",
       "product_type": "Hoodies",
       "product_name": "Unisex Hoodie",
-      "url": "https://viralstyle.com/c/XrrLDB",
+      "url": "https://viralstyle.com/nicolasanna/duck-fuke",
       "image": "https://assets.viralstyle.com/campaigns/3957c59f-a99b-12f4-7dca-c95050096fb3/D8LD5a-APmBrzG-onPy6GW-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -1861,7 +1861,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-19",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts"
@@ -1943,7 +1943,7 @@
       "title": "CAUCASIANS",
       "product_type": "Hoodies",
       "product_name": "Unisex Hoodie",
-      "url": "https://viralstyle.com/c/GkkE3M",
+      "url": "https://viralstyle.com/nicolasanna/caucasians",
       "image": "https://assets.viralstyle.com/campaigns/96ba4f97-b963-1154-c14a-4691cb23e772/nJKWG1-0mkeYrG-mb2kJEw-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -1951,7 +1951,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-19",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts"
@@ -2091,7 +2091,7 @@
       "title": "Champions",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "url": "https://viralstyle.com/c/GkkEDO",
+      "url": "https://viralstyle.com/nicolasanna/champions",
       "image": "https://assets.viralstyle.com/campaigns/d7e62a3b-ee2a-e854-19cc-2b14b6c68d53/9A4men-8GE9aDk-9M2kJ5J-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -2099,7 +2099,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-19",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts",
         "Hoodies"
@@ -2245,7 +2245,7 @@
       "title": "Benito bowl",
       "product_type": "Hoodies",
       "product_name": "Unisex Hoodie",
-      "url": "https://viralstyle.com/c/1aaEbR",
+      "url": "https://viralstyle.com/nicolasanna/benito-bowl",
       "image": "https://assets.viralstyle.com/campaigns/8d018e03-2f82-7164-d522-3ef389cc8e72/Rq1RVa-bXveEe6-reOzPqa-front-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -2253,7 +2253,7 @@
       "source": "viralstyle-known",
       "first_seen": "2026-12-14",
       "last_seen": "2026-12-19",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts"
@@ -2730,13 +2730,13 @@
       ],
       "product_name": "Crew Neck Sweatshirt",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/e44o86",
+      "url": "https://viralstyle.com/nicolasanna/nice-shirt67",
       "image": "https://assets.viralstyle.com/campaigns/4bd1887f-fa48-8a24-5ddd-9805fe1731de/pG32rL-Gn8oP2e-EvWWZpo-front-large.jpg",
       "price": 36.99,
       "currency": "USD",
       "description": "Limited edition",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -3139,7 +3139,7 @@
       "id": "cough-cough-flavorful",
       "alt_id": "Gkkr5L",
       "title": "COUGH COUGH FLAVORFUL",
-      "url": "https://viralstyle.com/c/Gkkr5L",
+      "url": "https://viralstyle.com/nicolasanna/cough-cough-flavorful",
       "image": "https://assets.viralstyle.com/campaigns/7ff4eeb9-eb18-af54-c131-c7773e638862/QEVa2n-WmKV5O4-VkqAlD4-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -3149,7 +3149,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts",
@@ -3857,7 +3857,7 @@
       "id": "bang-chans",
       "alt_id": "zppwOz",
       "title": "BANG CHANS",
-      "url": "https://viralstyle.com/c/zppwOz",
+      "url": "https://viralstyle.com/nicolasanna/bang-chans",
       "image": "https://assets.viralstyle.com/campaigns/cd4c74d4-1119-4ff4-d1d9-54a8d0a8cbbb/GkKXvY-WmKlGKa-VkqOA2A-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -3867,7 +3867,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Signature Soft Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts"
@@ -4255,7 +4255,7 @@
       "id": "aja-wilson-shirt",
       "alt_id": "wyyLaO",
       "title": "Aja wilson Shirt",
-      "url": "https://viralstyle.com/c/wyyLaO",
+      "url": "https://viralstyle.com/nicolasanna/aja-wilson-shirt",
       "image": "https://assets.viralstyle.com/campaigns/ebb24925-8fbd-0454-99c6-3e1e805d8ce5/ypalrE-BaG8q7K-3WpeL17-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -4265,7 +4265,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Signature Soft Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts",
@@ -4289,7 +4289,7 @@
       "id": "big-colab",
       "alt_id": "RqqE7b",
       "title": "BIG COLLAB",
-      "url": "https://viralstyle.com/c/RqqE7b",
+      "url": "https://viralstyle.com/nicolasanna/big-colab",
       "image": "https://assets.viralstyle.com/campaigns/4595da03-331e-c694-39ca-0835ba51434f/9A4avY-0mkKLEY-mb21eDa-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -4299,7 +4299,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Signature Soft Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts",
@@ -4591,7 +4591,7 @@
       "id": "blizzard",
       "alt_id": "k55MZL",
       "title": "Blizzard",
-      "url": "https://viralstyle.com/c/k55MZL",
+      "url": "https://viralstyle.com/nicolasanna/blizzard",
       "image": "https://assets.viralstyle.com/campaigns/cd1570d1-808f-df64-8545-7f3fee6a266b/1arZo3-8GEz0po-9M2YQmQ-front-large.jpg",
       "price": 22.99,
       "currency": "USD",
@@ -4601,7 +4601,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Women's Crew Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts"
@@ -4825,7 +4825,7 @@
       "id": "-middle-earth-chiking-club",
       "alt_id": "4ZZxPM",
       "title": "-MIDDLE EARTH CHIKING CLUB",
-      "url": "https://viralstyle.com/c/4ZZxPM",
+      "url": "https://viralstyle.com/nicolasanna/-middle-earth-chiking-club",
       "image": "https://assets.viralstyle.com/campaigns/f1f7413a-518c-9344-51a7-30bdb5917187/rn3eJL-6Y1oQ17-K2nRbvq-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -4835,7 +4835,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Signature Soft Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "Hoodies",
         "T-Shirts",
@@ -5539,7 +5539,7 @@
       "id": "be-the-light-inspirational-quote-peace-",
       "alt_id": "rnmQ2L",
       "title": "Be the Light Inspirational Quote Peace, Mindfulness and Kindness Graphic",
-      "url": "https://viralstyle.com/c/rnmQ2L",
+      "url": "https://viralstyle.com/nicolasanna/be-the-light-inspirational-quote-peace-",
       "image": "https://assets.viralstyle.com/campaigns/565a8b13-1dee-a564-2523-91ef3727dd70/rnd0db-lkywrw4-4anmzjd-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -5549,7 +5549,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -5595,7 +5595,7 @@
       "id": "be-careful-who-you-trust-salt-and-sugar",
       "alt_id": "zp6QEB",
       "title": "Be Careful Who You Trust Salt and Sugar Funny Life Lesson Graphic Tee",
-      "url": "https://viralstyle.com/c/zp6QEB",
+      "url": "https://viralstyle.com/nicolasanna/be-careful-who-you-trust-salt-and-sugar",
       "image": "https://assets.viralstyle.com/campaigns/a6031901-0ca9-38e4-1134-1ba1a6862604/m4e0wz-8gzb5ye-9m1eeba-front-large.jpg",
       "price": 17.99,
       "currency": "USD",
@@ -5605,7 +5605,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -5707,7 +5707,7 @@
       "id": "cool-mum-est-2026-australian-heeler-s",
       "alt_id": "W2PqMa",
       "title": "Cool Mum Est. 2026 Australian Heeler Style Graphic",
-      "url": "https://viralstyle.com/c/W2PqMa",
+      "url": "https://viralstyle.com/nicolasanna/cool-mum-est-2026-australian-heeler-s",
       "image": "https://assets.viralstyle.com/campaigns/f9bc3b47-c0b4-b2f4-b157-4d861d77bcb5/z49olz-onbvqab-lkn8may-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -5717,7 +5717,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -5735,7 +5735,7 @@
       "id": "one-day-ill-act-my-age-funny-motorcycle",
       "alt_id": "x2pQBA",
       "title": "One Day I ll Act My Age Funny Motorcycle Rider Vintage Badge Design",
-      "url": "https://viralstyle.com/c/x2pQBA",
+      "url": "https://viralstyle.com/nicolasanna/one-day-ill-act-my-age-funny-motorcycle",
       "image": "https://assets.viralstyle.com/campaigns/b4f4aec4-62c0-2e44-a1b0-3939fbbd4eba/wyydrw-jnyawpz-2m91oop-back-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -6239,7 +6239,7 @@
       "id": "funny-sarcastic-eye-roll-quote-tee-witty",
       "alt_id": "wyXQqG",
       "title": "Funny Sarcastic Eye Roll Quote Tee Witty Sassy Humor Graphic T-Shirt",
-      "url": "https://viralstyle.com/c/wyXQqG",
+      "url": "https://viralstyle.com/nicolasanna/funny-sarcastic-eye-roll-quote-tee-witty",
       "image": "https://assets.viralstyle.com/campaigns/a04fd104-87d7-d714-c541-f03c4ec1d6f1/aom0zd-vkaey8x-jnyamer-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -6249,7 +6249,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6267,7 +6267,7 @@
       "id": "funny-thanksgiving-pumpkin-pie-retro-arc",
       "alt_id": "AGZKO8",
       "title": "Funny Thanksgiving Pumpkin Pie Retro Arcade Gamer Turkey Graphic T-Shirt",
-      "url": "https://viralstyle.com/c/AGZKO8",
+      "url": "https://viralstyle.com/nicolasanna/funny-thanksgiving-pumpkin-pie-retro-arc",
       "image": "https://assets.viralstyle.com/campaigns/2fea14c1-fd82-afb4-d1e4-e76aea477350/54prk9-paz98ja-a1yybmd-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -6277,7 +6277,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6357,7 +6357,7 @@
       "id": "its-a-smith-thing-vintage-family-name",
       "alt_id": "YEJn3x",
       "title": "It's a Smith Thing Vintage Family Name Tee Design",
-      "url": "https://viralstyle.com/c/YEJn3x",
+      "url": "https://viralstyle.com/nicolasanna/its-a-smith-thing-vintage-family-name",
       "image": "https://assets.viralstyle.com/campaigns/e975e5ca-9f94-baf4-71a9-e6d13c1fa093/w25yqj-4anev4k-raymea6-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6367,7 +6367,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts",
         "Long Sleeve",
@@ -6395,7 +6395,7 @@
       ],
       "product_name": "White Coffee Mug",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/pG9ElA",
+      "url": "https://viralstyle.com/nicolasanna/shit-show-supervisor-funny-sarcastic-wo",
       "image": "https://assets.viralstyle.com/campaigns/ca527622-43b1-8f74-bd67-66ef2e26c964/olxxkx-58ybx99-lkybla3-front-large.jpg",
       "price": 14.99,
       "currency": "USD",
@@ -6417,7 +6417,7 @@
       "id": "hump-daaay-funny-camel-wednesday-humor",
       "alt_id": "qJy2Ly",
       "title": "Hump Daaay Funny Camel Wednesday Humor",
-      "url": "https://viralstyle.com/c/qJy2Ly",
+      "url": "https://viralstyle.com/nicolasanna/hump-daaay-funny-camel-wednesday-humor",
       "image": "https://assets.viralstyle.com/campaigns/bce2c517-3d8b-92f4-a12d-638ece68e39a/9armzq-apozqb5-onb8w4o-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6427,7 +6427,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6445,7 +6445,7 @@
       "id": "magic-school-bus-retro-cartoon-adventur",
       "alt_id": "GkJ96M",
       "title": "Magic School Bus Retro Cartoon Adventure Design",
-      "url": "https://viralstyle.com/c/GkJ96M",
+      "url": "https://viralstyle.com/nicolasanna/magic-school-bus-retro-cartoon-adventur",
       "image": "https://assets.viralstyle.com/campaigns/f602aa73-4122-a8e4-edf9-4dd34bc59664/3lmp9a-n8p5bpn-apozyp8-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6455,7 +6455,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6473,7 +6473,7 @@
       "id": "size-matters-funny-vintage-ammo-collect",
       "alt_id": "YEJmPD",
       "title": "Size Matters Funny Vintage Ammo Collection Design",
-      "url": "https://viralstyle.com/c/YEJmPD",
+      "url": "https://viralstyle.com/nicolasanna/size-matters-funny-vintage-ammo-collect",
       "image": "https://assets.viralstyle.com/campaigns/8219fed2-0fda-3364-e9cc-7a4be937a0de/njw1nz-onb89vb-lknbjey-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6501,7 +6501,7 @@
       "id": "there-is-motion-at-your-front-door-funn",
       "alt_id": "LZWBG7",
       "title": "There Is Motion at Your Front Door Funny Cat Design",
-      "url": "https://viralstyle.com/c/LZWBG7",
+      "url": "https://viralstyle.com/nicolasanna/there-is-motion-at-your-front-door-funn",
       "image": "https://assets.viralstyle.com/campaigns/02b663a1-2741-b714-b148-867aec84ab05/aomab5-0m89p1k-mbyw7pb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6529,7 +6529,7 @@
       "id": "sorry-is-the-band-interrupting-funny-mus",
       "alt_id": "D8E5MX",
       "title": "Sorry Is the Band Interrupting Funny Music Humor TShirt",
-      "url": "https://viralstyle.com/c/D8E5MX",
+      "url": "https://viralstyle.com/nicolasanna/sorry-is-the-band-interrupting-funny-mus",
       "image": "https://assets.viralstyle.com/campaigns/048fd37c-109f-cd84-9df3-8686fc26865d/z49gyg-zqad7po-wmvlon4-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6557,7 +6557,7 @@
       "id": "trust-me-people-did-not-come-here-to-hea",
       "alt_id": "AGZaYn",
       "title": "Trust Me People Did Not Come Here to Hear You Sing Funny Music Shirt",
-      "url": "https://viralstyle.com/c/AGZaYn",
+      "url": "https://viralstyle.com/nicolasanna/trust-me-people-did-not-come-here-to-hea",
       "image": "https://assets.viralstyle.com/campaigns/208be666-7770-bac4-3ddb-e47a289d5e9e/kjapxo-zqad78k-wmvloxz-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6585,7 +6585,7 @@
       "id": "ronald-reagan-sold-crack-vintage-politi",
       "alt_id": "vZXbKx",
       "title": "Ronald Reagan Sold Crack Vintage Political Protest Graphic",
-      "url": "https://viralstyle.com/c/vZXbKx",
+      "url": "https://viralstyle.com/nicolasanna/ronald-reagan-sold-crack-vintage-politi",
       "image": "https://assets.viralstyle.com/campaigns/b6263e73-3002-0c04-09f3-61bfea070c6a/4zrq9m-eo3rvb2-1mvkbgz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6619,11 +6619,11 @@
       "price": 21.99,
       "source": "viralstyle-known",
       "title": "I Wasn't the Favorite Child Funny Family Humor T-Shirt",
-      "url": "https://viralstyle.com/c/nJl17r",
+      "url": "https://viralstyle.com/nicolasanna/i-wasnt-the-favorite-child-funny-famil",
       "alt_id": "nJl17r",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6647,7 +6647,7 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/RqLRaa",
+      "url": "https://viralstyle.com/nicolasanna/cannibal-corpse-white-death-metal-logo",
       "image": "https://assets.viralstyle.com/campaigns/4ac80713-b008-2504-61a1-48b270cdfbc8/qep2d4-7lbo0a7-zblw5rl-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6669,7 +6669,7 @@
       "id": "in-this-house-we-believe-funny-positive",
       "alt_id": "lw8B75",
       "title": "In This House We Believe Funny Positive Family Humor",
-      "url": "https://viralstyle.com/c/lw8B75",
+      "url": "https://viralstyle.com/nicolasanna/in-this-house-we-believe-funny-positive",
       "image": "https://assets.viralstyle.com/campaigns/a8e791d6-8c0c-2894-9148-69a50397712c/w25lbw-1mvkllk-58ybeze-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6679,7 +6679,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6697,7 +6697,7 @@
       "id": "rainbow-birthday-girl-cute-kawaii-9th-b",
       "alt_id": "Jxay4k",
       "title": "Rainbow Birthday Girl Cute Kawaii 9th Birthday Design",
-      "url": "https://viralstyle.com/c/Jxay4k",
+      "url": "https://viralstyle.com/nicolasanna/rainbow-birthday-girl-cute-kawaii-9th-b",
       "image": "https://assets.viralstyle.com/campaigns/f0b9e76e-bf1d-69b4-15f4-545ac94943a1/k5kplm-rexkvgk-eo3rbyb-front-large.jpg",
       "price": 19.99,
       "currency": "USD",
@@ -6725,7 +6725,7 @@
       "id": "girls-be-like-im-a-doll-funny-chucky-ho",
       "alt_id": "zp6Gml",
       "title": "Girls Be Like I'm a Doll Funny Chucky Horror Humor Shirt",
-      "url": "https://viralstyle.com/c/zp6Gml",
+      "url": "https://viralstyle.com/nicolasanna/girls-be-like-im-a-doll-funny-chucky-ho",
       "image": "https://assets.viralstyle.com/campaigns/aa99ebd6-be55-bbb4-4162-bbd68ce0e80c/yppmvk-4anp0ye-raybov9-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6735,7 +6735,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6753,7 +6753,7 @@
       "id": "resting-lich-face-funny-skeleton-king-a",
       "alt_id": "nJl1er",
       "title": "Resting Lich Face Funny Skeleton King and Cat Horror Shirt",
-      "url": "https://viralstyle.com/c/nJl1er",
+      "url": "https://viralstyle.com/nicolasanna/resting-lich-face-funny-skeleton-king-a",
       "image": "https://assets.viralstyle.com/campaigns/cc447528-a305-4844-2906-970b6a5ddf14/m4ezje-xaydjzp-yqydyy7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6781,7 +6781,7 @@
       "id": "big-scary-radical-left-agenda-equality",
       "alt_id": "oLvx0r",
       "title": "Big Scary Radical Left Agenda Equality Love Wins Funny Political Shirt",
-      "url": "https://viralstyle.com/c/oLvx0r",
+      "url": "https://viralstyle.com/nicolasanna/big-scary-radical-left-agenda-equality",
       "image": "https://assets.viralstyle.com/campaigns/c9f72f4d-f8a9-bfd4-e944-f22a2cf6431c/ovaxl5-a1yr5op-0m89wwq-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6791,7 +6791,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6809,7 +6809,7 @@
       "id": "im-nicer-than-my-face-looks-funny-sarc",
       "alt_id": "54VbxE",
       "title": "I'm Nicer Than My Face Looks Funny Sarcastic Quote Shirt",
-      "url": "https://viralstyle.com/c/54VbxE",
+      "url": "https://viralstyle.com/nicolasanna/im-nicer-than-my-face-looks-funny-sarc",
       "image": "https://assets.viralstyle.com/campaigns/827c3186-3b2a-6004-e508-2fef3ab5ac12/njwv80-qe19mqz-y0o315e-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6819,7 +6819,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6837,7 +6837,7 @@
       "id": "lk-know-vintage-distressed-circle-logo-t",
       "alt_id": "k5GpW6",
       "title": "LK KNOW Vintage Distressed Circle Logo TShirt",
-      "url": "https://viralstyle.com/c/k5GpW6",
+      "url": "https://viralstyle.com/nicolasanna/lk-know-vintage-distressed-circle-logo-t",
       "image": "https://assets.viralstyle.com/campaigns/f951a5cf-5535-f594-91bd-9a4dfb4b3994/z497qz-vkad0xn-jnyedr1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6847,7 +6847,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6865,7 +6865,7 @@
       "id": "blink-if-you-want-me-graphic-design",
       "alt_id": "m4vZRw",
       "title": "BLINK IF YOU WANT ME Graphic Design",
-      "url": "https://viralstyle.com/c/m4vZRw",
+      "url": "https://viralstyle.com/nicolasanna/blink-if-you-want-me-graphic-design",
       "image": "https://assets.viralstyle.com/campaigns/569e2b6f-aa54-1a94-4d9f-5fe897717b92/olxvxw-58y28lv-lkybee4-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6875,7 +6875,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6921,7 +6921,7 @@
       "id": "imagine-telling-your-daughter-you-voted",
       "alt_id": "Jxa9XQ",
       "title": "Imagine Telling Your Daughter You Voted for a Rapist Political Statement Typog",
-      "url": "https://viralstyle.com/c/Jxa9XQ",
+      "url": "https://viralstyle.com/nicolasanna/imagine-telling-your-daughter-you-voted",
       "image": "https://assets.viralstyle.com/campaigns/340c7f6c-c518-7204-f15e-ba4840e77c37/8ll3mo-lkn8eo2-zqam78w-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6931,7 +6931,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -6949,7 +6949,7 @@
       "id": "happy-40th-again-shirt-funny-40th-birt",
       "alt_id": "M51yXk",
       "title": "Happy 40th Again Shirt Funny 40th Birthday Retro Graphic Design",
-      "url": "https://viralstyle.com/c/M51yXk",
+      "url": "https://viralstyle.com/nicolasanna/happy-40th-again-shirt-funny-40th-birt",
       "image": "https://assets.viralstyle.com/campaigns/4b509a75-d45e-06e4-7158-c01c0f58d786/pgroxk-1mvy5bm-58yv0rj-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -6963,7 +6963,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4b509a75-d45e-06e4-7158-c01c0f58d786/pgroxk-1mvy5bm-58yv0rj-front-large.jpg"
       },
@@ -7033,7 +7033,7 @@
       "id": "dont-complain-adjust-motivational-quo",
       "alt_id": "9AEZGQ",
       "title": "Dont Complain, Adjust Motivational Quote Retro Typography Design",
-      "url": "https://viralstyle.com/c/9AEZGQ",
+      "url": "https://viralstyle.com/nicolasanna/dont-complain-adjust-motivational-quo",
       "image": "https://assets.viralstyle.com/campaigns/bf0f1173-5cbf-8d24-1154-ba94605509cc/eobxmd-evgyamd-vopx8no-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7047,7 +7047,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/bf0f1173-5cbf-8d24-1154-ba94605509cc/eobxmd-evgyamd-vopx8no-front-large.jpg"
       },
@@ -7061,7 +7061,7 @@
       "id": "die-mad-about-it-funny-skull-retro-gra",
       "alt_id": "lw8Ryw",
       "title": "Die Mad About It Funny Skull Retro Graphic Design",
-      "url": "https://viralstyle.com/c/lw8Ryw",
+      "url": "https://viralstyle.com/nicolasanna/die-mad-about-it-funny-skull-retro-gra",
       "image": "https://assets.viralstyle.com/campaigns/04ca2ef9-b75f-80c4-5903-7d165194d514/m5p3q1-vkajeqz-jnya3pa-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7075,7 +7075,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/04ca2ef9-b75f-80c4-5903-7d165194d514/m5p3q1-vkajeqz-jnya3pa-front-large.jpg"
       },
@@ -7089,7 +7089,7 @@
       "id": "dont-use-ai-to-make-art-funny-artist-h",
       "alt_id": "XrQKMP",
       "title": "Dont Use AI to Make Art Funny Artist Humor Quote Design",
-      "url": "https://viralstyle.com/c/XrQKMP",
+      "url": "https://viralstyle.com/nicolasanna/dont-use-ai-to-make-art-funny-artist-h",
       "image": "https://assets.viralstyle.com/campaigns/4932ac6d-2e57-ffc4-8972-c648bfe500c3/9arwjp-kzkqgmj-qkllnqz-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7103,7 +7103,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4932ac6d-2e57-ffc4-8972-c648bfe500c3/9arwjp-kzkqgmj-qkllnqz-back-large.jpg"
       },
@@ -7117,7 +7117,7 @@
       "id": "believe-in-kindness-colorful-diversity",
       "alt_id": "AGZKnQ",
       "title": "Believe in Kindness Colorful Diversity and Unity Graphic Design",
-      "url": "https://viralstyle.com/c/AGZKnQ",
+      "url": "https://viralstyle.com/nicolasanna/believe-in-kindness-colorful-diversity",
       "image": "https://assets.viralstyle.com/campaigns/15a04f96-a942-b7a4-ad6e-f5665d2ff73e/ypp59z-2m9p1xo-9m1egd2-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7131,7 +7131,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/15a04f96-a942-b7a4-ad6e-f5665d2ff73e/ypp59z-2m9p1xo-9m1egd2-front-large.jpg"
       },
@@ -7145,7 +7145,7 @@
       "id": "my-dad-didnt-raise-a-princess-funny-sas",
       "alt_id": "bMqKD6",
       "title": "My Dad Didnt Raise a Princess Funny Sassy Girl Graphic",
-      "url": "https://viralstyle.com/c/bMqKD6",
+      "url": "https://viralstyle.com/nicolasanna/my-dad-didnt-raise-a-princess-funny-sas",
       "image": "https://assets.viralstyle.com/campaigns/0eee7dfe-1caf-3d24-b908-7bbc71dac056/d8n1ox-wmvq3j0-vkajroz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7159,7 +7159,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/0eee7dfe-1caf-3d24-b908-7bbc71dac056/d8n1ox-wmvq3j0-vkajroz-front-large.jpg"
       },
@@ -7173,7 +7173,7 @@
       "id": "undiagnosed-but-something-aint-right",
       "alt_id": "x2pV4A",
       "title": "Undiagnosed But Something Ain't Right",
-      "url": "https://viralstyle.com/c/x2pV4A",
+      "url": "https://viralstyle.com/nicolasanna/undiagnosed-but-something-aint-right",
       "image": "https://assets.viralstyle.com/campaigns/9cae3667-8c86-aec4-ed61-d5a376a28aaf/njwx72-jnyqo2k-2m9o2wk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7231,7 +7231,7 @@
       "id": "authenticity-over-approval-black-cat-fun",
       "alt_id": "AGZB7m",
       "title": "Authenticity Over Approval Black Cat Funny Quote Design",
-      "url": "https://viralstyle.com/c/AGZB7m",
+      "url": "https://viralstyle.com/nicolasanna/authenticity-over-approval-black-cat-fun",
       "image": "https://assets.viralstyle.com/campaigns/4b0e80ce-3147-43d4-6533-c2e79b02344f/4zr1j3-zqakrwa-wmvqy36-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7245,7 +7245,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4b0e80ce-3147-43d4-6533-c2e79b02344f/4zr1j3-zqakrwa-wmvqy36-front-large.jpg"
       },
@@ -7343,7 +7343,7 @@
       "id": "i-might-be-laid-back-but-i-can-lean-forw",
       "alt_id": "k5GvW6",
       "title": "I Might Be Laid Back But I Can Lean Forward Real Quick Funny Quote Design",
-      "url": "https://viralstyle.com/c/k5GvW6",
+      "url": "https://viralstyle.com/nicolasanna/i-might-be-laid-back-but-i-can-lean-forw",
       "image": "https://assets.viralstyle.com/campaigns/eb4af269-bfe6-09f4-a958-4c183a18cc42/aoma1d-ray5v2a-kzkqzzy-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7357,7 +7357,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/eb4af269-bfe6-09f4-a958-4c183a18cc42/aoma1d-ray5v2a-kzkqzzy-front-large.jpg"
       },
@@ -7371,7 +7371,7 @@
       "id": "i-love-potting-so-much-funny-gardening",
       "alt_id": "4ZMlkE",
       "title": "I Love Potting So Much Funny Gardening Humor Design",
-      "url": "https://viralstyle.com/c/4ZMlkE",
+      "url": "https://viralstyle.com/nicolasanna/i-love-potting-so-much-funny-gardening",
       "image": "https://assets.viralstyle.com/campaigns/5e2ed874-3b42-6ea4-d976-0587b78c90ef/zp2rbz-2m9plzq-9m1lk3p-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7385,7 +7385,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/5e2ed874-3b42-6ea4-d976-0587b78c90ef/zp2rbz-2m9plzq-9m1lk3p-front-large.jpg"
       },
@@ -7399,7 +7399,7 @@
       "id": "living-with-mark-funny-black-cats-pink-b",
       "alt_id": "VKEnPM",
       "title": "Living With Mark Funny Black Cats Pink Bow Sarcastic Humor Shirt Design",
-      "url": "https://viralstyle.com/c/VKEnPM",
+      "url": "https://viralstyle.com/nicolasanna/living-with-mark-funny-black-cats-pink-b",
       "image": "https://assets.viralstyle.com/campaigns/41840540-14a1-7274-810f-f8d35350c3ff/lzvwzk-58yydbw-lkya337-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -7413,7 +7413,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/41840540-14a1-7274-810f-f8d35350c3ff/lzvwzk-58yydbw-lkya337-front-large.jpg"
       },
@@ -7427,7 +7427,7 @@
       "id": "darmok-and-jalad-retro-sci-fi-inspired-v",
       "alt_id": "aOyq9q",
       "title": "Darmok and Jalad Retro Sci Fi Inspired Vintage Graphic Design",
-      "url": "https://viralstyle.com/c/aOyq9q",
+      "url": "https://viralstyle.com/nicolasanna/darmok-and-jalad-retro-sci-fi-inspired-v",
       "image": "https://assets.viralstyle.com/campaigns/3e797e9b-3b38-3934-5937-0a8b72599dba/w25w21-qe1pvaq-y0oxz1k-front-large.jpg",
       "price": 24.99,
       "currency": "USD",
@@ -7441,7 +7441,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3e797e9b-3b38-3934-5937-0a8b72599dba/w25w21-qe1pvaq-y0oxz1k-front-large.jpg"
       },
@@ -7525,7 +7525,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/1f6096a3-ff53-7c84-0992-bb1b5082319a/qjpvev-wmvld72-vkadyqm-front-large.jpg"
       },
@@ -7581,7 +7581,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/7daf5388-3acd-cf14-85b3-9904c586ecc2/gkb7bm-pazlaa1-a1yrvzm-front-large.jpg"
       },
@@ -7665,7 +7665,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/7ad822d2-5f31-8d24-4d5f-e57438437014/23o0n7-pazlaob-a1yrzp0-front-large.jpg"
       },
@@ -7784,7 +7784,7 @@
         "Hoodies"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4cbda18e-1545-ec04-b9a6-6120ef138d88/jxg75r-kzk4g4l-qklxnr6-front-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/4cbda18e-1545-ec04-b9a6-6120ef138d88/jxg75r-p9yqxyj-n8p5lr0-front-large.jpg"
@@ -7899,7 +7899,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/b7750454-a5e7-2c24-8d1c-4473b366047c/k5kv7y-balkbmd-3wkyvmw-front-large.jpg"
       },
@@ -7957,7 +7957,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/d48cfcd9-5651-3174-4d65-a504d0f14541/54p0ye-2m9oerp-9m1jlko-front-large.jpg"
       },
@@ -8013,7 +8013,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/a705b3e5-2aec-9694-a58e-368fa0630979/bmbvjk-zqa5pmz-wmvanrj-front-large.jpg"
       },
@@ -8211,7 +8211,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/951a2547-f7c0-c5a4-f5ca-200babef68c7/0yr0x4-3wkby6g-58y21vw-front-large.jpg"
       },
@@ -8239,7 +8239,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/e2cf0b3e-7564-fa04-2155-bea95ff06c8b/3lm0x5-6yp4z91-k2mqgeo-front-large.jpg"
       },
@@ -8267,7 +8267,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/0c9c7d23-9291-3394-6123-84937e15e721/k5kvj2-wmvalo1-vkaqrdn-front-large.jpg"
       },
@@ -8295,7 +8295,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/94066ef2-b25f-32c4-b170-384bca3a914a/qjpvoo-balkylv-3wkbbr3-front-large.jpg"
       },
@@ -8323,7 +8323,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/32bac8b3-a9e6-0034-450a-be34054cb910/d8n7po-3wkbyag-dvmyo0r-front-large.jpg"
       },
@@ -8407,7 +8407,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/dd296442-8222-7314-99bb-84415c4a3055/4zrmpd-jnyqmaw-2m9omxr-front-large.jpg"
       },
@@ -8435,7 +8435,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/af95b46e-ffdd-b214-cd67-46adb49395d6/eobkpp-n8pez33-pazldrk-front-large.jpg"
       },
@@ -8575,7 +8575,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/eb2e2f1a-3319-8674-8156-3d6de4a296d6/pgr2wl-3wkb327-dvmyrpa-front-large.jpg"
       },
@@ -8603,7 +8603,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/669b05fc-3f05-9004-71f6-c3683888ce23/kja18r-jnyqk5r-2m9obvo-front-large.jpg"
       },
@@ -8659,7 +8659,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/b0ade3d1-00c4-88b4-05bd-8d2c1a0e8e3a/d8n9mo-zblk4wb-p9yqoww-front-large.jpg"
       },
@@ -8689,7 +8689,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fbd2ce20-f0da-f524-ad30-ebd3633381da/4zrmep-bxyb6am-rexjo4k-front-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/fbd2ce20-f0da-f524-ad30-ebd3633381da/4zrmep-kzk4mal-qklqvjw-front-large.jpg",
@@ -8779,7 +8779,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/c699d787-84ca-3584-edba-af028c5a7529/8llzne-eo3ebvm-1mvoebm-front-large.jpg"
       },
@@ -8808,7 +8808,7 @@
         "Hoodies"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/bd37bd63-8fc7-02d4-318e-f312160e7567/qjprry-pazlznl-a1ypony-front-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/bd37bd63-8fc7-02d4-318e-f312160e7567/qjprry-k2mqmzb-pazloea-front-large.jpg"
@@ -8838,7 +8838,7 @@
         "Hoodies"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/913e95af-d2ab-fc64-b9d9-e994be840647/ovarzj-2m9o9mb-9m1jw0y-front-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/913e95af-d2ab-fc64-b9d9-e994be840647/ovarzj-6yp4pyj-k2mqkym-front-large.jpg"
@@ -8853,7 +8853,7 @@
       "id": "its-time-for-the-matriarchy",
       "alt_id": "yppWw0",
       "title": "It's time for the matriarchy",
-      "url": "https://viralstyle.com/c/yppWw0",
+      "url": "https://viralstyle.com/nicolasanna/its-time-for-the-matriarchy",
       "image": "https://assets.viralstyle.com/campaigns/3eb428a8-2971-86b4-d573-f188ce16f988/Z42nwX-zb49PGB-P91Pqvw-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -8870,7 +8870,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/3eb428a8-2971-86b4-d573-f188ce16f988/Z42nwX-n8RYZWp-APm58Bn-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3eb428a8-2971-86b4-d573-f188ce16f988/Z42nwX-P91Xm5q-n8RxAzr-front-large.jpg",
@@ -8917,7 +8917,7 @@
       "id": "amaze",
       "alt_id": "qJJQLl",
       "title": "AMAZE",
-      "url": "https://viralstyle.com/c/qJJQLl",
+      "url": "https://viralstyle.com/nicolasanna/amaze",
       "image": "https://assets.viralstyle.com/campaigns/4680292a-34e3-9b94-79e8-3b4c80ad178a/M56GeM-MxpX5q9-OKZRVkk-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -8934,7 +8934,7 @@
         "Long Sleeve"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/4680292a-34e3-9b94-79e8-3b4c80ad178a/M56GeM-xx4828O-8GEz1wl-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4680292a-34e3-9b94-79e8-3b4c80ad178a/M56GeM-OKZXvOJ-BaG8ewE-front-large.jpg",
@@ -8985,7 +8985,7 @@
       "id": "baseball-inspired-math-6-4-3-2-double-pl",
       "alt_id": "0YYbRL",
       "title": "Baseball Inspired Math 6 4 3 2 Double Play Softball Game Tee T-Shirt",
-      "url": "https://viralstyle.com/c/0YYbRL",
+      "url": "https://viralstyle.com/nicolasanna/baseball-inspired-math-6-4-3-2-double-pl",
       "image": "https://assets.viralstyle.com/campaigns/b3e3c265-bfa1-02a4-695c-14db7ed25978/PKRMzR-EvWXMBA-voGWnRK-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9002,7 +9002,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/b3e3c265-bfa1-02a4-695c-14db7ed25978/PKRMzR-3WpXyXR-Dv3XOmX-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/b3e3c265-bfa1-02a4-695c-14db7ed25978/PKRMzR-voGWBWY-kZxJ898-front-large.jpg",
@@ -9019,7 +9019,7 @@
       "id": "cowboy-bebop-or-something",
       "alt_id": "zpp5kK",
       "title": "Cowboy Bebop or something",
-      "url": "https://viralstyle.com/c/zpp5kK",
+      "url": "https://viralstyle.com/nicolasanna/cowboy-bebop-or-something",
       "image": "https://assets.viralstyle.com/campaigns/9ed4277f-abff-2ef4-b971-5d05464516c5/KJEOob-WmK9MZ1-VkqveVn-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9036,7 +9036,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/9ed4277f-abff-2ef4-b971-5d05464516c5/KJEOob-MxpXDeM-OKZXEz1-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/9ed4277f-abff-2ef4-b971-5d05464516c5/KJEOob-reOrvZa-eOnKxBM-front-large.jpg",
@@ -9114,40 +9114,6 @@
       "sort_at": "2026-12-15T17:41:49.043412+00:00"
     },
     {
-      "id": "jasmine-crockett",
-      "alt_id": "pGG65J",
-      "title": "Jasmine Crockett",
-      "url": "https://viralstyle.com/c/pGG65J",
-      "image": "https://assets.viralstyle.com/campaigns/46b498c7-70b5-68e4-190c-ba0e9f4c48b1/4ZoPLP-mb2zqkB-xx481bY-front-large.jpg",
-      "price": 25.99,
-      "currency": "USD",
-      "description": "Limited edition",
-      "source": "viralstyle-known",
-      "first_seen": "2026-12-14",
-      "last_seen": "2026-12-19",
-      "product_type": "T-Shirts",
-      "product_name": "Premium Unisex Tee",
-      "product_types": [
-        "Hoodies",
-        "T-Shirts",
-        "Long Sleeve",
-        "Sweatshirts"
-      ],
-      "status": "ONLINE",
-      "last_verified": "2026-12-18",
-      "images": {
-        "Hoodies": "https://assets.viralstyle.com/campaigns/46b498c7-70b5-68e4-190c-ba0e9f4c48b1/4ZoPLP-lKE4L9w-ZQey9bM-front-large.jpg",
-        "T-Shirts": "https://assets.viralstyle.com/campaigns/46b498c7-70b5-68e4-190c-ba0e9f4c48b1/4ZoPLP-eOnKBe9-1MnXG33-front-large.jpg",
-        "Long Sleeve": "https://assets.viralstyle.com/campaigns/46b498c7-70b5-68e4-190c-ba0e9f4c48b1/4ZoPLP-JnkXwKA-2MyXoWb-front-large.jpg",
-        "Sweatshirts": "https://assets.viralstyle.com/campaigns/46b498c7-70b5-68e4-190c-ba0e9f4c48b1/4ZoPLP-4ABXVlE-RAE3Pa9-front-large.jpg"
-      },
-      "categories": [
-        "Awareness & Beliefs"
-      ],
-      "pin_position": 410,
-      "sort_at": "2026-12-15T17:41:48.043412+00:00"
-    },
-    {
       "id": "connor-storrie-mumford-sons",
       "title": "CONNOR STORRIE MUMFORD & SONS",
       "url": "https://viralstyle.com/nicolasanna/connor-storrie-mumford-sons",
@@ -9185,7 +9151,7 @@
       "id": "mother",
       "alt_id": "pGG6o1",
       "title": "MOTHER",
-      "url": "https://viralstyle.com/c/pGG6o1",
+      "url": "https://viralstyle.com/nicolasanna/mother",
       "image": "https://assets.viralstyle.com/campaigns/2f7c06d5-4289-9d94-7d7c-f393eb302208/EOa52A-qeKoZXY-y0rvQLK-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9202,7 +9168,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/2f7c06d5-4289-9d94-7d7c-f393eb302208/EOa52A-kZxJ9zG-y0rvQL6-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/2f7c06d5-4289-9d94-7d7c-f393eb302208/EOa52A-ZQeyPEX-WmK9qzw-front-large.jpg",
@@ -9253,7 +9219,7 @@
       "id": "mordor-fun-run",
       "alt_id": "bMM66k",
       "title": "Mordor fun Run",
-      "url": "https://viralstyle.com/c/bMM66k",
+      "url": "https://viralstyle.com/nicolasanna/mordor-fun-run",
       "image": "https://assets.viralstyle.com/campaigns/fbeaa8b7-e4d8-8204-15ec-fc07c13fc4b9/x2k7WY-4ABX9yM-RAE377a-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -9268,7 +9234,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/fbeaa8b7-e4d8-8204-15ec-fc07c13fc4b9/x2k7WY-eOnK226-1MnXLLk-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fbeaa8b7-e4d8-8204-15ec-fc07c13fc4b9/x2k7WY-4ABX9yM-RAE377a-front-large.jpg"
@@ -9415,7 +9381,7 @@
       "id": "i-love-toxic-waste",
       "alt_id": "e443E2",
       "title": "I LOVE TOXIC WASTE",
-      "url": "https://viralstyle.com/c/e443E2",
+      "url": "https://viralstyle.com/nicolasanna/i-love-toxic-waste",
       "image": "https://assets.viralstyle.com/campaigns/d12fd772-b175-5794-2d90-dd4e5c070efd/lwmK35-QkxYQXY-MxpblLL-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9432,7 +9398,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/d12fd772-b175-5794-2d90-dd4e5c070efd/lwmK35-zb4rkWK-P91z2Jq-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/d12fd772-b175-5794-2d90-dd4e5c070efd/lwmK35-Dv32yeD-Gn8qAVn-front-large.jpg",
@@ -9517,7 +9483,7 @@
       "id": "i-am-a-filthy-rich-socialist",
       "alt_id": "8LLZ01",
       "title": "I AM A FILTHY RICH SOCIALIST",
-      "url": "https://viralstyle.com/c/8LLZ01",
+      "url": "https://viralstyle.com/nicolasanna/i-am-a-filthy-rich-socialist",
       "image": "https://assets.viralstyle.com/campaigns/51ff3888-7ed1-de14-8585-a0b5e619e2d8/D8Q8lD-YQlz6XD-qeKAeeQ-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9531,7 +9497,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/51ff3888-7ed1-de14-8585-a0b5e619e2d8/D8Q8lD-Jnk1VBE-2My4MMK-front-large.jpg"
       },
@@ -9545,7 +9511,7 @@
       "id": "cookies",
       "alt_id": "EOOGJD",
       "title": "Cookies",
-      "url": "https://viralstyle.com/c/EOOGJD",
+      "url": "https://viralstyle.com/nicolasanna/cookies",
       "image": "https://assets.viralstyle.com/campaigns/9df7db23-daf1-0484-b54e-d097ff46db91/8LybYM-y0rAZpX-BaGv6eL-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -9561,7 +9527,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/9df7db23-daf1-0484-b54e-d097ff46db91/8LybYM-APm8YG2-onPA1Jy-front-large.jpg",
         "Long Sleeve": "https://assets.viralstyle.com/campaigns/9df7db23-daf1-0484-b54e-d097ff46db91/8LybYM-58Z6m4J-LKyEp68-front-large.jpg",
@@ -9645,7 +9611,7 @@
       "id": "canada",
       "alt_id": "544w0X",
       "title": "CANADA",
-      "url": "https://viralstyle.com/c/544w0X",
+      "url": "https://viralstyle.com/nicolasanna/canada",
       "image": "https://assets.viralstyle.com/campaigns/4bd980a7-58f0-3fc4-adb2-b74eb5c79f2d/PKa3WK-a18Z6M4-WmKbBnz-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -9662,7 +9628,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/4bd980a7-58f0-3fc4-adb2-b74eb5c79f2d/PKa3WK-y0rVWP0-bXv1o4Z-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4bd980a7-58f0-3fc4-adb2-b74eb5c79f2d/PKa3WK-paq46rG-a18ZozJ-front-large.jpg",
@@ -9779,7 +9745,7 @@
       "id": "my-favorite-shirt",
       "alt_id": "D889yX",
       "title": "My favorite shirt",
-      "url": "https://viralstyle.com/c/D889yX",
+      "url": "https://viralstyle.com/nicolasanna/my-favorite-shirt",
       "image": "https://assets.viralstyle.com/campaigns/fc6f2352-5618-f114-998f-4a8064302487/wy9Ya1-2MZ30ne-9MqAqnQ-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -9796,7 +9762,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/fc6f2352-5618-f114-998f-4a8064302487/wy9Ya1-EvoO7MK-vo6Z60R-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fc6f2352-5618-f114-998f-4a8064302487/wy9Ya1-2MZ30ne-9MqAqnQ-front-large.jpg",
@@ -10009,7 +9975,7 @@
       "id": "kennedy",
       "alt_id": "nJlDB0",
       "title": "Kennedy",
-      "url": "https://viralstyle.com/c/nJlDB0",
+      "url": "https://viralstyle.com/nicolasanna/kennedy",
       "image": "https://assets.viralstyle.com/campaigns/083c37bb-eea6-d144-0d27-f6d97c332caf/lzv2gb-a16vgy4-0mbgyvl-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10027,7 +9993,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/083c37bb-eea6-d144-0d27-f6d97c332caf/lzv2gb-lkoe8z5-4axy1yv-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/083c37bb-eea6-d144-0d27-f6d97c332caf/lzv2gb-a16vgy4-0mbgyvl-front-large.jpg",
@@ -10141,7 +10107,7 @@
       "id": "funny-zebra-relaxing-beach-vacation-sarc",
       "alt_id": "3LM9EA",
       "title": "Funny Zebra Relaxing Beach Vacation Sarcastic Tolerance Quote T-Shirt",
-      "url": "https://viralstyle.com/c/3LM9EA",
+      "url": "https://viralstyle.com/nicolasanna/funny-zebra-relaxing-beach-vacation-sarc",
       "image": "https://assets.viralstyle.com/campaigns/5316ee83-e979-5614-5985-b1d266560fac/wyydql-ballrbo-3wkmjqa-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -10155,7 +10121,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/5316ee83-e979-5614-5985-b1d266560fac/wyydql-ballrbo-3wkmjqa-front-large.jpg"
       },
@@ -10169,7 +10135,7 @@
       "id": "be-your-own-superhero-vibrant-comic-bo",
       "alt_id": "zp6Qaz",
       "title": "Be Your Own Superhero Vibrant Comic Book Pop Art TShirt Design",
-      "url": "https://viralstyle.com/c/zp6Qaz",
+      "url": "https://viralstyle.com/nicolasanna/be-your-own-superhero-vibrant-comic-bo",
       "image": "https://assets.viralstyle.com/campaigns/29acb33e-583f-93d4-450d-033aa29164ff/wyydvp-vopxvoe-kzkgxb2-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10183,7 +10149,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/29acb33e-583f-93d4-450d-033aa29164ff/wyydvp-vopxvoe-kzkgxb2-front-large.jpg"
       },
@@ -10197,7 +10163,7 @@
       "id": "not-done-yet-funny-motivational-typogra",
       "alt_id": "M51y0G",
       "title": "Not Done Yet Funny Motivational Typography T-Shirt",
-      "url": "https://viralstyle.com/c/M51y0G",
+      "url": "https://viralstyle.com/nicolasanna/not-done-yet-funny-motivational-typogra",
       "image": "https://assets.viralstyle.com/campaigns/8b7fbc34-7ee7-f4e4-5133-073e6955295f/jxgbgr-okbavk8-ballerk-front-large.jpg",
       "price": 25.99,
       "currency": "USD",
@@ -10211,7 +10177,7 @@
         "Long Sleeve"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Long Sleeve": "https://assets.viralstyle.com/campaigns/8b7fbc34-7ee7-f4e4-5133-073e6955295f/jxgbgr-okbavk8-ballerk-front-large.jpg"
       },
@@ -10253,7 +10219,7 @@
       "id": "dont-worry-nobodys-doing-me-either-fu",
       "alt_id": "m4vDbE",
       "title": "Don't Worry, Nobody's Doing Me Either Funny Sarcastic Humor Design",
-      "url": "https://viralstyle.com/c/m4vDbE",
+      "url": "https://viralstyle.com/nicolasanna/dont-worry-nobodys-doing-me-either-fu",
       "image": "https://assets.viralstyle.com/campaigns/b5c6f3d7-24df-da34-31e2-c9065da410af/rqprve-7lb1nvx-zblzzzx-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10267,7 +10233,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/b5c6f3d7-24df-da34-31e2-c9065da410af/rqprve-7lb1nvx-zblzzzx-back-large.jpg"
       },
@@ -10309,7 +10275,7 @@
       "id": "i-left-my-dog-to-be-here-funny-dog-lover",
       "alt_id": "lw8zrA",
       "title": "I Left My Dog to Be Here Funny Dog Lover Vintage Distressed Quote Design",
-      "url": "https://viralstyle.com/c/lw8zrA",
+      "url": "https://viralstyle.com/nicolasanna/i-left-my-dog-to-be-here-funny-dog-lover",
       "image": "https://assets.viralstyle.com/campaigns/8b092dc9-4630-e504-257c-af9cf1130c43/7evpyk-k2m6kol-pazlwvk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10323,7 +10289,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/8b092dc9-4630-e504-257c-af9cf1130c43/7evpyk-k2m6kol-pazlwvk-front-large.jpg"
       },
@@ -10365,7 +10331,7 @@
       "id": "if-you-see-me-running-funny-sarcastic-hu",
       "alt_id": "vZXzMB",
       "title": "If You See Me Running Funny Sarcastic Humor Quote",
-      "url": "https://viralstyle.com/c/vZXzMB",
+      "url": "https://viralstyle.com/nicolasanna/if-you-see-me-running-funny-sarcastic-hu",
       "image": "https://assets.viralstyle.com/campaigns/0c45457e-3803-3b74-e1d0-6b2668c71373/bmbkbo-jnyoy90-2m9gyw7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10379,7 +10345,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/0c45457e-3803-3b74-e1d0-6b2668c71373/bmbkbo-jnyoy90-2m9gyw7-front-large.jpg"
       },
@@ -10393,7 +10359,7 @@
       "id": "funny-wife-and-korea-relationship-humor",
       "alt_id": "aOybGq",
       "title": "Funny Wife and Korea Relationship Humor T-Shirt",
-      "url": "https://viralstyle.com/c/aOybGq",
+      "url": "https://viralstyle.com/nicolasanna/funny-wife-and-korea-relationship-humor",
       "image": "https://assets.viralstyle.com/campaigns/fa3e7033-9b20-13d4-49d2-ce9fe3e1e764/olxkdw-xaylamb-yqypzzq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10407,7 +10373,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fa3e7033-9b20-13d4-49d2-ce9fe3e1e764/olxkdw-xaylamb-yqypzzq-front-large.jpg"
       },
@@ -10449,7 +10415,7 @@
       "id": "funny-sassy-quote-t-shirt-the-second-i",
       "alt_id": "k5Gz0G",
       "title": "Funny Sassy Quote T-Shirt The Second I Learn How to Argue Without Crying",
-      "url": "https://viralstyle.com/c/k5Gz0G",
+      "url": "https://viralstyle.com/nicolasanna/funny-sassy-quote-t-shirt-the-second-i",
       "image": "https://assets.viralstyle.com/campaigns/cd3f8b62-244b-3f94-e54f-74252a7e7384/zp2qnx-rexblav-eo3x9k9-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10463,7 +10429,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/cd3f8b62-244b-3f94-e54f-74252a7e7384/zp2qnx-rexblav-eo3x9k9-front-large.jpg"
       },
@@ -10477,7 +10443,7 @@
       "id": "funny-bold-quote-t-shirt-i-may-not-go-d",
       "alt_id": "1aymRz",
       "title": "Funny Bold Quote T-Shirt I May Not Go Down in History",
-      "url": "https://viralstyle.com/c/1aymRz",
+      "url": "https://viralstyle.com/nicolasanna/funny-bold-quote-t-shirt-i-may-not-go-d",
       "image": "https://assets.viralstyle.com/campaigns/e66dcb3c-5785-40b4-b507-f3aa1d349f97/d8nabe-zbl0eex-p9yjxlr-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10491,7 +10457,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/e66dcb3c-5785-40b4-b507-f3aa1d349f97/d8nabe-zbl0eex-p9yjxlr-front-large.jpg"
       },
@@ -10533,7 +10499,7 @@
       "id": "love-empathy-compassion-kindness-shirt",
       "alt_id": "9AEkaJ",
       "title": "Love Empathy Compassion Kindness Shirt",
-      "url": "https://viralstyle.com/c/9AEkaJ",
+      "url": "https://viralstyle.com/nicolasanna/love-empathy-compassion-kindness-shirt",
       "image": "https://assets.viralstyle.com/campaigns/2049670b-c108-1234-d5d9-71a054171cb2/olxkkx-58ylaqv-vop095k-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -10547,7 +10513,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/2049670b-c108-1234-d5d9-71a054171cb2/olxkkx-58ylaqv-vop095k-front-large.jpg"
       },
@@ -11351,13 +11317,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/k5GMK8",
+      "url": "https://viralstyle.com/nicolasanna/nothing-makes-sense-when-were-apart-his",
       "image": "https://assets.viralstyle.com/campaigns/daede2ab-e97f-63b4-7993-e88148bb65a9/vkwbym-lknv2ee-zqabzgk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Nothing makes sense when we're apart — the His half of our matching couples set. Perfect for couples, anniversaries, Valentine's Day, and long-distance love. Pair it with the Hers shirt to complete the phrase. Soft, comfortable unisex cotton tee with a distressed vintage print.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -11373,7 +11339,7 @@
       "id": "nothing-makes-sense-when-were-apart-her",
       "alt_id": "EOAobK",
       "title": "Nothing Makes Sense When We're Apart Hers Couples T-Shirt",
-      "url": "https://viralstyle.com/c/EOAobK",
+      "url": "https://viralstyle.com/nicolasanna/nothing-makes-sense-when-were-apart-her",
       "image": "https://assets.viralstyle.com/campaigns/8bd217f7-6041-aa84-d584-c3ae0455e7ef/aombkq-p9yg5mk-n8pano3-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11387,7 +11353,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/8bd217f7-6041-aa84-d584-c3ae0455e7ef/aombkq-p9yg5mk-n8pano3-front-large.jpg"
       },
@@ -11401,7 +11367,7 @@
       "id": "rainbow-us-states-t-shirt",
       "alt_id": "m4v6ek",
       "title": "Rainbow U.S. States T-Shirt",
-      "url": "https://viralstyle.com/c/m4v6ek",
+      "url": "https://viralstyle.com/nicolasanna/rainbow-us-states-t-shirt",
       "image": "https://assets.viralstyle.com/campaigns/ddee8a98-b507-6694-b96d-c7abdb70011d/ba92dx-7lbpdze-zbl7ky1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11415,7 +11381,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/ddee8a98-b507-6694-b96d-c7abdb70011d/ba92dx-7lbpdze-zbl7ky1-front-large.jpg"
       },
@@ -11429,7 +11395,7 @@
       "id": "oh-brianna-t-shirt-2026",
       "alt_id": "aOy604",
       "title": "OH! Brianna!! T-Shirt",
-      "url": "https://viralstyle.com/c/aOy604",
+      "url": "https://viralstyle.com/nicolasanna/oh-brianna-t-shirt-2026",
       "image": "https://assets.viralstyle.com/campaigns/9131e854-e0d5-4814-5d74-834816b65771/pk6veq-6ypvb3m-k2mg13b-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11443,7 +11409,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/9131e854-e0d5-4814-5d74-834816b65771/pk6veq-6ypvb3m-k2mg13b-front-large.jpg"
       },
@@ -11457,7 +11423,7 @@
       "id": "this-t-shirt-2026",
       "alt_id": "rnm6oG",
       "title": "This! T-Shirt",
-      "url": "https://viralstyle.com/c/rnm6oG",
+      "url": "https://viralstyle.com/nicolasanna/this-t-shirt-2026",
       "image": "https://assets.viralstyle.com/campaigns/f8bd36d1-8dc3-c794-b160-8bb5bf61dd2f/3lmpl7-pazwxk3-a1yx2bq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11471,7 +11437,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/f8bd36d1-8dc3-c794-b160-8bb5bf61dd2f/3lmpl7-pazwxk3-a1yx2bq-front-large.jpg"
       },
@@ -11625,7 +11591,7 @@
       "id": "wrestling-legends-superstar-collage",
       "alt_id": "KJ3wDo",
       "title": "Wrestling Legends Superstar Collage",
-      "url": "https://viralstyle.com/c/KJ3wDo",
+      "url": "https://viralstyle.com/nicolasanna/wrestling-legends-superstar-collage",
       "image": "https://assets.viralstyle.com/campaigns/aa4d7439-f781-7904-a959-464b0948d25e/9ar2oa-dvma6ld-gn4ajpn-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11639,7 +11605,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/aa4d7439-f781-7904-a959-464b0948d25e/9ar2oa-dvma6ld-gn4ajpn-front-large.jpg"
       },
@@ -11681,7 +11647,7 @@
       "id": "ont-look-down-hip-hop-music-art",
       "alt_id": "YEJAmp",
       "title": "on't Look Down Hip Hop Music Art",
-      "url": "https://viralstyle.com/c/YEJAmp",
+      "url": "https://viralstyle.com/nicolasanna/ont-look-down-hip-hop-music-art",
       "image": "https://assets.viralstyle.com/campaigns/28b3a363-93f4-d224-59d2-108398d372dd/23oyoq-okb21y5-balql9x-front-large.jpg",
       "price": 25.0,
       "currency": "USD",
@@ -11695,7 +11661,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/28b3a363-93f4-d224-59d2-108398d372dd/23oyoq-okb21y5-balql9x-front-large.jpg"
       },
@@ -11709,7 +11675,7 @@
       "id": "sleep-is-just-time-travel-to-coffee",
       "alt_id": "W2PoGG",
       "title": "Sleep Is Just Time Travel to Coffee",
-      "url": "https://viralstyle.com/c/W2PoGG",
+      "url": "https://viralstyle.com/nicolasanna/sleep-is-just-time-travel-to-coffee",
       "image": "https://assets.viralstyle.com/campaigns/0cd42fd3-1838-6c84-4d92-d6cf5238adbd/9ar2y4-pazqm4g-a1ydzaj-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11723,7 +11689,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/0cd42fd3-1838-6c84-4d92-d6cf5238adbd/9ar2y4-pazqm4g-a1ydzaj-front-large.jpg"
       },
@@ -11793,7 +11759,7 @@
       "id": "this-isnt-even-the-whole-list-shirt",
       "alt_id": "lw86AZ",
       "title": "This Isn't Even the Whole List Shirt",
-      "url": "https://viralstyle.com/c/lw86AZ",
+      "url": "https://viralstyle.com/nicolasanna/this-isnt-even-the-whole-list-shirt",
       "image": "https://assets.viralstyle.com/campaigns/b2331eda-8123-0cf4-a1e9-bed58afb4cef/7evxp4-eo3l76k-1mvxwal-front-large.jpg",
       "price": 25.0,
       "currency": "USD",
@@ -11807,7 +11773,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/b2331eda-8123-0cf4-a1e9-bed58afb4cef/7evxp4-eo3l76k-1mvxwal-front-large.jpg"
       },
@@ -11821,7 +11787,7 @@
       "id": "what-is-done-in-love-is-done-well",
       "alt_id": "3LM1vy",
       "title": "What Is Done in Love Is Done Well",
-      "url": "https://viralstyle.com/c/3LM1vy",
+      "url": "https://viralstyle.com/nicolasanna/what-is-done-in-love-is-done-well",
       "image": "https://assets.viralstyle.com/campaigns/5edbdf59-a048-f124-b5c0-c9dfa510d9a4/1agnqe-pazqjk3-a1ydmbq-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11835,7 +11801,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/5edbdf59-a048-f124-b5c0-c9dfa510d9a4/1agnqe-pazqjk3-a1ydmbq-back-large.jpg"
       },
@@ -11933,7 +11899,7 @@
       "id": "to-everyone-i-offended-this-year-funny-q",
       "alt_id": "9AEV4n",
       "title": "To Everyone I Offended This Year Funny Quote",
-      "url": "https://viralstyle.com/c/9AEV4n",
+      "url": "https://viralstyle.com/nicolasanna/to-everyone-i-offended-this-year-funny-q",
       "image": "https://assets.viralstyle.com/campaigns/394fa3e7-d6ba-0ed4-2185-4ae46a95ca41/3lmd8w-1mvg8vl-58ypvxv-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -11947,7 +11913,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/394fa3e7-d6ba-0ed4-2185-4ae46a95ca41/3lmd8w-1mvg8vl-58ypvxv-front-large.jpg"
       },
@@ -11989,7 +11955,7 @@
       "id": "one-night-is-a-lie-funny-boxing-meme-t-s",
       "alt_id": "aOyKMP",
       "title": "One Night Is a Lie Funny Boxing Meme T-Shirt",
-      "url": "https://viralstyle.com/c/aOyKMP",
+      "url": "https://viralstyle.com/nicolasanna/one-night-is-a-lie-funny-boxing-meme-t-s",
       "image": "https://assets.viralstyle.com/campaigns/3c35a672-6c68-8654-edd2-b5455573ba8a/ypp13e-a1ymbb0-wmv5rxg-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12003,7 +11969,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3c35a672-6c68-8654-edd2-b5455573ba8a/ypp13e-a1ymbb0-wmv5rxg-front-large.jpg"
       },
@@ -12101,7 +12067,7 @@
       "id": "pachycephalosaurus-dinosaur-facts-vinta",
       "alt_id": "8LbDn1",
       "title": "Pachycephalosaurus Dinosaur Facts Vintage Prehistoric Science Graphic",
-      "url": "https://viralstyle.com/c/8LbDn1",
+      "url": "https://viralstyle.com/nicolasanna/pachycephalosaurus-dinosaur-facts-vinta",
       "image": "https://assets.viralstyle.com/campaigns/0a72d5ce-1b15-8314-0502-cb8e18a99ece/1agdpw-a1ymaqj-0m8rkaq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12115,7 +12081,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/0a72d5ce-1b15-8314-0502-cb8e18a99ece/1agdpw-a1ymaqj-0m8rkaq-front-large.jpg"
       },
@@ -12269,7 +12235,7 @@
       "id": "nothing-is-normal-youre-doing-great-fl",
       "alt_id": "JxaDDx",
       "title": "Nothing Is Normal You're Doing Great Floral Design",
-      "url": "https://viralstyle.com/c/JxaDDx",
+      "url": "https://viralstyle.com/nicolasanna/nothing-is-normal-youre-doing-great-fl",
       "image": "https://assets.viralstyle.com/campaigns/96328e72-77df-0f94-ed2d-dc5bc9aab9be/pk65le-y0o3ppw-bal9epe-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12283,7 +12249,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/96328e72-77df-0f94-ed2d-dc5bc9aab9be/pk65le-y0o3ppw-bal9epe-front-large.jpg"
       },
@@ -12325,7 +12291,7 @@
       "id": "stop-imagining-fake-scenarios-funny-quo",
       "alt_id": "7E9DD7",
       "title": "Stop Imagining Fake Scenarios Funny Quote",
-      "url": "https://viralstyle.com/c/7E9DD7",
+      "url": "https://viralstyle.com/nicolasanna/stop-imagining-fake-scenarios-funny-quo",
       "image": "https://assets.viralstyle.com/campaigns/963a42a2-b659-5844-b968-87c41e3f216d/rnd9ak-vopbzwy-xaybv3r-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12339,7 +12305,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/963a42a2-b659-5844-b968-87c41e3f216d/rnd9ak-vopbzwy-xaybv3r-front-large.jpg"
       },
@@ -12353,7 +12319,7 @@
       "id": "welcome-to-the-deep-end-vintage-footbal",
       "alt_id": "aOyKK0",
       "title": "Welcome to the Deep End Vintage Football Rivalry",
-      "url": "https://viralstyle.com/c/aOyKK0",
+      "url": "https://viralstyle.com/nicolasanna/welcome-to-the-deep-end-vintage-footbal",
       "image": "https://assets.viralstyle.com/campaigns/e2be2f84-6aa1-21c4-25cc-3c4be41eae43/xrbbep-wkqzyrw-6yprb9e-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12367,7 +12333,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/e2be2f84-6aa1-21c4-25cc-3c4be41eae43/xrbbep-wkqzyrw-6yprb9e-front-large.jpg"
       },
@@ -12437,7 +12403,7 @@
       "id": "took-the-e-off-funny-motivation-shirt",
       "alt_id": "wyXBbq",
       "title": "Took the E Off Funny Motivation Shirt",
-      "url": "https://viralstyle.com/c/wyXBbq",
+      "url": "https://viralstyle.com/nicolasanna/took-the-e-off-funny-motivation-shirt",
       "image": "https://assets.viralstyle.com/campaigns/fb8ba1ad-f39c-e7d4-7921-44301116e122/aomayj-onb8392-lknbky5-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12451,7 +12417,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fb8ba1ad-f39c-e7d4-7921-44301116e122/aomayj-onb8392-lknbky5-back-large.jpg"
       },
@@ -12465,7 +12431,7 @@
       "id": "prove-them-wrong-football-motivation-t-",
       "alt_id": "231LXe",
       "title": "Prove Them Wrong Football Motivation T-Shirt",
-      "url": "https://viralstyle.com/c/231LXe",
+      "url": "https://viralstyle.com/nicolasanna/prove-them-wrong-football-motivation-t-",
       "image": "https://assets.viralstyle.com/campaigns/7f2084d9-1236-ff34-9d86-75fac74e83b8/aoma4j-9m1or8n-wkqzyyd-back-large.jpg",
       "price": 39.99,
       "currency": "USD",
@@ -12481,7 +12447,7 @@
         "Sweatshirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/7f2084d9-1236-ff34-9d86-75fac74e83b8/aoma4j-xaydxx5-yqydeeq-back-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/7f2084d9-1236-ff34-9d86-75fac74e83b8/aoma4j-9m1or8n-wkqzyyd-back-large.jpg",
@@ -12503,13 +12469,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/Z4m1YZ",
+      "url": "https://viralstyle.com/nicolasanna/i-hate-it-when-people-ask-funny-bathroo",
       "image": "https://assets.viralstyle.com/campaigns/cdb67f7f-211f-9554-ed36-3aeb38fa861b/54pb1k-apoz27m-onb8opz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "A hilarious sarcastic design for people who love dark humor, funny house rules and outrageous jokes. Perfect for pranksters and humor lovers.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -12525,7 +12491,7 @@
       "id": "sorry-boys-i-only-date-phd-or-phd-funny",
       "alt_id": "m4v3AE",
       "title": "Sorry Boys, I Only Date PhD or PhD Funny Nerd Humor",
-      "url": "https://viralstyle.com/c/m4v3AE",
+      "url": "https://viralstyle.com/nicolasanna/sorry-boys-i-only-date-phd-or-phd-funny",
       "image": "https://assets.viralstyle.com/campaigns/116905e0-e645-4d84-55e8-919ce0b212d8/rqpr2b-p9yarej-n8p59y0-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12539,7 +12505,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/116905e0-e645-4d84-55e8-919ce0b212d8/rqpr2b-p9yarej-n8p59y0-front-large.jpg"
       },
@@ -12581,7 +12547,7 @@
       "id": "ight-aids-not-people-vintage-anti-stigm",
       "alt_id": "JxayOE",
       "title": "ight AIDS Not People Vintage Anti Stigma Awareness Design",
-      "url": "https://viralstyle.com/c/JxayOE",
+      "url": "https://viralstyle.com/nicolasanna/ight-aids-not-people-vintage-anti-stigm",
       "image": "https://assets.viralstyle.com/campaigns/02692d5a-5176-85c4-51ee-ea42ccfdb328/vkwowm-3wkyrz5-dvmekkd-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12595,7 +12561,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/02692d5a-5176-85c4-51ee-ea42ccfdb328/vkwowm-3wkyrz5-dvmekkd-front-large.jpg"
       },
@@ -12609,7 +12575,7 @@
       "id": "red-rose-symbol-bold-minimalist-floral",
       "alt_id": "vZXbxV",
       "title": "Red Rose Symbol Bold Minimalist Floral Design",
-      "url": "https://viralstyle.com/c/vZXbxV",
+      "url": "https://viralstyle.com/nicolasanna/red-rose-symbol-bold-minimalist-floral",
       "image": "https://assets.viralstyle.com/campaigns/4035a60d-d25c-9664-850c-bfd7ea0959e4/gkb95l-eo3rwql-1mvkebl-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12619,7 +12585,7 @@
       "last_seen": "2026-12-19",
       "product_type": "T-Shirts",
       "product_name": "Unisex Cotton Tee",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "product_types": [
         "T-Shirts"
       ],
@@ -12833,7 +12799,7 @@
       "id": "summer-picnic-in-the-garden-impressioni",
       "alt_id": "pG9821",
       "title": "Summer Picnic in the Garden Impressionist Art",
-      "url": "https://viralstyle.com/c/pG9821",
+      "url": "https://viralstyle.com/nicolasanna/summer-picnic-in-the-garden-impressioni",
       "image": "https://assets.viralstyle.com/campaigns/349cf82d-3c23-58f4-6d48-86a6d24fb632/23or1r-qklxgqw-mxymxy1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12847,7 +12813,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/349cf82d-3c23-58f4-6d48-86a6d24fb632/23or1r-qklxgqw-mxymxy1-front-large.jpg"
       },
@@ -12945,7 +12911,7 @@
       "id": "three-alligators-green-moon-t-shirt",
       "alt_id": "8LbD3a",
       "title": "Three Alligators Green Moon T-Shirt",
-      "url": "https://viralstyle.com/c/8LbD3a",
+      "url": "https://viralstyle.com/nicolasanna/three-alligators-green-moon-t-shirt",
       "image": "https://assets.viralstyle.com/campaigns/408ea3ca-ae57-7144-6d50-0ae0a83d5a3c/x21z3y-mbyezzb-xxk1qky-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -12959,7 +12925,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/408ea3ca-ae57-7144-6d50-0ae0a83d5a3c/x21z3y-mbyezzb-xxk1qky-front-large.jpg"
       },
@@ -13007,13 +12973,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/JxaoXQ",
+      "url": "https://viralstyle.com/nicolasanna/emotional-support-drinking-buddy-funny-d",
       "image": "https://assets.viralstyle.com/campaigns/ae4fa39d-dbf5-3ad4-41aa-7bac6ea635d9/lwpe7a-1mvxg13-58yzlbd-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Funny drinking buddy design with a red medical star and vintage lettering. Perfect for party lovers, friends, and funny gift occasions.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -13091,13 +13057,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/8LbPX0",
+      "url": "https://viralstyle.com/nicolasanna/its-because-of-the-war-crimes-tammy-fun",
       "image": "https://assets.viralstyle.com/campaigns/98367bd2-c1e1-e754-b9b5-cae773c232b7/w25kzz-a1ydmvp-0m8o4dq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Bold political statement design featuring a funny sarcastic quote. Perfect for protest supporters, social commentary fans, and statement apparel lovers.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -13175,13 +13141,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/3LM1Q7",
+      "url": "https://viralstyle.com/nicolasanna/funny-pill-bug-shirt-fuck-it-we-ball-is",
       "image": "https://assets.viralstyle.com/campaigns/32d7c3e5-b38c-d134-a92c-b70f8911cdb9/e4dnd9-8gzx4vm-7lbmlxb-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Embrace life's chaos with this funny pill bug design Perfect for isopod lovers, insect fans, introverts, and anyone who keeps rolling through life with humor.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -13203,13 +13169,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/nJl6n2",
+      "url": "https://viralstyle.com/nicolasanna/dear-eyelashes-wishbones-pennies-dandeli",
       "image": "https://assets.viralstyle.com/campaigns/f668561f-4498-4584-25f8-68db3b804393/gkb8pe-pazqnog-a1yxvjj-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Dear eyelashes, wishbones, pennies, dandelions, shooting stars and birthday candles do your fucking job! A bold and funny wish tee with big white text on black. Soft, comfortable cotton, perfect for everyday wear and anyone still waiting on their wish to come true.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -13287,13 +13253,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/54VZKD",
+      "url": "https://viralstyle.com/nicolasanna/gangsta-bitch-typography-design",
       "image": "https://assets.viralstyle.com/campaigns/c4c1ae59-512f-c4f4-1180-4070bd3fe822/yppz9o-lknv7me-zqabpkk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Bold, stylish typography graphic reading \"Ain’t you my gangsta bitch\" centered on a transparent background, perfect for custom apparel and trendy merchandise.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -13309,7 +13275,7 @@
       "id": "talarico-hinojosa-texas-floral-design",
       "alt_id": "0Ylkp4",
       "title": "Talarico Hinojosa Texas Floral Design",
-      "url": "https://viralstyle.com/c/0Ylkp4",
+      "url": "https://viralstyle.com/nicolasanna/talarico-hinojosa-texas-floral-design",
       "image": "https://assets.viralstyle.com/campaigns/4ee71f5f-d8ae-7b54-5dfb-910bb6746299/zp2wk2-8gz4ork-7lbpkd7-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13323,7 +13289,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/4ee71f5f-d8ae-7b54-5dfb-910bb6746299/zp2wk2-8gz4ork-7lbpkd7-front-large.jpg"
       },
@@ -13365,7 +13331,7 @@
       "id": "soft-women-deserve-safe-hands",
       "alt_id": "pG9qE3",
       "title": "Soft Women Deserve Safe Hands",
-      "url": "https://viralstyle.com/c/pG9qE3",
+      "url": "https://viralstyle.com/nicolasanna/soft-women-deserve-safe-hands",
       "image": "https://assets.viralstyle.com/campaigns/c2b85285-73ee-4544-619a-8a349d62ea3b/w25ywg-vopn9xr-kzky0ma-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13379,7 +13345,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/c2b85285-73ee-4544-619a-8a349d62ea3b/w25ywg-vopn9xr-kzky0ma-front-large.jpg"
       },
@@ -13421,7 +13387,7 @@
       "id": "fara-vintage-grunge-typography",
       "alt_id": "4ZMBq9",
       "title": "Vintage Grunge Typography",
-      "url": "https://viralstyle.com/c/4ZMBq9",
+      "url": "https://viralstyle.com/nicolasanna/fara-vintage-grunge-typography",
       "image": "https://assets.viralstyle.com/campaigns/6098051a-b73f-92f4-ede7-66f7f6e03daa/e4dq1p-vopn9j8-kzkynvw-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13435,7 +13401,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/6098051a-b73f-92f4-ede7-66f7f6e03daa/e4dq1p-vopn9j8-kzkynvw-front-large.jpg"
       },
@@ -13449,7 +13415,7 @@
       "id": "the-blueprint-progressive-era-design",
       "alt_id": "QElxw6",
       "title": "The BLUEprint Progressive Era Design",
-      "url": "https://viralstyle.com/c/QElxw6",
+      "url": "https://viralstyle.com/nicolasanna/the-blueprint-progressive-era-design",
       "image": "https://assets.viralstyle.com/campaigns/3e9a21a2-bbe8-b614-c181-367e6635c3fa/7evvyo-zbl7bl2-p9yjee1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13463,7 +13429,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3e9a21a2-bbe8-b614-c181-367e6635c3fa/7evvyo-zbl7bl2-p9yjee1-front-large.jpg"
       },
@@ -13505,7 +13471,7 @@
       "id": "the-hot-unmarried-aunty",
       "alt_id": "k5GxVL",
       "title": "The Hot Unmarried Aunty",
-      "url": "https://viralstyle.com/c/k5GxVL",
+      "url": "https://viralstyle.com/nicolasanna/the-hot-unmarried-aunty",
       "image": "https://assets.viralstyle.com/campaigns/fb0daf0f-03ce-1184-c569-f69b715c1011/vz4zox-7lbp19x-zbl0exx-front-large.jpg",
       "price": 23.0,
       "currency": "USD",
@@ -13519,7 +13485,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/fb0daf0f-03ce-1184-c569-f69b715c1011/vz4zox-7lbp19x-zbl0exx-front-large.jpg"
       },
@@ -13533,7 +13499,7 @@
       "id": "yes-i-still-run-marathon-humor",
       "alt_id": "RqLE7p",
       "title": "Yes I Still Run Marathon Humor",
-      "url": "https://viralstyle.com/c/RqLE7p",
+      "url": "https://viralstyle.com/nicolasanna/yes-i-still-run-marathon-humor",
       "image": "https://assets.viralstyle.com/campaigns/75b7d516-ef18-fa34-f922-2cca2268a267/23oame-k2mg6la-pazbybq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13547,7 +13513,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/75b7d516-ef18-fa34-f922-2cca2268a267/23oame-k2mg6la-pazbybq-front-large.jpg"
       },
@@ -13589,7 +13555,7 @@
       "id": "sneaker-therapy",
       "alt_id": "bMqv67",
       "title": "Sneaker Therapy",
-      "url": "https://viralstyle.com/c/bMqv67",
+      "url": "https://viralstyle.com/nicolasanna/sneaker-therapy",
       "image": "https://assets.viralstyle.com/campaigns/9ae19099-3283-3134-25e3-fd194ac4a3af/yevbmx-lknxdz2-zqajylw-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13603,7 +13569,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/9ae19099-3283-3134-25e3-fd194ac4a3af/yevbmx-lknxdz2-zqajylw-front-large.jpg"
       },
@@ -13673,7 +13639,7 @@
       "id": "retro-cartoon-streetwear-duo",
       "alt_id": "GkJ8R7",
       "title": "Retro Cartoon Streetwear Duo",
-      "url": "https://viralstyle.com/c/GkJ8R7",
+      "url": "https://viralstyle.com/nicolasanna/retro-cartoon-streetwear-duo",
       "image": "https://assets.viralstyle.com/campaigns/29c08768-4884-b444-d9fe-398307c682d3/4zrl0v-yqypzak-qe1l2ov-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13687,7 +13653,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/29c08768-4884-b444-d9fe-398307c682d3/4zrl0v-yqypzak-qe1l2ov-front-large.jpg"
       },
@@ -13701,7 +13667,7 @@
       "id": "professional-cat-herder",
       "alt_id": "54VZqK",
       "title": "Professional Cat Herder",
-      "url": "https://viralstyle.com/c/54VZqK",
+      "url": "https://viralstyle.com/nicolasanna/professional-cat-herder",
       "image": "https://assets.viralstyle.com/campaigns/41eae698-7cc8-c2f4-8934-4fe07792ba3d/vz42je-n8px2m9-apor0vj-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13715,7 +13681,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/41eae698-7cc8-c2f4-8934-4fe07792ba3d/vz42je-n8px2m9-apor0vj-front-large.jpg"
       },
@@ -13757,7 +13723,7 @@
       "id": "support-your-local-library-gothic-metal",
       "alt_id": "nJlzB9",
       "title": "Support Your Local Library Gothic Metal Book Lover T-Shirt",
-      "url": "https://viralstyle.com/c/nJlzB9",
+      "url": "https://viralstyle.com/nicolasanna/support-your-local-library-gothic-metal",
       "image": "https://assets.viralstyle.com/campaigns/98144e78-92ae-a3b4-1530-7325774786e9/kjakoz-wmv41l6-vkaljrw-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13771,7 +13737,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/98144e78-92ae-a3b4-1530-7325774786e9/kjakoz-wmv41l6-vkaljrw-front-large.jpg"
       },
@@ -13925,7 +13891,7 @@
       "id": "tiger-mountain-kung-fu-dragon-and-tiger",
       "alt_id": "9AEkwQ",
       "title": "Tiger Mountain Kung Fu Dragon and Tiger Martial Arts Design",
-      "url": "https://viralstyle.com/c/9AEkwQ",
+      "url": "https://viralstyle.com/nicolasanna/tiger-mountain-kung-fu-dragon-and-tiger",
       "image": "https://assets.viralstyle.com/campaigns/3170e2ac-9ae9-d654-1505-18e70f4903ae/agvkom-p9yj9r1-n8pkgl4-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13939,7 +13905,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3170e2ac-9ae9-d654-1505-18e70f4903ae/agvkom-p9yj9r1-n8pkgl4-front-large.jpg"
       },
@@ -13953,7 +13919,7 @@
       "id": "stop-the-smoosh-funny-spider-protest-cu",
       "alt_id": "XrQ12P",
       "title": "Stop the Smoosh Funny Spider Protest Cute Creepy Crawly Humor Design",
-      "url": "https://viralstyle.com/c/XrQ12P",
+      "url": "https://viralstyle.com/nicolasanna/stop-the-smoosh-funny-spider-protest-cu",
       "image": "https://assets.viralstyle.com/campaigns/352a0681-79c6-cfd4-813b-08c4f27c14e2/m4ep6w-xxkr7d4-8gzyre1-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13967,7 +13933,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/352a0681-79c6-cfd4-813b-08c4f27c14e2/m4ep6w-xxkr7d4-8gzyre1-front-large.jpg"
       },
@@ -13981,7 +13947,7 @@
       "id": "skateboarding-streetwear-graphic-t-shirt",
       "alt_id": "Ov68kK",
       "title": "Skateboarding Streetwear Graphic T-Shirt Urban Skate Style",
-      "url": "https://viralstyle.com/c/Ov68kK",
+      "url": "https://viralstyle.com/nicolasanna/skateboarding-streetwear-graphic-t-shirt",
       "image": "https://assets.viralstyle.com/campaigns/6a681786-8e5d-8b14-ed5f-34bc3231771c/9arz2y-aporbqg-onbbayw-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -13995,7 +13961,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/6a681786-8e5d-8b14-ed5f-34bc3231771c/9arz2y-aporbqg-onbbayw-front-large.jpg"
       },
@@ -14037,7 +14003,7 @@
       "id": "six-seven-funny-work-humor-retro-slogan",
       "alt_id": "m4vD6E",
       "title": "Six Seven Funny Work Humor Retro Slogan Design",
-      "url": "https://viralstyle.com/c/m4vD6E",
+      "url": "https://viralstyle.com/nicolasanna/six-seven-funny-work-humor-retro-slogan",
       "image": "https://assets.viralstyle.com/campaigns/457613e4-ed54-2904-f105-41ee2e45273c/bmbkez-n8pkvq1-pazle9g-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14051,7 +14017,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/457613e4-ed54-2904-f105-41ee2e45273c/bmbkez-n8pkvq1-pazle9g-front-large.jpg"
       },
@@ -14093,7 +14059,7 @@
       "id": "wish-i-lacked-critical-thinking-skills-f",
       "alt_id": "bMqe7l",
       "title": "Wish I Lacked Critical Thinking Skills Funny Frog Coffee Humor Shirt",
-      "url": "https://viralstyle.com/c/bMqe7l",
+      "url": "https://viralstyle.com/nicolasanna/wish-i-lacked-critical-thinking-skills-f",
       "image": "https://assets.viralstyle.com/campaigns/2f2e1bec-0695-8734-bdc4-f11e821e00cc/lzvnv3-zblzgmx-p9yv1ar-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
@@ -14107,7 +14073,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/2f2e1bec-0695-8734-bdc4-f11e821e00cc/lzvnv3-zblzgmx-p9yv1ar-front-large.jpg"
       },
@@ -14149,7 +14115,7 @@
       "id": "nu-ik-ouder-word-funny-dutch-quote-sarca",
       "alt_id": "KJ3azM",
       "title": "Nu Ik Ouder Word Funny Dutch Quote Sarcastic Humor Vintage Typography Design",
-      "url": "https://viralstyle.com/c/KJ3azM",
+      "url": "https://viralstyle.com/nicolasanna/nu-ik-ouder-word-funny-dutch-quote-sarca",
       "image": "https://assets.viralstyle.com/campaigns/7d85b879-7f8a-ce64-01b9-0b9077cf13cb/8llby0-wkqobvl-6ypg8av-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14163,7 +14129,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/7d85b879-7f8a-ce64-01b9-0b9077cf13cb/8llby0-wkqobvl-6ypg8av-back-large.jpg"
       },
@@ -14177,7 +14143,7 @@
       "id": "when-you-they-about-you-funny-excel-spre",
       "alt_id": "e49QBm",
       "title": "When You They About You Funny Excel Spreadsheet Meme Design",
-      "url": "https://viralstyle.com/c/e49QBm",
+      "url": "https://viralstyle.com/nicolasanna/when-you-they-about-you-funny-excel-spre",
       "image": "https://assets.viralstyle.com/campaigns/37d83870-86ce-54f4-5de7-c11c5678847e/x21q12-apomam8-onbbwk2-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14191,7 +14157,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/37d83870-86ce-54f4-5de7-c11c5678847e/x21q12-apomam8-onbbwk2-front-large.jpg"
       },
@@ -14233,7 +14199,7 @@
       "id": "you-dont-scare-me-i-was-raised-by-a-mot",
       "alt_id": "EOAq2D",
       "title": "You Don't Scare Me I Was Raised by a Mother with a Wooden Spoon Funny Vintage Mo",
-      "url": "https://viralstyle.com/c/EOAq2D",
+      "url": "https://viralstyle.com/nicolasanna/you-dont-scare-me-i-was-raised-by-a-mot",
       "image": "https://assets.viralstyle.com/campaigns/3ea8a368-e010-3374-6d31-4cf77cc10572/6vrylv-raye9r9-kzkxyzj-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14247,7 +14213,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3ea8a368-e010-3374-6d31-4cf77cc10572/6vrylv-raye9r9-kzkxyzj-front-large.jpg"
       },
@@ -14317,7 +14283,7 @@
       "id": "thats-a-horrible-idea-what-time-funny-s",
       "alt_id": "VKEBr5",
       "title": "That's a Horrible Idea What Time Funny Sarcastic Quote Vintage Distressed Design",
-      "url": "https://viralstyle.com/c/VKEBr5",
+      "url": "https://viralstyle.com/nicolasanna/thats-a-horrible-idea-what-time-funny-s",
       "image": "https://assets.viralstyle.com/campaigns/1e22e33c-a056-3764-851c-1dc95fb82080/8llrjx-rex4o8g-eo3gyoq-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14331,7 +14297,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/1e22e33c-a056-3764-851c-1dc95fb82080/8llrjx-rex4o8g-eo3gyoq-front-large.jpg"
       },
@@ -14373,7 +14339,7 @@
       "id": "retro-vintage-humor-someone-cares-funny",
       "alt_id": "qJybVy",
       "title": "Retro Vintage Humor Someone Cares Funny Sarcastic Friendship Graphic",
-      "url": "https://viralstyle.com/c/qJybVy",
+      "url": "https://viralstyle.com/nicolasanna/retro-vintage-humor-someone-cares-funny",
       "image": "https://assets.viralstyle.com/campaigns/56b393cd-1102-aac4-71da-0ae7d00412c1/bmbwbr-onboz20-lknoxkz-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14387,7 +14353,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/56b393cd-1102-aac4-71da-0ae7d00412c1/bmbwbr-onboz20-lknoxkz-front-large.jpg"
       },
@@ -14631,13 +14597,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/bMqkLm",
+      "url": "https://viralstyle.com/nicolasanna/funny-sarcastic-hes-an-idiot-typography",
       "image": "https://assets.viralstyle.com/campaigns/ef4a2cfa-c627-9724-197b-4f3fd621f167/xrbzxb-k2m3pwz-paz9p0l-back-large.jpg",
       "price": 21.99,
       "currency": "USD",
       "description": "Make a bold statement with this funny sarcastic design featuring distressed lettering and bright yellow accents. Perfect for fans of witty humor, political satire, and cheeky graphic tees. A conversation starter for casual wear or a fun gift for friends who appreciate sharp jokes.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -14681,7 +14647,7 @@
       "id": "surely-not-everybody-will-wang-chung-ton",
       "alt_id": "lw8Rxr",
       "title": "Surely Not Everybody Will Wang Chung Tonight Funny Retro Typography",
-      "url": "https://viralstyle.com/c/lw8Rxr",
+      "url": "https://viralstyle.com/nicolasanna/surely-not-everybody-will-wang-chung-ton",
       "image": "https://assets.viralstyle.com/campaigns/55bb9068-26c2-f824-a12c-dcc7a29c8c9a/54pqrj-lkywrr3-4anmma9-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14695,7 +14661,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/55bb9068-26c2-f824-a12c-dcc7a29c8c9a/54pqrj-lkywrr3-4anmma9-front-large.jpg"
       },
@@ -14709,7 +14675,7 @@
       "id": "stanky-leg-bear-down-2026-retro-football",
       "alt_id": "RqLxme",
       "title": "Stanky Leg Bear Down 2026 Retro Football Dance Graphic",
-      "url": "https://viralstyle.com/c/RqLxme",
+      "url": "https://viralstyle.com/nicolasanna/stanky-leg-bear-down-2026-retro-football",
       "image": "https://assets.viralstyle.com/campaigns/d36b8405-4f8b-cab4-a55e-9c797a46828d/qepvz6-okb6v6k-ball7e5-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14723,7 +14689,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/d36b8405-4f8b-cab4-a55e-9c797a46828d/qepvz6-okb6v6k-ball7e5-front-large.jpg"
       },
@@ -14765,7 +14731,7 @@
       "id": "sweet-potato-vintage-retro-typography-de",
       "alt_id": "VKEPvn",
       "title": "Sweet Potato Vintage Retro Typography Design",
-      "url": "https://viralstyle.com/c/VKEPvn",
+      "url": "https://viralstyle.com/nicolasanna/sweet-potato-vintage-retro-typography-de",
       "image": "https://assets.viralstyle.com/campaigns/74162fd6-0554-6054-b944-a6846b186478/eobxyo-lkn8e2z-zqam7zk-front-large.jpg",
       "price": 21.99,
       "currency": "USD",
@@ -14779,7 +14745,7 @@
         "T-Shirts"
       ],
       "status": "ONLINE",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/74162fd6-0554-6054-b944-a6846b186478/eobxyo-lkn8e2z-zqam7zk-front-large.jpg"
       },
@@ -14799,13 +14765,13 @@
       ],
       "product_name": "Unisex Cotton Tee",
       "status": "ONLINE",
-      "url": "https://viralstyle.com/c/AGZK6J",
+      "url": "https://viralstyle.com/nicolasanna/gods-drunkest-driver-funny-vintage-quot",
       "image": "https://assets.viralstyle.com/campaigns/0c564297-120d-3c94-15f2-53fc7cfecc25/7evq7e-xxkplqv-8gzbboz-front-large.jpg",
       "price": 22.0,
       "currency": "USD",
       "description": "A bold, vintage-inspired quote design with classic serif lettering and a memorable message. Perfect for fans of dark humor, sarcastic quotes, and statement graphic tees.",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
       "images": {
@@ -14937,7 +14903,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited quantity",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "status": "ONLINE",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
@@ -14950,7 +14916,7 @@
         "T-Shirts"
       ],
       "product_name": "Unisex Hoodie",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/6a6928cd-e257-8334-e9e7-21c450c07fef/LZR4Pa-APBEMKQ-onyykWR-front-large.jpg",
         "Sweatshirts": "https://assets.viralstyle.com/campaigns/6a6928cd-e257-8334-e9e7-21c450c07fef/LZR4Pa-kZvzX26-Qk55r4k-front-large.jpg",
@@ -14978,9 +14944,9 @@
       "currency": "USD",
       "description": "BUY",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/ef0340a2-7cb0-34f4-1536-07d37d98f2be/7EKK7Q-6Y1GOMq-K2n6nDb-front-large.jpg"
       },
@@ -15007,9 +14973,9 @@
       "currency": "USD",
       "description": "limited edition",
       "source": "viralstyle-known",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "first_seen": "2026-12-15",
-      "last_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
       "images": {
         "T-Shirts": "https://assets.viralstyle.com/campaigns/3b7aff6c-320c-7724-d9c2-9b1b7089b83c/VKeyJW-8GEWnRe-7Lx3n6E-front-large.jpg",
         "Hoodies": "https://assets.viralstyle.com/campaigns/3b7aff6c-320c-7724-d9c2-9b1b7089b83c/VKeyJW-paqp7kA-a18qeJD-front-large.jpg",
@@ -15028,7 +14994,7 @@
       "price": 32.99,
       "currency": "USD",
       "description": "Limited quantity",
-      "source": "viralstyle-collection",
+      "source": "viralstyle-known",
       "status": "ONLINE",
       "first_seen": "2026-12-15",
       "last_seen": "2026-12-19",
@@ -15041,7 +15007,7 @@
         "Long Sleeve"
       ],
       "product_name": "Unisex Hoodie",
-      "last_verified": "2026-12-18",
+      "last_verified": "2026-12-19",
       "images": {
         "Hoodies": "https://assets.viralstyle.com/campaigns/9eb47967-36f8-5a04-211a-d22a006b46f5/nJr722-9M5kb7Y-wkRRea1-front-large.jpg",
         "T-Shirts": "https://assets.viralstyle.com/campaigns/9eb47967-36f8-5a04-211a-d22a006b46f5/nJr722-y0qzwGw-BaZZ5oE-front-large.jpg",
