@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-20T06:37:59.320175+00:00",
+  "last_run": "2026-12-20T06:43:57.605740+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -552,6 +552,8 @@
     "https://viralstyle.com/nicolasanna/fanfics-are-not-written-by-ai",
     "https://viralstyle.com/nicolasanna/fck-ice-bold-political-statement-retro-g",
     "https://viralstyle.com/nicolasanna/feel-the-bern-graphic",
+    "https://viralstyle.com/nicolasanna/feminine-rage-streetwear-tee-retro-prot",
+    "https://viralstyle.com/nicolasanna/find-someone-who-holds-you-like-this-sur",
     "https://viralstyle.com/nicolasanna/fish-or-buzz-i-always-catch-something-f",
     "https://viralstyle.com/nicolasanna/fluorine-uranium-carbofhdn-potassium-titani",
     "https://viralstyle.com/nicolasanna/fuckmy-biscuit",
@@ -649,6 +651,7 @@
     "https://viralstyle.com/nicolasanna/not-right-now-kitten-the-walls-are-clos",
     "https://viralstyle.com/nicolasanna/not-that-white-typography-design",
     "https://viralstyle.com/nicolasanna/nothing-is-normal-youre-doing-great-fl",
+    "https://viralstyle.com/nicolasanna/number-25-football-mascot-duo-streetwea",
     "https://viralstyle.com/nicolasanna/obama-2028-political-humor-shirt-rules",
     "https://viralstyle.com/nicolasanna/oh-brianna-t-shirt-2026",
     "https://viralstyle.com/nicolasanna/one-day-ill-act-my-age-funny-motorcycle",
@@ -742,28 +745,28 @@
   ],
   "fetched_pages_last_run": 2,
   "known_cursor": 0,
-  "known_candidates": 973,
-  "known_checked_last_run": 53,
-  "known_verified_last_run": 53,
+  "known_candidates": 976,
+  "known_checked_last_run": 51,
+  "known_verified_last_run": 51,
   "known_rejected_last_run": 0,
-  "pinterest_pins_last_run": 893,
-  "pinterest_candidates_last_run": 655,
-  "marketplace_cursor": 4080,
+  "pinterest_pins_last_run": 895,
+  "pinterest_candidates_last_run": 658,
+  "marketplace_cursor": 4128,
   "marketplace_pages_last_run": [
     0,
     48,
     96,
-    4032
+    4080
   ],
   "removed_ended_last_run": 0,
-  "clean_removed_last_run": 108,
+  "clean_removed_last_run": 111,
   "candidate_cache": {
     "slug:we-didnt-even-kiss": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:are-you-okay-absolutely-not-bdhut-im-funn": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:women-dont-owe-you-shit": {
@@ -771,11 +774,11 @@
       "status": "ok"
     },
     "slug:we-the-people-means-everyone": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff": {
@@ -783,19 +786,19 @@
       "status": "ok"
     },
     "slug:the-shirt-of-today": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:three-snails-and-a-moon": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:train-station": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:roses-are-red-kamalas-not-black": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:reated-chivalry": {
@@ -807,19 +810,19 @@
       "status": "ok"
     },
     "slug:talarico-for-texas": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:sorry-cant-baseball-bye": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:strokin": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:roll-for-0-p-emotional-damage": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:r2d2": {
@@ -827,35 +830,35 @@
       "status": "ok"
     },
     "slug:pink-floyd-wish-you-here-t-shirt": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:muffin": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:nice-shirtfj": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:make-america-minneapolis": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:my-tolerance-for-people-lasts-this-long": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:pbs-is-punk": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:no-balance": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:limited-edition3": {
@@ -871,15 +874,15 @@
       "status": "ok"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:if-yall-had-just-listened-to-black-wome": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:im-that-crazy-hispanic-fan": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:i-want-to-cry-but-have-sht-to-do": {
@@ -887,15 +890,15 @@
       "status": "ok"
     },
     "slug:i-have-3-dollars": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:i-support-womens-rights-wrongs": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:i-like-coffee": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:i-forget-what-eight-was-for": {
@@ -903,19 +906,19 @@
       "status": "ok"
     },
     "slug:i-have-otsd": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:i-dont-care-how-many-girls-make-him-lau": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:he-wasnt-shot-he-didnt-win-hes-on-t": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:grantifa": {
@@ -923,31 +926,31 @@
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obayhma-united-states": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:gen-x-lots-of-memories-no-evidence": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:gulf-of-mexico-kennedy-center-lake-onta": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:eeat-the-rich": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:fuckmy-biscuit": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
@@ -955,35 +958,35 @@
       "status": "ok"
     },
     "slug:dr-jermaine-johnson-governor": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:excuse-my-bay-area-attitude": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:dont-come-in-right-now-im-trying-to-f": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:connor-storrie-on-top-of-me-t-shirt-hea": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:black-engineer": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:cat-carrying-shirt": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:ancestral-intelligence": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:connor-storrie-mumford-sons": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:crockett-texas-tough": {
@@ -991,15 +994,15 @@
       "status": "ok"
     },
     "slug:blood-stains-are-red": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:alan": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1797748673.0861483,
+      "ts": 1797749030.9989312,
       "status": "ok"
     },
     "slug:terrible-things-are-happening-outside": {
@@ -5297,6 +5300,18 @@
     "slug:im-not-40-im-twenty-twenty-funny-bir": {
       "ts": 1797748673.0861483,
       "status": "ok"
+    },
+    "slug:find-someone-who-holds-you-like-this-sur": {
+      "ts": 1797749030.9989312,
+      "status": "ok"
+    },
+    "slug:feminine-rage-streetwear-tee-retro-prot": {
+      "ts": 1797749030.9989312,
+      "status": "ok"
+    },
+    "slug:number-25-football-mascot-duo-streetwea": {
+      "ts": 1797749030.9989312,
+      "status": "ok"
     }
   },
   "rules_version": 5,
@@ -5817,7 +5832,9 @@
     "https://viralstyle.com/nicolasanna/fanfics-are-not-written-by-ai",
     "https://viralstyle.com/nicolasanna/fck-ice-bold-political-statement-retro-g",
     "https://viralstyle.com/nicolasanna/feel-the-bern-graphic",
+    "https://viralstyle.com/nicolasanna/feminine-rage-streetwear-tee-retro-prot",
     "https://viralstyle.com/nicolasanna/festive-as-fck-funny-christmas-cat",
+    "https://viralstyle.com/nicolasanna/find-someone-who-holds-you-like-this-sur",
     "https://viralstyle.com/nicolasanna/fish-or-buzz-i-always-catch-something-f",
     "https://viralstyle.com/nicolasanna/funny-confused-woman-sassy-reaction-sti",
     "https://viralstyle.com/nicolasanna/funny-dinosaur-taco-lover-im-just-her",
@@ -5887,6 +5904,7 @@
     "https://viralstyle.com/nicolasanna/not-right-now-kitten-the-walls-are-clos",
     "https://viralstyle.com/nicolasanna/not-that-white-typography-design",
     "https://viralstyle.com/nicolasanna/nothing-is-normal-youre-doing-great-fl",
+    "https://viralstyle.com/nicolasanna/number-25-football-mascot-duo-streetwea",
     "https://viralstyle.com/nicolasanna/obama-2028-political-humor-shirt-rules",
     "https://viralstyle.com/nicolasanna/oh-brianna-t-shirt-2026",
     "https://viralstyle.com/nicolasanna/one-day-ill-act-my-age-funny-motorcycle",
@@ -6308,7 +6326,9 @@
     "fanfics-are-not-written-by-ai",
     "fck-ice-bold-political-statement-retro-g",
     "feel-the-bern-graphic",
+    "feminine-rage-streetwear-tee-retro-prot",
     "festive-as-fck-funny-christmas-cat",
+    "find-someone-who-holds-you-like-this-sur",
     "fish-or-buzz-i-always-catch-something-f",
     "funny-confused-woman-sassy-reaction-sti",
     "funny-dinosaur-taco-lover-im-just-her",
@@ -6440,6 +6460,7 @@
     "not-right-now-kitten-the-walls-are-clos",
     "not-that-white-typography-design",
     "nothing-is-normal-youre-doing-great-fl",
+    "number-25-football-mascot-duo-streetwea",
     "oLLwPB",
     "oLvKE2",
     "oLvKQX",
