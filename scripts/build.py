@@ -20,7 +20,7 @@ CSS = r"""
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:-4%;z-index:-2;pointer-events:none;background:url("/assets/background.jpg") center 38%/cover no-repeat;animation:bg-zoom 36s ease-in-out infinite alternate;will-change:transform}
+body::before{content:"";position:fixed;inset:-4%;z-index:-2;pointer-events:none;background:url("/assets/background.jpg") center/cover no-repeat;animation:bg-zoom 36s ease-in-out infinite alternate;will-change:transform}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,9,14,.66),rgba(7,9,14,.82) 46%,rgba(7,9,14,.92)),radial-gradient(900px 520px at 8% -6%,rgba(255,201,51,.14),transparent 60%),radial-gradient(900px 560px at 96% 2%,rgba(255,122,89,.16),transparent 60%)}
 @keyframes bg-zoom{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.07) translate3d(0,-1.2%,0)}}
 body.locked{overflow:hidden}
@@ -160,16 +160,14 @@ footer .foot-links{display:grid;gap:4px;justify-items:start}
 footer .foot-links a{padding:5px 0;line-height:1.4}
 footer .foot-links a:hover{color:var(--accent)}
 .foot-bottom{border-top:1px solid var(--line);padding:18px 0 24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.9rem}
-.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,rgba(7,9,14,.42),rgba(7,9,14,.78)),url("/assets/background.jpg") center 38%/cover no-repeat;display:grid;place-items:center;padding:18px;overflow:auto}
+.splash{position:fixed;inset:0;z-index:100;background:linear-gradient(180deg,rgba(7,9,14,.42),rgba(7,9,14,.78)),url("/assets/background.jpg") center/cover no-repeat;display:grid;place-items:center;padding:18px;overflow:auto}
 .splash[hidden]{display:none}
-.splash-card{width:min(920px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:rgba(13,17,28,.88);backdrop-filter:blur(10px);border:1px solid #3d4c70;border-radius:28px;padding:36px;text-align:center;box-shadow:0 34px 100px rgba(0,0,0,.65);margin:auto}
+.splash-card{width:min(860px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:rgba(13,17,28,.88);backdrop-filter:blur(10px);border:1px solid #3d4c70;border-radius:28px;padding:28px 36px;text-align:center;box-shadow:0 34px 100px rgba(0,0,0,.65);margin:auto}
 .splash-card h2{font-size:clamp(2.2rem,6.4vw,4rem);line-height:1;margin:14px 0 14px;letter-spacing:-.04em}
 .splash-card .logo{font-size:1.2rem}
 .splash-sub{color:var(--muted);font-size:1.06rem;max-width:600px;margin:0 auto}
-.splash-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
-.splash-imgs img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;background:#f4f4f5;border:1px solid var(--line);box-shadow:0 20px 44px rgba(0,0,0,.5)}
-.splash-imgs img:nth-child(1){transform:rotate(-2deg)}
-.splash-imgs img:nth-child(3){transform:rotate(2deg)}
+.splash-imgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px auto;max-width:min(600px,100%)}
+.splash-imgs img{width:100%;height:100%;aspect-ratio:1;object-fit:contain;object-position:center;border-radius:18px;background:#f4f4f5;border:1px solid var(--line);box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .splash-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .splash .enter{font-size:1.12rem;padding:16px 38px}
 .splash .pin-btn{padding:16px 26px;font-size:1.02rem}
@@ -251,7 +249,7 @@ footer .logo{font-size:1.24rem}
 .rule{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.rule h3{margin:0 0 8px}.rule p{margin:0}
 .spec{display:inline-flex;border:1px solid rgba(255,201,51,.7);background:rgba(255,201,51,.12);color:var(--accent);border-radius:999px;padding:8px 14px;font-weight:900;margin:6px 6px 0 0}
 .nav{gap:14px}.nav nav{gap:8px}.nav nav a{padding:10px 15px;min-height:44px}
-.splash-banner{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:18px;border:1px solid var(--line);margin:24px 0;box-shadow:0 20px 44px rgba(0,0,0,.5)}
+.splash-banner{width:100%;max-width:min(600px,100%);height:auto;aspect-ratio:1200/630;object-fit:contain;object-position:center;background:#0d111c;border-radius:18px;border:1px solid var(--line);margin:24px 0;box-shadow:0 20px 44px rgba(0,0,0,.5)}
 .splash-actions .btn,.splash-actions .pin-btn{min-width:min(220px,100%);min-height:54px}
 .contact-card{display:flex;flex-direction:column}.contact-card .btn{margin-top:auto;width:100%;min-height:50px}
 .chips{justify-content:flex-start}.chip{min-height:42px;padding:9px 16px}
@@ -438,7 +436,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <meta name="twitter:image:alt" content="{esc(BRAND + ' store banner with graphic t-shirts' if is_banner else title)}">
 <meta name="theme-color" content="#0f1115"><meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
 <body>{splash_html(path, splash_images)}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/contact/"{current("/contact/")}>Contact</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
@@ -566,6 +564,8 @@ def main():
         for f in (ROOT / "assets").iterdir():
             if f.is_file():
                 shutil.copy2(f, DIST / "assets" / f.name)
+    if (ROOT / "assets/favicon.ico").exists():
+        shutil.copy2(ROOT / "assets/favicon.ico", DIST / "favicon.ico")
     urls = []
     cats = {}
     for p in products:
@@ -614,10 +614,10 @@ def main():
                       + f'<span>{esc(t)}</span></a>')
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "name": BRAND, "url": BASE + "/",
+        {"@type": "Organization", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub", "T-Shirts Hub"], "url": BASE + "/",
          "logo": BASE + "/assets/icon-512.png",
          "sameAs": [PIN_URL, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
-        {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
+        {"@type": "WebSite", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub"], "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "Where can I buy these t-shirts?",
@@ -642,7 +642,7 @@ def main():
 <h3>Where can I buy these t-shirts?</h3><p class="muted prose">Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle.</p>
 <h3>Are the designs available as hoodies?</h3><p class="muted prose">Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter above to see only hoodies or only t-shirts.</p>
 <h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section></div>"""
-    urls.append(write_page("/", layout(f"Funny & Viral Graphic T-Shirts, Hoodies & Gifts | {BRAND}",
+    urls.append(write_page("/", layout(f"{BRAND} | Funny & Viral Graphic T-Shirts, Hoodies & Gifts",
                                        f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs hourly, secure checkout on ViralStyle.",
                                        "/", home, home_schema, "", splash_images=splash_imgs)))
     urls += listing_pages("/shop/", "Graphic T-Shirts, Hoodies & Unique Gifts",
@@ -735,7 +735,7 @@ def main():
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     about_schema = {"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "url": BASE + "/about/",
-                    "mainEntity": {"@type": "Organization", "name": BRAND, "url": BASE + "/",
+                    "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub", "T-Shirts Hub"], "url": BASE + "/",
                                    "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_URL]}}
     urls.append(write_page("/about/", layout(f"About {BRAND} – Graphic Tee Store", f"About {BRAND}, the funny and viral graphic t-shirt store, and how buying tees and hoodies through ViralStyle works.", "/about/", about, about_schema)))
 
