@@ -370,3 +370,23 @@ sync exactly every 24 hours.
   session do not reshow; new session shows again). Top nav: Shop /
   Categories / Contact / About — Home button removed, About last
   (footer About last too). Logo still links home.
+
+## Sync ordering fix + SEO — 2026-12-20
+- Mohamed reported pinned shirts never appeared. Audit: scheduled syncs
+  were succeeding hourly (catalog 510, down from 516 on 15 Dec as ended/
+  duplicate/excluded churned out); newest board pins (Eeat the Rich,
+  Imagine Fumbling, Siempre Antifascista, Raiders Boston, KNGDM, Retro
+  8Bit, I Will Succeed, Got Any Grapes) WERE in the catalog but buried:
+  pin URL (/c/<id>) vs catalog URL (/nicolasanna/<slug>) mismatch made
+  old pins look "newly pinned" every run and jump to the front.
+- Fix: sort_at re-derived from pin_position on every merge (board order =
+  newest first); new-pin detection by campaign identity, diagnostic only.
+  Regression test added (52 tests pass). Verified run 50590865388 success;
+  homepage first cards now = newest pins in board order.
+- Pinterest feed returns 890 pins / 653 unique destinations (board count
+  higher; feed is the public subset). Chicago Bears still excluded.
+- SEO: homepage FAQ section + FAQPage schema, IndexNow key file +
+  post-deploy URL submission to Bing each sync. Sitemap 565 URLs live.
+  Google impressions began 15 Dec (Search Console email); sitemap fetch
+  status still unverified (browser account without property access),
+  recheck was due 19 Dec and did not run (tokens stopped 18-20 Dec).
