@@ -333,3 +333,27 @@ class ContentFilterTest(unittest.TestCase):
                       "Fight AIDS Not People", "Crazy Bestie Quote"]:
             self.assertFalse(content_blocked({"title": title, "description": "",
                                               "url": "https://viralstyle.com/nicolasanna/x"}), title)
+
+
+class PinOrderingTest(unittest.TestCase):
+    def test_board_order_wins_over_stale_sort_at(self):
+        # Old shirt with a fresh sort_at (false "new pin" jump) but deep
+        # board position must fall behind the genuine newest pin.
+        existing = [
+            {"title": "Old Political", "url": "https://viralstyle.com/c/AAAAAA",
+             "alt_id": "AAAAAA", "image": "https://i.pinimg.com/a.jpg",
+             "price": 21.99, "sort_at": "2026-12-20T01:26:37+00:00"},
+            {"title": "Newest Pin", "url": "https://viralstyle.com/nicolasanna/newest-pin",
+             "alt_id": "BBBBBB", "image": "https://i.pinimg.com/b.jpg",
+             "price": 21.99, "sort_at": "2026-12-15T17:46:17+00:00"}]
+        pins = [
+            {"title": "Newest Pin", "url": "https://viralstyle.com/c/BBBBBB",
+             "alt_id": "BBBBBB", "image": "https://i.pinimg.com/b.jpg",
+             "source": "pinterest-board", "pin_position": 0},
+            {"title": "Old Political", "url": "https://viralstyle.com/c/AAAAAA",
+             "alt_id": "AAAAAA", "image": "https://i.pinimg.com/a.jpg",
+             "source": "pinterest-board", "pin_position": 400}]
+        products, _, _ = sync.merge_products(existing, pins, {},
+                                            "2026-12-20", "2026-12-20T06:00:00+00:00")
+        self.assertEqual([p["title"] for p in products],
+                         ["Newest Pin", "Old Political"])

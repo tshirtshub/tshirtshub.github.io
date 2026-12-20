@@ -53,3 +53,15 @@ jobs:
       - name: Deploy to GitHub Pages ($0)
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Submit URLs to IndexNow (Bing)
+        continue-on-error: true
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          urls=[l.strip() for l in open('dist/sitemap.txt') if l.strip()][:10000]
+          body=json.dumps({"host":"tshirtshub.github.io","key":"90a8d160a4355e0f38d43ca75787f947",
+            "keyLocation":"https://tshirtshub.github.io/90a8d160a4355e0f38d43ca75787f947.txt","urlList":urls}).encode()
+          req=urllib.request.Request("https://api.indexnow.org/indexnow",data=body,
+            headers={"Content-Type":"application/json"})
+          print(urllib.request.urlopen(req,timeout=30).status, len(urls))
+          PY

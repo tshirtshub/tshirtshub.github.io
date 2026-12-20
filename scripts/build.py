@@ -618,7 +618,14 @@ def main():
          "logo": BASE + "/assets/icon-512.png",
          "sameAs": [PIN_URL, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "name": BRAND, "url": BASE + "/",
-         "publisher": {"@type": "Organization", "name": BRAND}}]}
+         "publisher": {"@type": "Organization", "name": BRAND}},
+        {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "Where can I buy these t-shirts?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle."}},
+            {"@type": "Question", "name": "Are the designs available as hoodies?",
+             "acceptedAnswer": {"@type": "Answer", "text": "Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter to see only hoodies or only t-shirts."}},
+            {"@type": "Question", "name": "How often are new designs added?",
+             "acceptedAnswer": {"@type": "Answer", "text": "The catalog syncs hourly with new designs, and the newest designs are shown first."}}]}]}
     home = f"""<div class="wrap">
 <section id="all-designs" style="padding-top:28px"><span class="kicker">Updated hourly</span>
 <h1 style="margin:8px 0 6px">Funny &amp; Viral Graphic T-Shirts</h1>
@@ -629,7 +636,12 @@ def main():
 </section>
 <section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
 <p class="muted prose">Looking for a funny gift tee, a bold quote shirt, a retro graphic or a streetwear design? Start with a product type, then narrow by theme. New designs are added hourly and every design checks out securely on ViralStyle, where you choose size and colour.</p>
-<div class="chips">{type_chips}</div><div class="chips">{chips}</div></section></div>"""
+<div class="chips">{type_chips}</div><div class="chips">{chips}</div></section>
+<section style="padding-top:8px"><h2>Funny t-shirts, quote tees &amp; unique gifts</h2>
+<p class="muted prose">T-shirts Hub collects funny graphic t-shirts, viral quote tees, retro designs, streetwear graphics, hoodies, sweatshirts and mugs in one place. Every design is printed to order by ViralStyle: pick a shirt, hoodie or mug, choose your size and colour, and check out securely there. New t-shirt designs are added hourly, so the newest pins always appear first above.</p>
+<h3>Where can I buy these t-shirts?</h3><p class="muted prose">Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle.</p>
+<h3>Are the designs available as hoodies?</h3><p class="muted prose">Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter above to see only hoodies or only t-shirts.</p>
+<h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section></div>"""
     urls.append(write_page("/", layout(f"Funny & Viral Graphic T-Shirts, Hoodies & Gifts | {BRAND}",
                                        f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs hourly, secure checkout on ViralStyle.",
                                        "/", home, home_schema, "", splash_images=splash_imgs)))
@@ -765,6 +777,9 @@ def main():
     lastmod = {p["path"]: ((p.get("last_seen") or catalog_fresh)[:10]) for p in products}
     for name, content in sitemap_files(urls, lastmod, catalog_fresh).items():
         (DIST / name).write_text(content, encoding="utf-8")
+    # IndexNow (Bing/Yandex): key file + workflow submits the sitemap URL
+    # list after deploy so new product pages are discovered fast.
+    (DIST / "90a8d160a4355e0f38d43ca75787f947.txt").write_text("90a8d160a4355e0f38d43ca75787f947\n", encoding="utf-8")
     (DIST / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n"
         f"Sitemap: {BASE}/sitemap.txt\nSitemap: {BASE}/feed.xml\n", encoding="utf-8")

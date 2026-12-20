@@ -312,6 +312,14 @@ def merge_products(existing, found, exclusions, today, now_iso=None):
                 old["images"]={old.get("product_type") or "Other Products":old["image"]}
             if prod.get("pin_position") is not None:
                 old["pin_position"] = prod["pin_position"]
+                # Board order IS newest-first: re-derive sort_at from the
+                # current pin position every sync. Previously only new
+                # products got this, so a pin whose catalog URL differs
+                # (slug vs /c/ id) looked "newly pinned" every run and old
+                # shirts kept jumping to the front, burying real new pins.
+                if now_iso:
+                    old["sort_at"] = (datetime.fromisoformat(now_iso)
+                                      - timedelta(seconds=prod["pin_position"])).isoformat()
             old["last_seen"] = today
             updated += int(changed)
         else:
@@ -538,14 +546,17 @@ def main():
             # A product newly pinned since last sync jumps to the front,
             # even if it was already in the catalog. First run only seeds.
             pin_urls = [p["url"] for p in pin_products]
-            prev_pin_urls = state.get("seen_pin_urls")
-            if prev_pin_urls is not None:
-                new_pin_urls = set(pin_urls) - set(prev_pin_urls)
-                for prod in products:
-                    if prod.get("url") in new_pin_urls:
-                        prod["sort_at"] = now_iso
-                if new_pin_urls:
-                    print(f"newly pinned since last sync: {len(new_pin_urls)}")
+            # Identity, not raw URL: the same campaign appears as both
+            # /c/<id> and /nicolasanna/<slug>, so URL diffing falsely
+            # flagged old pins as new every run. Ordering now comes from
+            # pin_position in merge_products; this is diagnostic only.
+            pin_ids = {p.get("alt_id") or campaign_id(p["url"]) for p in pin_products}
+            prev_pin_ids = state.get("seen_pin_ids")
+            if prev_pin_ids is not None:
+                new_pin_ids = pin_ids - set(prev_pin_ids)
+                if new_pin_ids:
+                    print(f"newly pinned since last sync: {len(new_pin_ids)}")
+            state["seen_pin_ids"] = sorted(pin_ids)
             state["seen_pin_urls"] = sorted(set(pin_urls))
             seen_cycle |= seen
             for k in totals: totals[k] += stats[k]
