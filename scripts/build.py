@@ -413,7 +413,8 @@ def rich_desc(p):
     types = ", ".join(product_types(p)).lower()
     theme = (p.get("categories") or ["graphic designs"])[0].lower()
     price = f" From {price_text(p)}." if p.get("price") else ""
-    return (f"The {display_title(p)} design from {BRAND} — a {theme} graphic "
+    article = "an" if theme[:1] in "aeiou" else "a"
+    return (f"The {display_title(p)} design from {BRAND} — {article} {theme} graphic "
             f"available as {types}.{price} Choose your size and color on "
             "ViralStyle, where secure checkout, printing and shipping are handled for you.")
 
