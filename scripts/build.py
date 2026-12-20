@@ -95,7 +95,7 @@ section{padding:40px 0}
 @keyframes dd-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .dd-option{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-weight:700;text-align:left;cursor:pointer;touch-action:manipulation}
 .dd-option:hover,.dd-option:focus-visible{background:var(--panel);color:var(--text);outline:none}
-.dd-option[aria-selected="true"]{background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900}
+.dd-option[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900}
 .filter-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 2px}
 .toolbar .reset{min-height:52px;padding:12px 22px;border-radius:999px;touch-action:manipulation}
 .load-more{display:flex;justify-content:center;padding:20px 0 8px}
@@ -225,7 +225,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 .card h3 a:hover{color:var(--accent)}
 .card:focus-within{border-color:#46536f;box-shadow:0 18px 40px rgba(0,0,0,.4)}
 .grid>.note{grid-column:1/-1;text-align:center;padding:34px 20px;font-size:1.02rem}
-.dd-option[aria-selected="true"]::after{content:"✓";font-weight:900;margin-left:12px}
+.dd-option[aria-pressed="true"]::after{content:"✓";font-weight:900;margin-left:12px}
 .dd-menu{scrollbar-width:thin;scrollbar-color:#3a4767 transparent}
 .dd-menu::-webkit-scrollbar{width:8px}
 .dd-menu::-webkit-scrollbar-thumb{background:#3a4767;border-radius:99px}
@@ -267,13 +267,14 @@ const splash=document.querySelector('#splash');
 if(splash){
 const enter=splash.querySelector('#enter-shop');
 const seen=()=>{try{return sessionStorage.getItem('th-splash-seen')==='1';}catch(e){return false;}};
-const showSplash=()=>{splash.hidden=false;document.body.classList.add('locked');};
+const showSplash=()=>{splash.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;delete i.dataset.src;});splash.hidden=false;document.body.classList.add('locked');};
 const hideSplash=()=>{splash.hidden=true;document.body.classList.remove('locked');};
 const close=()=>{try{sessionStorage.setItem('th-splash-seen','1');}catch(e){}
 hideSplash();
 const h=document.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}};
 if(seen()){hideSplash();}else{showSplash();if(enter)enter.focus({preventScroll:true});}
 if(enter)enter.addEventListener('click',close);
+splash.querySelectorAll('a[href]').forEach(a=>a.addEventListener('click',()=>{try{sessionStorage.setItem('th-splash-seen','1');}catch(e){}}));
 window.addEventListener('pageshow',e=>{if(e.persisted){if(seen())hideSplash();else showSplash();}});
 splash.addEventListener('keydown',e=>{
 if(e.key==='Escape'){close();return;}
@@ -291,37 +292,41 @@ if(!img||img.tagName!=='IMG'||img.dataset.fallback)return;img.dataset.fallback='
 img.src='/assets/og-image.jpg';},true);
 const state={category:'',type:''},
 grid=document.querySelector('#grid'),count=document.querySelector('#count'),pager=document.querySelector('#pagination'),loadMore=document.querySelector('#load-more'),resetBtn=document.querySelector('#reset-filters'),
-catalogEl=document.querySelector('#catalog-data');
+catalogSrc=(grid&&grid.dataset.catalogSrc)||'/assets/catalog.json';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let catalog=[];
-try{catalog=catalogEl?JSON.parse(catalogEl.textContent):[]}catch(e){catalog=[]}
+let catalog=[],catalogPromise=null;
+function ensureCatalog(){if(catalog.length)return Promise.resolve(catalog);
+if(!catalogPromise)catalogPromise=fetch(catalogSrc).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{catalog=d;return d;}).catch(()=>{catalogPromise=null;if(count)count.textContent='Filters unavailable right now — all designs are shown below.';return [];});
+return catalogPromise;}
 function card(p,index=0){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
 const wanted=state.type;const displayTypes=wanted&&types.includes(wanted)?[wanted,...types.filter(t=>t!==wanted)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
-const media=`<img loading="${index<8?'eager':'lazy'}" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title)}">`;
+const media=`<img loading="${index<8?'eager':'lazy'}" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title+' graphic '+(displayTypes[0]||'t-shirt').toLowerCase()+' design')}">`;
 const ended=p.status&&p.status!=='ONLINE';
 return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}">${media}</a><div class="body"><span class="cat">${esc(displayTypes.join(' · '))} · ${esc(p.categories[0]||'Graphic Designs')}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
-let filteredRows=[],shownCount=48;
+let filteredRows=[],shownCount=48,filtering=false;
 function renderFiltered(){window.__cardIndex=0;grid.classList.remove('filtering');void grid.offsetWidth;grid.classList.add('filtering');grid.innerHTML=filteredRows.slice(0,shownCount).map((p,i)=>card(p,i)).join('')||
 '<div class="note"><strong>No designs match.</strong><br>Use Clear to see every design again.</div>';
-if(pager)pager.hidden=true;
+if(pager)pager.hidden=filtering;
 if(loadMore)loadMore.hidden=filteredRows.length<=shownCount;
-if(count)count.textContent=filteredRows.length?'Matching designs':'No matching designs';}
-function apply(){if(!grid||!catalog.length)return;
+if(count)count.textContent=!filtering?originalCount:(filteredRows.length?'Matching designs':'No matching designs');}
+async function apply(){if(!grid)return;
 const catVal=state.category,typeVal=state.type;
-if(!catVal&&!typeVal){grid.innerHTML=originalGrid;
-if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=catalog.length<=48;filteredRows=[];shownCount=48;return;}
+if(!catVal&&!typeVal){filtering=false;grid.innerHTML=originalGrid;
+if(count)count.textContent=originalCount;if(pager)pager.hidden=false;if(loadMore)loadMore.hidden=false;filteredRows=[];shownCount=48;return;}
+await ensureCatalog();if(!catalog.length)return;
+filtering=true;
 filteredRows=catalog.filter(p=>(!catVal||p.categories[0]===catVal)&&(!typeVal||(p.product_types&&p.product_types.length?p.product_types:[p.product_type]).includes(typeVal)));
 shownCount=48;renderFiltered();}
 const loadMoreBtn=loadMore?loadMore.querySelector('button'):null;
-if(loadMore){if(catalog.length>48)loadMore.hidden=false;(loadMoreBtn||loadMore).addEventListener('click',()=>{if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
+if(loadMore){loadMore.hidden=false;(loadMoreBtn||loadMore).addEventListener('click',async()=>{await ensureCatalog();if(!catalog.length)return;if(!filteredRows.length)filteredRows=catalog;shownCount+=48;renderFiltered();});}
 const filterDropdowns=[...document.querySelectorAll('.dd[data-group]')];
 function closeDropdown(dd){dd.classList.remove('open');const m=dd.querySelector('.dd-menu'),b=dd.querySelector('.dd-btn');if(m)m.hidden=true;if(b)b.setAttribute('aria-expanded','false');}
-function openDropdown(dd){filterDropdowns.forEach(o=>{if(o!==dd)closeDropdown(o);});dd.classList.add('open');const m=dd.querySelector('.dd-menu'),b=dd.querySelector('.dd-btn');if(m)m.hidden=false;if(b)b.setAttribute('aria-expanded','true');}
-function setDropdown(dd,value,label){state[dd.dataset.group]=value;const v=dd.querySelector('.dd-value');if(v)v.textContent=label;dd.querySelectorAll('.dd-option').forEach(o=>o.setAttribute('aria-selected',o.dataset.value===value?'true':'false'));}
+function openDropdown(dd){ensureCatalog();filterDropdowns.forEach(o=>{if(o!==dd)closeDropdown(o);});dd.classList.add('open');const m=dd.querySelector('.dd-menu'),b=dd.querySelector('.dd-btn');if(m)m.hidden=false;if(b)b.setAttribute('aria-expanded','true');}
+function setDropdown(dd,value,label){state[dd.dataset.group]=value;const v=dd.querySelector('.dd-value');if(v)v.textContent=label;dd.querySelectorAll('.dd-option').forEach(o=>o.setAttribute('aria-pressed',o.dataset.value===value?'true':'false'));}
 filterDropdowns.forEach(dd=>{const btn=dd.querySelector('.dd-btn'),menu=dd.querySelector('.dd-menu'),options=[...dd.querySelectorAll('.dd-option')];
 btn.addEventListener('click',()=>{dd.classList.contains('open')?closeDropdown(dd):openDropdown(dd);});
-btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openDropdown(dd);const sel=options.find(o=>o.getAttribute('aria-selected')==='true')||options[0];if(sel)sel.focus();}});
+btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openDropdown(dd);const sel=options.find(o=>o.getAttribute('aria-pressed')==='true')||options[0];if(sel)sel.focus();}});
 options.forEach((opt,i)=>{opt.addEventListener('click',()=>{setDropdown(dd,opt.dataset.value,opt.textContent.trim());closeDropdown(dd);btn.focus();apply();});
 opt.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();(options[i+1]||options[0]).focus();}
 else if(e.key==='ArrowUp'){e.preventDefault();(options[i-1]||options[options.length-1]).focus();}
@@ -396,10 +401,10 @@ def splash_html(path, images=None):
     enter_label = "Enter Shop \u2192" if path == "/" else "Enter \u2192"
     if images:
         media = '<div class="splash-imgs">' + ''.join(
-            f'<img loading="eager" decoding="async" width="600" height="600" src="{esc(x["image"])}" alt="{esc(x["title"])}">'
+            f'<img loading="lazy" decoding="async" width="600" height="600" data-src="{esc(x["image"])}" alt="{esc(x["title"])}">'
             for x in images) + '</div>'
     else:
-        media = f'<img class="splash-banner" loading="eager" decoding="async" width="1200" height="630" src="/assets/og-image.jpg" alt="{esc(BRAND)} graphic t-shirt designs">'
+        media = f'<img class="splash-banner" loading="lazy" decoding="async" width="1200" height="630" data-src="/assets/og-image.jpg" alt="{esc(BRAND)} graphic t-shirt designs">'
     return f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
 <div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
 <h2 id="splash-title">Welcome to <span class="grad">T-shirts Hub.</span></h2>
@@ -410,7 +415,7 @@ def splash_html(path, images=None):
 </div></div>"""
 
 def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large",
-           og_type="website", canonical=True, extra_head="", splash_images=None):
+           og_type="website", canonical=True, extra_head="", splash_images=None, splash=True):
     canon = BASE + path
     og_image = og_image or (BASE + "/assets/og-image.jpg")
     is_banner = og_image.endswith("/assets/og-image.jpg")
@@ -438,7 +443,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
-<body>{splash_html(path, splash_images)}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
+<body>{splash_html(path, splash_images) if splash else ''}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added hourly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
 <nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/contact/"{current("/contact/")}>Contact</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
@@ -454,12 +459,12 @@ def real_image(p):
     img = p.get("image") or ""
     return "" if ("icon-thumbnails" in img or "shirt_render" in img) else img
 
-def card(p, eager=False, image_type=""):
+def card(p, eager=False, image_type="", priority=False):
     image = (p.get("images") or {}).get(image_type) or real_image(p)
     types = product_types(p)
     if image_type in types:
         types = [image_type] + [t for t in types if t != image_type]
-    media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if eager else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"] + " graphic " + types[0].lower() + " design")}">' 
+    media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if priority else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(p["title"] + " graphic " + types[0].lower() + " design")}">' 
     price = f'<span class="price">{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     ended = str(p.get("status") or "ONLINE").upper() != "ONLINE"
     status = f'<span class="status ended">{esc(p.get("status"))}</span>' if ended else ""
@@ -489,20 +494,19 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
     catalog = catalog or []
     def dropdown(dd_id, group, label, items):
         opts = "".join(
-            f'<button type="button" class="dd-option" role="option" aria-selected="{"true" if i == 0 else "false"}" data-value="{esc(value)}">{esc(text)}</button>'
+            f'<button type="button" class="dd-option" aria-pressed="{"true" if i == 0 else "false"}" data-value="{esc(value)}">{esc(text)}</button>'
             for i, (text, value) in enumerate(items))
         return (f'<div class="field"><span class="field-label" id="{dd_id}-label">{label}</span>'
                 f'<div class="dd" id="{dd_id}" data-group="{group}">'
-                f'<button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="{dd_id}-label">'
+                f'<button type="button" class="dd-btn" aria-haspopup="true" aria-expanded="false" aria-labelledby="{dd_id}-label">'
                 f'<span class="dd-value">{esc(items[0][0])}</span><span class="dd-chev" aria-hidden="true">▾</span></button>'
-                f'<div class="dd-menu" role="listbox" aria-labelledby="{dd_id}-label" hidden>{opts}</div></div></div>')
-    catalog_json = json.dumps([{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in catalog], ensure_ascii=False).replace("</", "<\\/")
+                f'<div class="dd-menu" role="group" aria-labelledby="{dd_id}-label" hidden>{opts}</div></div></div>')
     return f"""<div class="toolbar" aria-label="Design filters">
 {dropdown("product-type", "type", "Product type", [("All products", "")] + [(t, t) for t in (types or [])])}
 {dropdown("category", "category", "Design theme", [("All themes", "")] + [(c, c) for c in (categories or [])])}
 <button class="btn secondary reset" id="reset-filters" type="button">Clear</button></div>
 <div class="filter-actions"><p id="count" role="status" aria-live="polite">All designs</p></div>
-<script type="application/json" id="catalog-data">{catalog_json}</script>"""
+"""
 
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type=""):
     urls, total = [], max(1, math.ceil(len(products) / PAGE_SIZE))
@@ -515,7 +519,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
         count_line = ""
         load_more = '<div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>' if base_path == "/shop/" and page == 1 else ""
         body = f"""<div class="wrap"><section><h1>{esc(title)}</h1><p class="muted prose">{esc(intro)}</p>{toolbar}{count_line}
-<div class="grid" id="grid">{''.join(card(p, eager=i<8, image_type=image_type) for i,p in enumerate(chunk))}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
+<div class="grid" id="grid" data-catalog-src="/assets/catalog.json">{''.join(card(p, eager=i<8, image_type=image_type, priority=i==0) for i,p in enumerate(chunk))}</div>{load_more}{pagination(base_path, page, total)}</section></div>"""
         page_title = title if page == 1 else f"{title} – Page {page}"
         page_desc = desc if page == 1 else f"{desc} Page {page} of {total}."
         schema = None
@@ -566,6 +570,9 @@ def main():
                 shutil.copy2(f, DIST / "assets" / f.name)
     if (ROOT / "assets/favicon.ico").exists():
         shutil.copy2(ROOT / "assets/favicon.ico", DIST / "favicon.ico")
+    (DIST / "assets/catalog.json").write_text(json.dumps(
+        [{k: x.get(k) for k in ("title", "url", "image", "price", "path", "categories", "product_type", "product_types", "status", "images")} for x in products],
+        ensure_ascii=False), encoding="utf-8")
     urls = []
     cats = {}
     for p in products:
@@ -631,7 +638,7 @@ def main():
 <h1 style="margin:8px 0 6px">Funny &amp; Viral Graphic T-Shirts</h1>
 <p class="muted prose" style="margin:0">All designs in one place: unique funny t-shirts, quote tees, streetwear graphics, hoodies, sweatshirts, mugs and more. Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(cats), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
-<div class="grid" id="grid">{''.join(card(p, eager=i<8) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
+<div class="grid" id="grid" data-catalog-src="/assets/catalog.json">{''.join(card(p, eager=i<8, priority=i==0) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section>
 <section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
@@ -672,6 +679,8 @@ def main():
     title_counts = Counter(p["title"].strip().lower() for p in products)
     for p in products:
         p["_seo_title"] = p["title"] if title_counts[p["title"].strip().lower()] == 1 else f"{p['title']} ({p['categories'][0]})"
+        if len(p["_seo_title"]) > 62:
+            p["_seo_title"] = p["_seo_title"][:61].rsplit(" ", 1)[0] + "…"
     # disambiguate remaining identical SEO titles with slug suffix
     seen_titles = set()
     for p in products:
@@ -771,7 +780,7 @@ def main():
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div>
 <p style="margin-top:22px"><a class="btn" href="/shop/">Browse all designs</a></p></section></div>"""
     write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at T-shirts Hub. Browse product types and categories in the current collection instead.",
-                                   "/404.html", not_found, robots="noindex,follow", canonical=False))
+                                   "/404.html", not_found, robots="noindex,follow", canonical=False, splash=False))
     today = date.today().isoformat()
     catalog_fresh = max(((p.get("last_seen") or "")[:10] for p in products), default="") or today
     lastmod = {p["path"]: ((p.get("last_seen") or catalog_fresh)[:10]) for p in products}

@@ -110,7 +110,7 @@ class RenderTest(unittest.TestCase):
 
     def test_js_splash_trap_and_filters_no_search(self):
         for needle in ("showSplash", "Escape", "'Tab'", "originalGrid",
-                       "catalog-data", "filterDropdowns", "dd-menu"):
+                       "catalog.json", "ensureCatalog", "filterDropdowns", "dd-menu"):
             self.assertIn(needle, build.JS)
         for bad in ("search-index.json", "#search", "SearchAction"):
             self.assertNotIn(bad, build.JS)
@@ -166,8 +166,8 @@ class RedesignTest(unittest.TestCase):
                    "product_type":"Hoodies","product_types":["Hoodies"],"status":"ONLINE",
                    "images":{"Hoodies":"https://i/h.jpg"}}]
         html=build.catalog_toolbar(products,["Funny & Quotes"],["Hoodies","Mugs"],products,1)
-        for needle in ('id="product-type"','data-value="Hoodies">Hoodies</button>','data-value="Mugs">Mugs</button>','id="category"','dd-menu','aria-haspopup="listbox"',
-                       'id="catalog-data"','All designs'):
+        for needle in ('id="product-type"','data-value="Hoodies">Hoodies</button>','data-value="Mugs">Mugs</button>','id="category"','dd-menu','aria-haspopup="true"',
+                       'All designs'):
             self.assertIn(needle,html)
 
     def test_shop_load_more_and_reset_js(self):
@@ -185,3 +185,13 @@ class SeoTest(unittest.TestCase):
 
     def test_card_alt_includes_product_type(self):
         self.assertIn("graphic hoodies design", build.card(PRODUCT))
+
+
+class DeepQaTest(unittest.TestCase):
+    def test_404_has_no_splash_and_home_is_light(self):
+        html = build.layout("T", "D", "/404.html", "<h1>x</h1>", splash=False)
+        self.assertNotIn('id="splash"', html)
+        self.assertIn("data-src=", build.splash_html("/", [{"image": "https://i/a.jpg", "title": "A"}]))
+        self.assertNotIn("catalog-data", build.JS)
+        self.assertIn("ensureCatalog", build.JS)
+        self.assertIn("filtering=false", build.JS)

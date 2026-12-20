@@ -151,7 +151,7 @@ def main():
                 errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
     for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Welcome to", "All designs", "My Pins",
-                   "updated hourly", 'role="dialog"', 'id="enter-shop"', 'id="catalog-data"',
+                   "updated hourly", 'role="dialog"', 'id="enter-shop"', 'data-catalog-src="/assets/catalog.json"',
                    'id="product-type"', 'id="category"', 'id="load-more"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
@@ -159,9 +159,11 @@ def main():
         exact_meta = f'<meta name="google-site-verification" content="{google_verification}" />'
         if exact_meta not in home.split("</head>", 1)[0]:
             errors.append("homepage missing exact Google Search Console verification meta in head")
-    home_catalog = re.search(r'id="catalog-data">(.*?)</script>', home, re.S)
-    if not home_catalog or len(json.loads(home_catalog.group(1))) != len(products):
-        errors.append("homepage catalog-data does not contain every product")
+    catalog_json = dist / "assets/catalog.json"
+    if not catalog_json.exists() or len(json.loads(catalog_json.read_text(encoding="utf-8"))) != len(products):
+        errors.append("assets/catalog.json does not contain every product")
+    if len(home.encode()) > 150_000:
+        errors.append("homepage HTML too heavy (catalog must stay in lazy catalog.json)")
     for needle in (f'property="og:image" content="{base}/assets/og-image.jpg"',
                    'property="og:image:type" content="image/jpeg"',
                    'property="og:image:width" content="1200"',
@@ -170,8 +172,8 @@ def main():
         if needle not in home:
             errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
-    for needle in ('id="product-type"', 'id="category"', 'id="count"', 'aria-live="polite"', 'id="catalog-data"',
-                   'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs'):
+    for needle in ('id="product-type"', 'id="category"', 'id="count"', 'aria-live="polite"',
+                   'data-catalog-src="/assets/catalog.json"', 'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs'):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""

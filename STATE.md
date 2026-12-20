@@ -405,3 +405,24 @@ sync exactly every 24 hours.
   Google favicon/brand ranking update only after recrawl (days).
 - 52 tests pass, build 510 products/565 pages, validate 0 warnings,
   24,526 internal links 0 broken.
+
+## Deep adversarial QA — 2026-12-20
+- Catalog 512 (sync commit dd29450); newest first = Eeat the Rich.
+- HIGH perf: homepage/shop embedded 346KB catalog JSON inline (400KB HTML).
+  Catalog now lazy /assets/catalog.json fetched on first filter/load-more
+  (prefetch on dropdown open, failure keeps server grid + message).
+  Homepage 52KB, shop 56KB. Validate fails if homepage >150KB again.
+- Splash images were eager on every page even when session-seen (hidden
+  downloads); now data-src swapped only when splash actually shows.
+  My Pins click from splash now marks session seen (back button no reshow).
+- 404 no longer gated by splash. Load-more unfiltered no longer sets
+  "Matching designs"/hides shop pager (filtering flag). fetchpriority=high
+  only on first card (was 8). Dropdown a11y: aria-pressed/group instead of
+  invalid button role=option/listbox. JS card alt includes product type.
+  Product SEO titles truncated >62 chars (210 were >65).
+- Verified: 53 tests, validate 0 warnings, 24,694 internal links 0 broken,
+  537 JSON-LD blocks parse, all 91 type×theme combos simulated (36 empty
+  combos show empty-state note, 0 mismatches, every type has matching
+  mockup), no excluded IDs/religion/LGBTQ/Chicago Bears leak (cross/pride
+  hits = cross-stitch/mum pride false positives), nav/splash/My Pins rules
+  intact. Google favicon/brand ranking still need recrawl time.
