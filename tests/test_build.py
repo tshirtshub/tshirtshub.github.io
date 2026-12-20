@@ -43,7 +43,7 @@ class RenderTest(unittest.TestCase):
         self.assertIn('href="https://viralstyle.com/c/AbC123"', html)
         self.assertIn('rel="nofollow sponsored noopener"', html)
         self.assertIn("$21.99", html)
-        self.assertIn("Hoodies · Animals", html)
+        self.assertIn("Animals · Hoodies", html)
         self.assertIn('loading="lazy"', html)
         self.assertIn('width="600" height="600"', html)
 
@@ -195,3 +195,24 @@ class DeepQaTest(unittest.TestCase):
         self.assertNotIn("catalog-data", build.JS)
         self.assertIn("ensureCatalog", build.JS)
         self.assertIn("filtering=false", build.JS)
+
+
+class AiReviewRoundTest(unittest.TestCase):
+    def test_meta_desc_complete_sentence_no_ellipsis(self):
+        p = dict(PRODUCT, description="Limited edition", categories=["Funny & Quotes"],
+                 product_types=["T-Shirts", "Hoodies"], price=21.99)
+        d = build.meta_desc(p)
+        self.assertLessEqual(len(d), 155)
+        self.assertFalse(d.endswith("…"))
+        self.assertIn("design from T-shirts Hub", build.body_desc(p))
+        self.assertNotEqual(build.body_desc(p), "Limited edition")
+
+    def test_display_title_typo_fix(self):
+        self.assertEqual(build.display_title({"title": "Eeat the Rich"}), "Eat the Rich")
+
+    def test_filter_race_and_a11y_hooks(self):
+        self.assertIn("applySeq", build.JS)
+        self.assertIn("seq!==applySeq", build.JS)
+        html = build.catalog_toolbar([], ["Funny & Quotes"], ["Hoodies"], [], 1)
+        self.assertIn('aria-labelledby="product-type-label product-type-value"', html)
+        self.assertIn('aria-controls="product-type-menu"', html)

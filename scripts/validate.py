@@ -120,9 +120,12 @@ def main():
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
             errors.append(f"bad sitemap lastmod: {lm}")
     robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
-    for name in ("sitemap.xml", "sitemap.txt", "feed.xml"):
-        if f"Sitemap: {base}/{name}" not in robots:
-            errors.append(f"robots.txt missing {name} line")
+    if f"Sitemap: {base}/sitemap.xml" not in robots:
+        errors.append("robots.txt missing sitemap.xml line")
+    if "sitemap.txt" in robots or "feed.xml" in robots:
+        errors.append("robots.txt must advertise only sitemap.xml (txt/feed muddy GSC fetch status)")
+    if any("/page/" in loc for loc in locs):
+        errors.append("sitemap must not contain pagination URLs")
     txt_locs = [x for x in ((dist / "sitemap.txt").read_text(encoding="utf-8").splitlines()
                             if (dist / "sitemap.txt").exists() else []) if x]
     if txt_locs != locs:
@@ -151,7 +154,7 @@ def main():
                 errors.append(f"search remnant {bad} in {rel}")
     home = (dist / "index.html").read_text(encoding="utf-8") if (dist / "index.html").exists() else ""
     for needle in ("Enter Shop", pin_url, "Product type", "Design theme", "Welcome to", "All designs", "My Pins",
-                   "updated hourly", 'role="dialog"', 'id="enter-shop"', 'data-catalog-src="/assets/catalog.json"',
+                   "updated regularly", 'role="dialog"', 'id="enter-shop"', 'data-catalog-src="/assets/catalog.json?v=',
                    'id="product-type"', 'id="category"', 'id="load-more"'):
         if needle not in home:
             errors.append(f"homepage missing: {needle}")
@@ -173,7 +176,7 @@ def main():
             errors.append(f"homepage missing OG banner meta: {needle}")
     shop = (dist / "shop/index.html").read_text(encoding="utf-8") if (dist / "shop/index.html").exists() else ""
     for needle in ('id="product-type"', 'id="category"', 'id="count"', 'aria-live="polite"',
-                   'data-catalog-src="/assets/catalog.json"', 'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs'):
+                   'data-catalog-src="/assets/catalog.json?v=', 'id="reset-filters"', 'id="load-more"', '>Clear</button>', 'Load more designs'):
         if needle not in shop:
             errors.append(f"shop page missing {needle}")
     app_js = (dist / "assets/app.js").read_text(encoding="utf-8") if (dist / "assets/app.js").exists() else ""
@@ -213,7 +216,7 @@ def main():
             errors.append(f"product page missing Product/Breadcrumb schema: {page}")
         if 'property="og:type" content="product"' not in text:
             errors.append(f"product page missing og:type=product: {page}")
-        buy = re.search(r'<a class="btn" href="(https://viralstyle\.com/[^"]+)" rel="nofollow sponsored noopener" target="_blank">(?:Buy this design|View on ViralStyle)', text)
+        buy = re.search(r'<a class="btn" href="(https://viralstyle\.com/[^"]+)" rel="nofollow sponsored noopener" target="_blank" aria-label="(?:Buy|View) [^"]* on ViralStyle \(opens in a new tab\)">(?:Buy this design|View on ViralStyle)', text)
         if not buy:
             errors.append(f"product page buy link missing/unsafe rel: {page}")
         buy_links += text.count("Buy this design on ViralStyle") + text.count(">View on ViralStyle</a>")

@@ -426,3 +426,41 @@ sync exactly every 24 hours.
   mockup), no excluded IDs/religion/LGBTQ/Chicago Bears leak (cross/pride
   hits = cross-stitch/mum pride false positives), nav/splash/My Pins rules
   intact. Google favicon/brand ranking still need recrawl time.
+
+## AI tester round — 2026-12-20
+- Three independent AI reviewers (phone buyer, Google crawler/SEO, PC/a11y/perf)
+  tried the site read-only; real findings fixed in one batch:
+- SEO: product titles capped so total incl. brand suffix <=60, no ellipsis in
+  titles/metas (was 187 titles >65, 345 metas truncated mid-sentence);
+  154 "Limited edition" boilerplate descriptions replaced with generated
+  unique visible descriptions matching meta/schema; sitemap drops 31
+  pagination URLs + thin collections (<8 products, noindex), lastmod from
+  first_seen (no hourly churn), robots advertises only sitemap.xml
+  (sitemap.txt/feed.xml files kept for existing GSC submissions);
+  breadcrumb schema includes category; priceValidUntil added; og:image
+  prefers front mockup; short titles gain type descriptor; related
+  products rotate per product instead of same 4 per category.
+- Buyer trust: card/product prices labelled "From $X" when multiple types
+  (hoodie filter no longer shows tee price unlabelled); US delivery 7-14
+  days + returns/order-help lines on product pages and Contact; display
+  typo fixes (Eeat->Eat the Rich, Westrrn->Western Strong); My Pins removed
+  from product buy-row (stays nav/footer/splash), splash Enter dominant;
+  filter loading state, URL filter state (?type=&theme=), Clear disabled
+  when inactive, themes with <5 products hidden from dropdown (types kept,
+  incl. 1 mug); "added hourly" -> "added regularly", US spelling in site
+  copy, ended-designs warning removed from About; card category line puts
+  theme first; footer tap targets enlarged; mobile bg animation off.
+- A11y/perf: inline splash Enter/Esc handler (no lockout if app.js slow),
+  inert background while splash open, filter race sequence token, Load More
+  appends instead of re-rendering + focus kept, dropdown accessible name
+  includes current value + aria-controls, Buy links labelled with product
+  name/new-tab, thumb links removed from tab order, eager images 8->4,
+  product image fetchpriority=high, catalog.json URL versioned by hash,
+  forced-colors gradient fix, dropdown focus outline, 360px nav/buy wrap,
+  noscript hides dead toolbar, scroll-padding raised, splash heading demoted
+  from h2 to p (crawler sees h1 first).
+- 56 tests pass, validate OK 0 warnings, sitemap 533 URLs, catalog 512,
+  newest first = Eat the Rich. Honest limits unchanged: Google favicon/
+  brand ranking need recrawl; #1 generic "t-shirt" not guaranteeable;
+  Merchant shipping/returns schema not added (would invent policy details);
+  per-type exact prices need sync data (labelled "From" instead).
