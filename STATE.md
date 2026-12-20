@@ -390,3 +390,18 @@ sync exactly every 24 hours.
   Google impressions began 15 Dec (Search Console email); sitemap fetch
   status still unverified (browser account without property access),
   recheck was due 19 Dec and did not run (tokens stopped 18-20 Dec).
+
+## Splash/favicon/brand audit — 2026-12-20
+- Friends reported splash image cut on PC+phone, globe favicon in Google,
+  site not found by name. Causes: splash card too tall (scrolled, bottom
+  cut), splash imgs object-fit:cover + rotation, NO /favicon.ico at root
+  (Google fell back to globe), homepage title started with keywords.
+- Fixes deployed (run 50592071473 success): splash imgs/banner
+  object-fit:contain, rotation removed, card padding/imgs capped so whole
+  card fits 390x844 and 1440x900 (screenshot-verified); favicon.ico
+  (16/32/48) at site root + icon-16/32/48.png linked in every head,
+  manifest OK, live 200 image/vnd.microsoft.icon; homepage title now
+  "T-shirts Hub | ...", Organization/WebSite alternateName tshirtshub.
+  Google favicon/brand ranking update only after recrawl (days).
+- 52 tests pass, build 510 products/565 pages, validate 0 warnings,
+  24,526 internal links 0 broken.
