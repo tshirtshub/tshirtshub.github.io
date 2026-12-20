@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static T-shirts Hub storefront into dist/. Stdlib only."""
+"""Build the static Tshirt Hub storefront into dist/. Stdlib only."""
 import hashlib, html, json, math, shutil, sys
 from datetime import date
 from pathlib import Path
@@ -10,7 +10,7 @@ from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, clean_products, l
 CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
 PIN_URL = CFG.get("pinterest_url", "https://www.pinterest.com/TshirtsHub212/_created/")
-BRAND = CFG.get("brand", "T-shirts Hub")
+BRAND = CFG.get("brand", "Tshirt Hub")
 GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
 DIST = ROOT / "dist"
 PAGE_SIZE = 48
@@ -262,6 +262,21 @@ footer .logo{font-size:1.24rem}
 @media(max-width:360px){.nav nav a{font-size:.76rem;padding:10px 1px}.card .buy{white-space:normal}}
 .splash-actions .enter{flex:1 1 260px}
 .toolbar .reset[disabled]{opacity:.45;cursor:default}
+
+.game-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:radial-gradient(520px 240px at 0% 0%,rgba(255,201,51,.28),transparent 60%),linear-gradient(135deg,#241a08,#141926);border:1px solid #6b4a12;border-radius:22px;padding:26px}
+.game-banner h2{margin:0 0 6px}.game-banner p{margin:0}
+.toolbar-game{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.toolbar-game .game-label{font-weight:900;margin-right:auto}
+.toolbar-game .btn,.toolbar-game .btn.secondary{min-height:48px;padding:12px 20px}
+.quiz{max-width:820px;margin:0 auto}
+.quiz-progress{height:10px;background:#0f1422;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:18px 0}
+.quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.quiz-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.quiz-opt{min-height:72px;border:1px solid #3d4c70;border-radius:18px;background:linear-gradient(180deg,#1a2132,var(--panel));color:var(--text);font:inherit;font-weight:900;font-size:1.02rem;padding:16px;cursor:pointer;text-align:left;touch-action:manipulation}
+.quiz-opt:hover,.quiz-opt:focus-visible{border-color:var(--accent);transform:translateY(-2px)}
+.quiz-opt small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
+.quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
+@media(max-width:640px){.quiz-opts{grid-template-columns:1fr}.toolbar-game .btn{flex:1 1 auto}.toolbar-game .game-label{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -361,6 +376,61 @@ if(want){const opt=[...dd.querySelectorAll('.dd-option')].find(o=>o.dataset.valu
 if(opt){setDropdown(dd,want,opt.textContent.trim());restored=true;}}});
 if(restored)apply();else syncFilterUI();}catch(e){}
 if(resetBtn)resetBtn.addEventListener('click',()=>{filterDropdowns.forEach(dd=>{const first=dd.querySelector('.dd-option');setDropdown(dd,'',first?first.textContent.trim():'All');closeDropdown(dd);});apply();});
+
+const surpriseBtn=document.querySelector('#surprise-me');
+if(surpriseBtn)surpriseBtn.addEventListener('click',async()=>{surpriseBtn.disabled=true;surpriseBtn.textContent='Picking…';
+await ensureCatalog();surpriseBtn.disabled=false;surpriseBtn.textContent='🎲 Surprise me';
+if(!catalog.length)return;const p=catalog[Math.floor(Math.random()*catalog.length)];location.href=p.path;});
+const quiz=document.querySelector('#quiz');
+if(quiz){
+const QUESTIONS=[
+{q:'What is your mood today?',opts:[['😂 Make me laugh','funny'],['😎 Cool & confident','cool'],['🥰 Warm & kind','warm'],['🤯 Weird & wild','weird']]},
+{q:'Pick a vibe',opts:[['🐾 Animals & nature','animals'],['🎮 Games & movies','entertainment'],['🏆 Sports & gym','sports'],['💬 Bold quote','quote']]},
+{q:'Who is it for?',opts:[['🙋 Just me','me'],['👨‍👩‍👧 Family','family'],['🎁 A gift','gift'],['💼 Work / job','work']]},
+{q:'Your style?',opts:[['🌈 Colorful & fun','colorful'],['🖤 Dark & edgy','dark'],['🕰️ Retro vintage','retro'],['✨ Simple & clean','simple']]}];
+const SCORE={funny:{'Funny & Quotes':5},cool:{'Sports':3,'Interests':3},warm:{'Family & Relationships':5,'Animals':2},weird:{'Funny & Quotes':3,'Entertainment':3},
+animals:{'Animals':6},entertainment:{'Entertainment':6,'Interests':2},sports:{'Sports':6,'Hobbies':2},quote:{'Funny & Quotes':5,'Awareness & Beliefs':3},
+me:{},family:{'Family & Relationships':6},gift:{'Funny & Quotes':2,'Holidays & Events':3,'Family & Relationships':2},work:{'Occupations':6},
+colorful:{'Animals':2,'Entertainment':2},dark:{'Entertainment':2,'Awareness & Beliefs':2},retro:{'Places':3,'Interests':3},simple:{'Funny & Quotes':2}};
+const WORDS={funny:['funny','lol','sarcastic'],cool:['retro','streetwear','vintage'],warm:['love','family','mom','dad'],weird:['weird','crazy','mad'],
+animals:['cat','dog','bear','frog','duck','animal'],entertainment:['game','movie','music','pixel'],sports:['gym','football','sport','fitness'],quote:['quote','said','words'],
+family:['family','mom','dad','grandma','grandpa'],gift:['gift','birthday','christmas'],work:['nurse','teacher','job','work','supervisor'],
+colorful:['color','rainbow','bright'],dark:['dark','skull','black','skeleton'],retro:['retro','vintage','1978','classic'],simple:['simple','minimal']};
+let step=0;const answers=[];
+const qEl=quiz.querySelector('#quiz-q'),optsEl=quiz.querySelector('#quiz-opts'),bar=quiz.querySelector('#quiz-bar'),
+resEl=quiz.querySelector('#quiz-results'),headEl=quiz.querySelector('#quiz-head');
+async function showResults(){
+headEl.hidden=true;optsEl.innerHTML='';qEl.textContent='Finding your shirt…';
+await ensureCatalog();
+const scores={};answers.forEach(a=>{Object.entries(SCORE[a]||{}).forEach(([c,v])=>scores[c]=(scores[c]||0)+v);});
+const words=answers.flatMap(a=>WORDS[a]||[]);
+const ranked=catalog.map(p=>{let sc=(scores[p.categories[0]]||0)*10;const t=p.title.toLowerCase();
+words.forEach(w=>{if(t.includes(w))sc+=4;});sc+=Math.random()*3;return{p,sc};}).sort((a,b)=>b.sc-a.sc);
+const picks=[];const seen=new Set();
+for(const r of ranked){const k=r.p.title.toLowerCase().slice(0,30);if(seen.has(k))continue;seen.add(k);picks.push(r.p);if(picks.length>=6)break;}
+qEl.textContent='🎉 Your shirt match is ready!';
+resEl.hidden=false;
+resEl.innerHTML='<div class="grid">'+picks.map((p,i)=>card(p,i)).join('')+'</div>'+
+'<div class="quiz-actions"><button class="btn" id="quiz-again" type="button">🔀 Shuffle again</button>'+
+'<button class="btn secondary" id="quiz-share" type="button">📤 Share my result</button>'+
+'<button class="btn secondary" id="quiz-restart" type="button">↺ Play again</button></div>'+
+'<p class="muted" id="quiz-msg" role="status"></p>';
+try{const u=new URL(location.href);u.searchParams.set('r',answers.join('-'));history.replaceState(null,'',u);}catch(e){}
+document.querySelector('#quiz-again').addEventListener('click',showResults);
+document.querySelector('#quiz-restart').addEventListener('click',()=>{step=0;answers.length=0;resEl.hidden=true;headEl.hidden=false;render();});
+document.querySelector('#quiz-share').addEventListener('click',async()=>{
+const data={title:'Find My Shirt — Tshirt Hub',text:'I found my shirt match on Tshirt Hub! Try the 4-tap game:',url:location.href};
+try{if(navigator.share){await navigator.share(data);}else{await navigator.clipboard.writeText(data.text+' '+data.url);
+document.querySelector('#quiz-msg').textContent='Link copied — paste it anywhere to share.';}}catch(e){}});}
+function render(){const cur=QUESTIONS[step];bar.style.width=(step/QUESTIONS.length*100)+'%';
+qEl.textContent=(step+1)+' / '+QUESTIONS.length+' — '+cur.q;
+optsEl.innerHTML=cur.opts.map(([label,val])=>`<button type="button" class="quiz-opt" data-val="${val}">${label}</button>`).join('');
+optsEl.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{answers.push(b.dataset.val);step++;
+if(step>=QUESTIONS.length){bar.style.width='100%';showResults();}else render();}));}
+try{const r=new URLSearchParams(location.search).get('r');
+if(r){const parts=r.split('-').filter(Boolean);const valid=QUESTIONS.flatMap(q=>q.opts.map(o=>o[1]));
+if(parts.length&&parts.every(x=>valid.includes(x))){answers.push(...parts);step=QUESTIONS.length;bar.style.width='100%';showResults();}else render();}
+else render();}catch(e){render();}}
 """
 
 CSS_V=hashlib.sha256(CSS.encode()).hexdigest()[:10]
@@ -458,8 +528,8 @@ def splash_html(path, images=None):
     else:
         media = f'<img class="splash-banner" loading="lazy" decoding="async" width="1200" height="630" data-src="/assets/og-image.jpg" alt="{esc(BRAND)} graphic t-shirt designs">'
     return f"""<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-title" aria-describedby="splash-desc"><noscript><style>.splash{{display:none!important}}</style></noscript>
-<div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></div>
-<p class="splash-title" id="splash-title" style="font-weight:900">Welcome to <span class="grad">T-shirts Hub.</span></p>
+<div class="splash-card"><div class="logo"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></div>
+<p class="splash-title" id="splash-title" style="font-weight:900">Welcome to <span class="grad">Tshirt Hub.</span></p>
 <p class="splash-sub" id="splash-desc">Funny, viral, quote and streetwear designs \u2014 tees, hoodies, mugs and more. Choose your favorite and buy securely on ViralStyle.</p>
 {media}
 <div class="splash-actions"><button class="btn enter" id="enter-shop" type="button">{enter_label}</button>{pin_btn("My Pins")}</div>
@@ -499,11 +569,11 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <link rel="preconnect" href="https://assets.viralstyle.com" crossorigin>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="/assets/icon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="/assets/icon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="/assets/icon-192.png" sizes="192x192" type="image/png"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={CSS_V}">{extra_head}{schema_html}</head>
-<body>{splash_html(path, splash_images) if splash else ''}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added regularly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
+<body>{splash_html(path, splash_images) if splash else ''}<a class="skip" href="#main">Skip to content</a><div class="topbar">New designs added regularly &nbsp;•&nbsp; Secure checkout on ViralStyle &nbsp;•&nbsp; Tees, hoodies, mugs &amp; more</div><header><div class="wrap nav"><a class="logo" href="/" aria-label="{esc(BRAND)} home"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></a>
 <nav aria-label="Main"><a href="/shop/"{current("/shop/")}>Shop</a><a href="/categories/"{current("/categories/")}>Categories</a><a href="/contact/"{current("/contact/")}>Contact</a><a href="/about/"{current("/about/")}>About</a></nav>{pin_btn("My Pins")}</div></header>
 <main id="main">{body}</main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>T-shirts&nbsp;<span>Hub</span></a>
+<div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated regularly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
 <div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
@@ -561,7 +631,7 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
     return f"""<div class="toolbar" aria-label="Design filters">
 {dropdown("product-type", "type", "Product type", [("All products", "")] + [(t, t) for t in (types or [])])}
 {dropdown("category", "category", "Design theme", [("All themes", "")] + [(c, c) for c in (categories or [])])}
-<button class="btn secondary reset" id="reset-filters" type="button" disabled>Clear</button></div><noscript><style>.toolbar{{display:none}}</style></noscript>
+<button class="btn secondary reset" id="reset-filters" type="button" disabled>Clear</button><div class="toolbar-game"><span class="game-label">🎮 Can\u2019t decide? Play Find My Shirt</span><a class="btn" href="/find-my-shirt/">▶ Find My Shirt</a><button class="btn secondary" id="surprise-me" type="button">🎲 Surprise me</button></div></div><noscript><style>.toolbar{{display:none}}</style></noscript>
 <div class="filter-actions"><p id="count" role="status" aria-live="polite">All designs</p></div>
 """
 
@@ -686,10 +756,10 @@ def main():
                       + f'<span>{esc(t)}</span></a>')
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub", "T-Shirts Hub"], "url": BASE + "/",
+        {"@type": "Organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
          "logo": BASE + "/assets/icon-512.png",
          "sameAs": [PIN_URL, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
-        {"@type": "WebSite", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub"], "url": BASE + "/",
+        {"@type": "WebSite", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
          "publisher": {"@type": "Organization", "name": BRAND}},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "Where can I buy these t-shirts?",
@@ -706,11 +776,12 @@ def main():
 <div class="grid" id="grid" data-catalog-src="/assets/catalog.json?v={CATALOG_V}">{''.join(card(p, eager=i<4, priority=i==0) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section>
+<section style="padding-top:8px"><div class="game-banner"><div><h2>🎮 Find My Shirt</h2><p class="muted">Answer 4 fun taps and we match you with designs from the store. No signup — just play.</p></div><a class="btn" href="/find-my-shirt/">▶ Play now</a></div></section>
 <section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
 <p class="muted prose">Looking for a funny gift tee, a bold quote shirt, a retro graphic or a streetwear design? Start with a product type, then narrow by theme. New designs are added hourly and every design checks out securely on ViralStyle, where you choose size and colour.</p>
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div></section>
 <section style="padding-top:8px"><h2>Funny t-shirts, quote tees &amp; unique gifts</h2>
-<p class="muted prose">T-shirts Hub collects funny graphic t-shirts, viral quote tees, retro designs, streetwear graphics, hoodies, sweatshirts and mugs in one place. Every design is printed to order by ViralStyle: pick a shirt, hoodie or mug, choose your size and color, and check out securely there. New t-shirt designs are added hourly, so the newest pins always appear first above.</p>
+<p class="muted prose">Tshirt Hub collects funny graphic t-shirts, viral quote tees, retro designs, streetwear graphics, hoodies, sweatshirts and mugs in one place. Every design is printed to order by ViralStyle: pick a shirt, hoodie or mug, choose your size and color, and check out securely there. New t-shirt designs are added hourly, so the newest pins always appear first above.</p>
 <h3>Where can I buy these t-shirts?</h3><p class="muted prose">Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle.</p>
 <h3>Are the designs available as hoodies?</h3><p class="muted prose">Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter above to see only hoodies or only t-shirts.</p>
 <h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section></div>"""
@@ -747,7 +818,7 @@ def main():
         if len(base_title) < 25:
             base_title = f"{base_title} Graphic {p['product_type'][:-1] if p['product_type'].endswith('s') else p['product_type']}"
         p["_seo_title"] = base_title if title_counts[p["title"].strip().lower()] == 1 else f"{base_title} ({p['categories'][0]})"
-        if len(p["_seo_title"]) > 44:  # + " | T-shirts Hub" stays <= 60
+        if len(p["_seo_title"]) > 44:  # + " | Tshirt Hub" stays <= 60
             p["_seo_title"] = p["_seo_title"][:44].rsplit(" ", 1)[0].rstrip(",;:")
     # disambiguate remaining identical SEO titles with slug suffix
     seen_titles = set()
@@ -807,6 +878,25 @@ def main():
                  f'<meta property="product:price:currency" content="{esc(p.get("currency", "USD"))}">') if p.get("price") else ""
         urls.append(write_page(p["path"], layout(f"{p['_seo_title']} | {BRAND}", desc, p["path"], body, schema, og,
                                                  og_type="product", extra_head=extra)))
+
+    quiz_body = f"""<div class="wrap"><section><div class="quiz">
+<span class="kicker">The {esc(BRAND)} game</span>
+<h1>🎮 Find My Shirt</h1>
+<p class="muted prose">Four quick taps about your mood and style, and we match you with graphic t-shirts, hoodies and gifts from the store. Shuffle for new matches, share your result with friends — no signup, no spam.</p>
+<div id="quiz" data-catalog-src="/assets/catalog.json?v={CATALOG_V}">
+<div id="quiz-head"><div class="quiz-progress" aria-hidden="true"><i id="quiz-bar"></i></div>
+<h2 id="quiz-q" aria-live="polite">Loading…</h2><div class="quiz-opts" id="quiz-opts"></div></div>
+<div id="quiz-results" hidden></div></div>
+<noscript><p class="note">This game needs JavaScript. Browse <a href="/shop/" style="color:var(--accent);font-weight:800">all designs</a> instead.</p></noscript>
+<p class="muted">Every match links to its exact design on ViralStyle, where you choose size and color and check out securely.</p>
+</div></section></div>"""
+    quiz_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": f"Find My Shirt Game | {BRAND}",
+                   "description": f"Play Find My Shirt at {BRAND}: answer 4 fun questions and get matched with funny graphic t-shirts, hoodies and gifts.",
+                   "url": BASE + "/find-my-shirt/",
+                   "isPartOf": {"@type": "WebSite", "name": BRAND, "alternateName": ["T-shirts Hub", "tshirtshub"], "url": BASE + "/"}}
+    urls.append(write_page("/find-my-shirt/", layout(f"Find My Shirt Game – Match Your Graphic Tee | {BRAND}",
+                                                     f"Play the Find My Shirt game at {BRAND}: 4 taps about your mood and style match you with funny graphic t-shirts, hoodies and unique gifts. No signup.",
+                                                     "/find-my-shirt/", quiz_body, quiz_schema)))
     about = f"""<div class="wrap"><section><div class="prose"><h1>About {BRAND}</h1>
 <p class="muted">{BRAND} collects funny, viral, quote and streetwear graphic tee designs in one organized storefront, updated hourly from the public ViralStyle catalog.</p>
 <h2>How buying works</h2><p class="muted">Every Buy button opens the exact design on ViralStyle. There you choose size and color and complete secure checkout. ViralStyle handles payment, printing, shipping and buyer support, and confirms the final USD price before you pay.</p>
@@ -819,7 +909,7 @@ def main():
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     about_schema = {"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "url": BASE + "/about/",
-                    "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ["tshirtshub", "Tshirts Hub", "T-Shirts Hub"], "url": BASE + "/",
+                    "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
                                    "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_URL]}}
     urls.append(write_page("/about/", layout(f"About {BRAND} – Graphic Tee Store", f"About {BRAND}, the funny and viral graphic t-shirt store, and how buying tees and hoodies through ViralStyle works.", "/about/", about, about_schema)))
 
@@ -855,7 +945,7 @@ def main():
 <p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div>
 <p style="margin-top:22px"><a class="btn" href="/shop/">Browse all designs</a></p></section></div>"""
-    write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at T-shirts Hub. Browse product types and categories in the current collection instead.",
+    write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at Tshirt Hub. Browse product types and categories in the current collection instead.",
                                    "/404.html", not_found, robots="noindex,follow", canonical=False, splash=False))
     today = date.today().isoformat()
     catalog_fresh = max(((p.get("last_seen") or "")[:10] for p in products), default="") or today
@@ -868,7 +958,7 @@ def main():
     (DIST / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n", encoding="utf-8")
     (DIST / "manifest.webmanifest").write_text(json.dumps(
-        {"name": BRAND, "short_name": "T-shirts Hub", "id": "/", "scope": "/", "lang": "en",
+        {"name": BRAND, "short_name": "Tshirt Hub", "id": "/", "scope": "/", "lang": "en",
          "description": CFG.get("tagline", "Funny, viral and quote graphic tees"),
          "categories": ["shopping", "fashion"], "start_url": "/", "display": "standalone",
          "background_color": "#0f1115", "theme_color": "#0f1115",

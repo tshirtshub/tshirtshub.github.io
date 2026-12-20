@@ -464,3 +464,17 @@ sync exactly every 24 hours.
   brand ranking need recrawl; #1 generic "t-shirt" not guaranteeable;
   Merchant shipping/returns schema not added (would invent policy details);
   per-type exact prices need sync data (labelled "From" instead).
+
+## Rename + Find My Shirt game — 2026-12-20
+- Mohamed order: rename display brand T-shirts Hub -> Tshirt Hub (singular,
+  differentiate from tshirthub.gr competitor) + unique game/feature, placed
+  in the filter area. URL unchanged (tshirtshub.github.io).
+- Brand renamed in config/title/meta/schema/og:site_name/splash/logo/footer/
+  about/contact/manifest; alternateName keeps T-shirts Hub, T-Shirts Hub,
+  tshirtshub, TshirtHub, Tshirts Hub for search continuity.
+- Find My Shirt: /find-my-shirt/ 4-tap mood/vibe/who/style quiz scoring
+  catalog by theme + title keywords, 6 matches, shuffle, share (Web Share/
+  copy link with ?r= answers), restart, no signup/discounts. Entry points:
+  filter toolbar row on home+shop (Find My Shirt + Surprise me random
+  design) and homepage game banner. Nav order unchanged.
+- 58 tests pass, build 532 products/554 sitemap URLs, validate 0 warnings.

@@ -204,7 +204,7 @@ class AiReviewRoundTest(unittest.TestCase):
         d = build.meta_desc(p)
         self.assertLessEqual(len(d), 155)
         self.assertFalse(d.endswith("…"))
-        self.assertIn("design from T-shirts Hub", build.body_desc(p))
+        self.assertIn("design from Tshirt Hub", build.body_desc(p))
         self.assertNotEqual(build.body_desc(p), "Limited edition")
 
     def test_display_title_typo_fix(self):
@@ -216,3 +216,19 @@ class AiReviewRoundTest(unittest.TestCase):
         html = build.catalog_toolbar([], ["Funny & Quotes"], ["Hoodies"], [], 1)
         self.assertIn('aria-labelledby="product-type-label product-type-value"', html)
         self.assertIn('aria-controls="product-type-menu"', html)
+
+
+class RenameGameTest(unittest.TestCase):
+    def test_brand_renamed_with_alternates(self):
+        self.assertEqual(build.BRAND, "Tshirt Hub")
+        html = build.layout("T", "D", "/", "<h1>x</h1>")
+        self.assertIn("Tshirt&nbsp;<span>Hub</span>", html)
+        self.assertIn('content="Tshirt Hub"', html)
+        self.assertNotIn("Welcome to <span class=\"grad\">T-shirts Hub", html)
+
+    def test_game_in_filter_toolbar(self):
+        html = build.catalog_toolbar([], ["Funny & Quotes"], ["Hoodies"], [], 1)
+        self.assertIn('href="/find-my-shirt/"', html)
+        self.assertIn('id="surprise-me"', html)
+        self.assertIn("Find My Shirt", build.JS)
+        self.assertIn("quiz-share", build.JS)
