@@ -47,7 +47,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(10,12,17,.9);backdrop-fi
 .logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1200;font-size:.92rem;font-weight:900;box-shadow:0 8px 22px rgba(255,92,57,.35)}
 .logo span{color:var(--accent)}
 .nav nav{display:flex;align-items:center;gap:4px;margin-left:auto;color:var(--muted);font-weight:700}
-.nav nav a,.nav nav a:link,.nav nav a:visited{display:inline-flex;align-items:center;justify-content:center;opacity:1;visibility:visible;padding:10px 18px;border:2px solid rgba(255,201,51,.85);border-radius:999px;line-height:1;background:rgba(13,17,28,.92);color:#f5f7fc;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transition:border-color .15s,background .15s,color .15s}
+.nav nav a,.nav nav a:link,.nav nav a:visited{display:inline-flex;align-items:center;justify-content:center;opacity:1;visibility:visible;padding:10px 18px;min-height:44px;min-width:104px;border:1.5px solid rgba(255,201,51,.55);border-radius:999px;line-height:1;background:rgba(13,17,28,.92);color:#f5f7fc;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transition:border-color .15s,background .15s,color .15s}
 .nav nav a:hover,.nav nav a:focus,.nav nav a:focus-visible,.nav nav a:active{opacity:1;visibility:visible;color:#171300;background:var(--accent);border-color:#ffe08a}
 .nav nav a[aria-current="page"],.nav nav a[aria-current="page"]:link,.nav nav a[aria-current="page"]:visited,.nav nav a[aria-current="page"]:hover,.nav nav a[aria-current="page"]:focus,.nav nav a[aria-current="page"]:active{opacity:1;visibility:visible;color:#171300;background:linear-gradient(135deg,var(--accent),#ffb02e);border:2px solid #ffe08a;box-shadow:0 8px 22px rgba(255,176,46,.35)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--accent),#ffb02e);color:#171300;font-weight:900;padding:13px 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;line-height:1.2;text-align:center;box-shadow:0 10px 26px rgba(255,176,46,.25);transition:transform .15s,box-shadow .15s}
@@ -205,7 +205,7 @@ footer .cols{grid-template-columns:1fr;gap:26px}
 .logo-mark{width:34px;height:34px}
 .nav .pin-btn{margin-left:auto;padding:9px 14px;font-size:.92rem}
 .nav nav{order:3;flex:1 1 100%;margin-left:0;justify-content:space-between;gap:8px;padding-top:6px}
-.nav nav a{flex:1;text-align:center;padding:11px 8px}
+.nav nav a{flex:1;text-align:center;padding:11px 8px;min-width:0}
 }
 @media(max-width:430px){
 .wrap{width:calc(100% - 24px)}
@@ -307,7 +307,7 @@ function ensureCatalog(){if(catalog.length)return Promise.resolve(catalog);
 if(!catalogPromise)catalogPromise=fetch(catalogSrc).then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>{catalog=d;return d;}).catch(()=>{catalogPromise=null;if(count)count.textContent='Filters unavailable right now — all designs are shown below.';return [];});
 return catalogPromise;}
 function card(p,index=0){const types=p.product_types&&p.product_types.length?p.product_types:[p.product_type];
-const wanted=state.type;const displayTypes=wanted&&types.includes(wanted)?[wanted,...types.filter(t=>t!==wanted)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||p.image;
+const wanted=state.type;const pref=wanted&&types.includes(wanted)?wanted:(types.includes('T-Shirts')?'T-Shirts':null);const displayTypes=pref?[pref,...types.filter(t=>t!==pref)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||(p.images&&p.images['T-Shirts'])||p.image;
 const media=`<img loading="${index<4?'eager':'lazy'}" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title+' graphic '+(displayTypes[0]||'t-shirt').toLowerCase()+' design')}">`;
 const ended=p.status&&p.status!=='ONLINE';
 return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}" tabindex="-1" aria-hidden="true">${media}</a><div class="body"><span class="cat">${esc(p.categories[0]||'Graphic Designs')} · ${esc(displayTypes.join(' · '))}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">${types.length>1?'From ':''}$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank" aria-label="${ended?'View':'Buy'} ${esc(p.title)} on ViralStyle (opens in a new tab)">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
@@ -516,10 +516,11 @@ def real_image(p):
     return "" if ("icon-thumbnails" in img or "shirt_render" in img) else img
 
 def card(p, eager=False, image_type="", priority=False):
-    image = (p.get("images") or {}).get(image_type) or real_image(p)
+    image = (p.get("images") or {}).get(image_type) or (p.get("images") or {}).get("T-Shirts") or real_image(p)
     types = product_types(p)
-    if image_type in types:
-        types = [image_type] + [t for t in types if t != image_type]
+    pref = image_type if image_type in types else ("T-Shirts" if "T-Shirts" in types else "")
+    if pref:
+        types = [pref] + [t for t in types if t != pref]
     media = f'<img loading="{"eager" if eager else "lazy"}" {"fetchpriority=high " if priority else ""}decoding="async" width="600" height="600" src="{esc(image)}" alt="{esc(display_title(p) + " graphic " + types[0].lower() + " design")}">' 
     price = f'<span class="price">{"From " if len(types) > 1 else ""}{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     ended = str(p.get("status") or "ONLINE").upper() != "ONLINE"
