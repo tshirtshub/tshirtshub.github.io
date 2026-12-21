@@ -785,8 +785,8 @@ def main():
 <h3>Where can I buy these t-shirts?</h3><p class="muted prose">Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle.</p>
 <h3>Are the designs available as hoodies?</h3><p class="muted prose">Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter above to see only hoodies or only t-shirts.</p>
 <h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section></div>"""
-    urls.append(write_page("/", layout(f"{BRAND} | Funny & Viral Graphic T-Shirts, Hoodies & Gifts",
-                                       f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs hourly, secure checkout on ViralStyle.",
+    urls.append(write_page("/", layout(f"{BRAND} | Funny Graphic T-Shirts, Hoodies & Gifts",
+                                       f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs added regularly, secure checkout on ViralStyle.",
                                        "/", home, home_schema, "", splash_images=splash_imgs)))
     urls += listing_pages("/shop/", "Graphic T-Shirts, Hoodies & Unique Gifts",
                           f"Browse funny graphic t-shirts, hoodies, sweatshirts and unique gift designs at {BRAND}. Filter by product and theme, buy securely on ViralStyle.",
