@@ -608,7 +608,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated regularly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/gift-guides/">Gift guides</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and color and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
@@ -682,6 +682,63 @@ CATEGORY_INTROS = {
     "Age": "Birthday milestones and getting-older jokes, worn with pride. Funny age graphic tees for milestone birthdays and senior humor.",
     "Interests": "Retro, vintage, streetwear, science and aesthetic graphics with a distinct style. Statement designs for people who dress like themselves.",
 }
+
+# Gift guides: long-tail landing pages that link real catalog products.
+# Picks are selected from the live catalog by title keywords (fallback:
+# theme category), so hourly sync keeps them current without hand edits.
+# No invented reviews, ratings, sales claims or prices: card prices come
+# from the catalog and checkout stays on ViralStyle.
+GIFT_GUIDES = [
+    {"slug": "funny-cat-and-dog-lover-gifts",
+     "title": "Funny Cat & Dog Lover Gift Shirts",
+     "desc": "Funny cat and dog lover t-shirts and hoodies that make easy gifts for pet people. Real designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["cat", "dog", "kitten", "puppy", "bulldog", "raccoon", "frog"],
+     "category": "Animals",
+     "intro": "Pet people are easy to buy for when the design actually sounds like their animal. These funny cat, dog and critter shirts lean into the chaos, attitude and devotion that pet owners recognise instantly, so the gift feels personal without needing a custom print.",
+     "tips": ["Match the animal first: cat people and dog people rarely swap loyalties, so start with the pet they actually live with.",
+              "Funny beats generic: a design about the pet's behaviour (the stare, the chaos, the coffee) lands better than a plain paw print.",
+              "Hoodies work well for dog walkers and anyone outdoors early; tees suit everyday wear and warmer climates."]},
+    {"slug": "funny-milestone-birthday-shirts",
+     "title": "Funny Milestone Birthday Shirts & Gifts",
+     "desc": "Funny milestone birthday t-shirts for 25th, 40th and big-number birthdays. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["birthday", "40th"],
+     "category": "Age",
+     "intro": "A milestone birthday shirt does two jobs at once: it is the joke at the party and the photo everyone keeps. These designs play on the number itself, which makes them easy to choose when you know the age but not the person's size in anything else.",
+     "tips": ["Check the number in the design matches the birthday being celebrated; milestone humour only works when the age is right.",
+              "Order early: designs are printed to order and US delivery typically takes 7-14 days after printing, so do not leave it to the last week.",
+              "When in doubt on size, a hoodie in their usual size is more forgiving than a fitted tee."]},
+    {"slug": "funny-coffee-lover-gifts",
+     "title": "Funny Coffee Lover Gift Shirts",
+     "desc": "Funny coffee lover t-shirts and hoodies for people who run on caffeine. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["coffee", "caffeine", "espresso"],
+     "category": "Hobbies",
+     "intro": "Coffee humour is a safe gift for coworkers, teachers, nurses on night shifts and anyone who is not fully awake until the first cup. These designs say what coffee drinkers already think every morning, which is exactly why they get worn.",
+     "tips": ["Coworker-safe: keep it about coffee itself rather than anything personal, and it works for Secret Santa and office gifts.",
+              "Pair it with their usual order or a bag of beans if you want the gift to feel bigger without spending much more.",
+              "Mugs exist for some designs too: open the product page to see every available product type before you buy."]},
+]
+GUIDE_BLOCKED = ("fuck", "shit", "bitch", "damn", "hell", "ass ", "sexy", "drunk", "beer", "weed")
+def guide_picks(guide, products, cats, limit=8):
+    import re as _re
+    def clean(p):
+        t = p["title"].lower()
+        return not any(b in t for b in GUIDE_BLOCKED)
+    picks, seen = [], set()
+    for p in products:
+        t = p["title"].lower()
+        if clean(p) and any(_re.search(r"\b" + _re.escape(k) + r"\b", t) for k in guide["keywords"]):
+            key = t[:40]
+            if key not in seen:
+                seen.add(key); picks.append(p)
+        if len(picks) >= limit:
+            return picks
+    for p in cats.get(guide["category"], []) if len(picks) < 4 else []:
+        if clean(p) and p not in picks and p["title"].lower()[:40] not in seen:
+            seen.add(p["title"].lower()[:40]); picks.append(p)
+        if len(picks) >= 4:
+            break
+    return picks
+
 
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type="", sitemap_urls=None):
     urls, total = [], max(1, math.ceil(len(products) / PAGE_SIZE))
@@ -766,6 +823,12 @@ def main():
         for typ in p["product_types"]:
             types.setdefault(typ, []).append(p)
     ordered_types = [(t, types[t]) for t in PRODUCT_TYPE_ORDER if t in types]
+    guides = [(g, guide_picks(g, products, cats)) for g in GIFT_GUIDES]
+    guides = [(g, picks) for g, picks in guides if len(picks) >= 4]
+    guide_of = {}
+    for g, picks in guides:
+        for x in picks:
+            guide_of.setdefault(id(x), g)
     chips = "".join(f'<a class="chip" href="/categories/{slugify(c)}/">{esc(c)}</a>'
                     for c, v in sorted(cats.items(), key=lambda kv: -len(kv[1])))
     type_chips = "".join(f'<a class="chip" href="/types/{slugify(t)}/">{esc(t)}</a>'
@@ -827,6 +890,9 @@ def main():
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section>
 <section style="padding-top:8px"><div class="game-banner"><div><h2>🎮 Find My Shirt</h2><p class="muted">Answer 4 fun taps and we match you with designs from the store. No signup — just play.</p></div><a class="btn" href="/find-my-shirt/">▶ Play now</a></div></section>
+<section style="padding-top:8px"><div class="section-head"><h2>Gift guides</h2><a href="/gift-guides/">All gift guides →</a></div>
+<p class="muted prose">Not sure what to buy? Start with a person, not a product: our gift guides collect real designs for pet lovers, milestone birthdays and coffee drinkers.</p>
+<div class="chips">{''.join(f'<a class="chip" href="/gift-guides/{g["slug"]}/">{esc(g["title"])}</a>' for g, _ in guides)}</div></section>
 <section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
 <p class="muted prose">Looking for a funny gift tee, a bold quote shirt, a retro graphic or a streetwear design? Start with a product type, then narrow by theme. New designs are added hourly and every design checks out securely on ViralStyle, where you choose size and colour.</p>
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div></section>
@@ -918,6 +984,7 @@ def main():
 <li>Secure payment, printing, shipping and buyer support by ViralStyle</li>
 <li>Printed to order; US delivery typically 7–14 days after printing — exact estimate on ViralStyle</li>
 <li>Returns and order help are handled by ViralStyle, the seller and shipper</li></ul>
+{f'<p class="muted">This design is featured in our <a href="/gift-guides/{guide_of[id(p)]["slug"]}/" style="color:var(--accent);font-weight:800">{esc(guide_of[id(p)]["title"])}</a> gift guide.</p>' if id(p) in guide_of else ''}
 </div></div>{f'<section><div class="section-head"><h2>You may also like</h2><a href="/categories/{slugify(p["categories"][0])}/">More {esc(p["categories"][0])} →</a></div><div class="grid">{"".join(card(x) for x in related)}</div></section>' if related else ''}</div>"""
         og_src = p.get("image") or ""
         if "back" in og_src:
@@ -928,6 +995,62 @@ def main():
                  f'<meta property="product:price:currency" content="{esc(p.get("currency", "USD"))}">') if p.get("price") else ""
         urls.append(write_page(p["path"], layout(f"{p['_seo_title']} | {BRAND}", desc, p["path"], body, schema, og,
                                                  og_type="product", extra_head=extra)))
+
+    guide_cards = "".join(
+        f'<div class="step"><h3><a href="/gift-guides/{g["slug"]}/">{esc(g["title"])}</a></h3>'
+        f'<p class="muted">{esc(g["intro"][:180].rsplit(" ", 1)[0])}…</p>'
+        f'<p style="margin-top:14px"><a class="btn secondary" href="/gift-guides/{g["slug"]}/">Read the guide</a></p></div>'
+        for g, _ in guides)
+    guides_index = f"""<div class="wrap"><section><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Gift guides</span></nav>
+<span class="kicker">{esc(BRAND)} gift guides</span><h1>Gift Guides: Funny Shirts for Every Person</h1>
+<p class="muted prose">Buying a graphic tee for someone else is easier when you start with who they are. Each guide below collects real, currently listed designs from the store, explains how to choose between them, and links straight to the exact product pages. Checkout, printing and shipping are handled securely by ViralStyle.</p>
+<div class="steps">{guide_cards}</div>
+<p class="muted prose" style="margin-top:22px">Still stuck? Play <a href="/find-my-shirt/" style="color:var(--accent);font-weight:800">Find My Shirt</a>, browse <a href="/categories/" style="color:var(--accent);font-weight:800">design categories</a>, or see the newest <a href="/shop/" style="color:var(--accent);font-weight:800">graphic t-shirts and hoodies</a>.</p>
+</section></div>"""
+    guides_schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Gift Guides | {BRAND}",
+                      "description": "Gift guides collecting funny graphic t-shirts and hoodies for pet lovers, milestone birthdays and coffee drinkers.",
+                      "url": BASE + "/gift-guides/",
+                      "mainEntity": {"@type": "ItemList", "itemListElement": [
+                          {"@type": "ListItem", "position": i + 1, "url": BASE + f"/gift-guides/{g['slug']}/", "name": g["title"]}
+                          for i, (g, _) in enumerate(guides)]}},
+                     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                         {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                         {"@type": "ListItem", "position": 2, "name": "Gift guides", "item": BASE + "/gift-guides/"}]}]
+    urls.append(write_page("/gift-guides/", layout(f"Gift Guides – Funny Shirts for Every Person | {BRAND}",
+                                                   "Gift guides from Tshirt Hub: funny graphic t-shirts and hoodies for pet lovers, milestone birthdays and coffee drinkers, with honest buying tips.",
+                                                   "/gift-guides/", guides_index, guides_schema)))
+    for g, picks in guides:
+        tips = "".join(f"<li>{esc(t)}</li>" for t in g["tips"])
+        other = "".join(f'<a class="chip" href="/gift-guides/{o["slug"]}/">{esc(o["title"])}</a>' for o, _ in guides if o is not g)
+        body = f"""<div class="wrap"><section><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/gift-guides/">Gift guides</a> › <span aria-current="page">{esc(g["title"])}</span></nav>
+<span class="kicker">{esc(BRAND)} gift guide</span><h1>{esc(g["title"])}</h1>
+<p class="muted prose">{esc(g["intro"])}</p>
+<h2>How to choose</h2><ul class="details prose">{tips}</ul>
+<h2>Designs in this guide</h2>
+<p class="muted prose">Every design below is currently listed in the store. Open a design to see its available product types, then choose size and colour and check out securely on ViralStyle, where the final USD price is confirmed before payment.</p>
+<div class="grid">{''.join(card(x, eager=i < 4, priority=i == 0) for i, x in enumerate(picks))}</div>
+<h2>Before you order</h2>
+<p class="muted prose">Designs are printed to order by ViralStyle, the seller and shipper. US delivery typically takes 7–14 days after printing, and returns or order help are handled by ViralStyle. If the person is hard to buy for, browse the full <a href="/categories/{slugify(g["category"])}/" style="color:var(--accent);font-weight:800">{esc(g["category"])}</a> category or play <a href="/find-my-shirt/" style="color:var(--accent);font-weight:800">Find My Shirt</a> for more matches.</p>
+<h2>More gift guides</h2><div class="chips">{other}</div>
+</section></div>"""
+        schema = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
+                   "description": g["desc"], "url": BASE + f"/gift-guides/{g['slug']}/",
+                   "datePublished": CONTENT_UPDATED, "dateModified": CONTENT_UPDATED,
+                   "author": {"@type": "Organization", "name": BRAND, "url": BASE + "/"},
+                   "publisher": {"@id": BASE + "/#organization"},
+                   "image": (picks[0]["image"] if picks and picks[0].get("image", "").startswith("http") else BASE + "/assets/og-image.jpg"),
+                   "mainEntityOfPage": BASE + f"/gift-guides/{g['slug']}/",
+                   "about": {"@type": "ItemList", "itemListElement": [
+                       {"@type": "ListItem", "position": i + 1, "url": BASE + x["path"], "name": display_title(x)}
+                       for i, x in enumerate(picks)]}},
+                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                      {"@type": "ListItem", "position": 2, "name": "Gift guides", "item": BASE + "/gift-guides/"},
+                      {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE + f"/gift-guides/{g['slug']}/"}]}]
+        og = picks[0]["image"] if picks and picks[0].get("image", "").startswith("http") else ""
+        urls.append(write_page(f"/gift-guides/{g['slug']}/",
+                               layout(f"{g['title']} | {BRAND}", g["desc"], f"/gift-guides/{g['slug']}/",
+                                      body, schema, og, og_type="article")))
 
     quiz_body = f"""<div class="wrap"><section><div class="quiz">
 <span class="kicker">The {esc(BRAND)} game</span>
@@ -1012,8 +1135,10 @@ def main():
         lastmod[f"/categories/{slugify(cat)}/"] = newest(items)
     for typ, items in ordered_types:
         lastmod[f"/types/{slugify(typ)}/"] = newest(items)
-    for u in ("/about/", "/contact/", "/find-my-shirt/"):
+    for u in ("/about/", "/contact/", "/find-my-shirt/", "/gift-guides/"):
         lastmod[u] = CONTENT_UPDATED
+    for g, picks in guides:
+        lastmod[f"/gift-guides/{g['slug']}/"] = max(CONTENT_UPDATED, newest(picks))
     for name, content in sitemap_files(urls, lastmod, catalog_fresh).items():
         (DIST / name).write_text(content, encoding="utf-8")
     # IndexNow (Bing/Yandex): key file + workflow submits the sitemap URL

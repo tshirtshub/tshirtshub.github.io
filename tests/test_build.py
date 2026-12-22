@@ -248,3 +248,20 @@ class RenameGameTest(unittest.TestCase):
         self.assertIn('id="surprise-me"', html)
         self.assertIn("Find My Shirt", build.JS)
         self.assertIn("quiz-share", build.JS)
+
+
+class GiftGuideTest(unittest.TestCase):
+    def test_guides_pick_keyword_products_only(self):
+        products = [
+            {"title": "Funny Cat Design", "categories": ["Animals"]},
+            {"title": "Coffee Chaos Tee", "categories": ["Hobbies"]},
+            {"title": "Random Quote", "categories": ["Animals"]},
+        ]
+        cats = {"Animals": [products[0], products[2]]}
+        picks = build.guide_picks(build.GIFT_GUIDES[0], products, cats)
+        self.assertIn(products[0], picks)
+        self.assertNotIn(products[1], picks)
+        self.assertEqual(len(build.GIFT_GUIDES), 3)
+        html = build.layout("T", "D", "/", "<h1>x</h1>")
+        self.assertIn('href="/gift-guides/"', html)  # footer link, nav unchanged
+        self.assertNotIn('>Gift guides</a></nav>', html)

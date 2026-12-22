@@ -1,5 +1,15 @@
 # STATE — Tshirt Hub storefront (resumable)
 
+## Update 2026-12-22 — Gift guides (Mohamed: improve search + develop store)
+- New /gift-guides/ index + 3 long-tail guides (cat/dog lovers 8 picks,
+  milestone birthday 5, coffee lovers 5), Article+Breadcrumb+ItemList
+  schema, footer + homepage section links (nav unchanged), featured
+  product pages link back to their guide. Picks auto-selected by title
+  keywords each build, so hourly sync keeps guides current; no invented
+  reviews/ratings/sales. Sitemap 571 -> 575 URLs, honest lastmod.
+- 61 tests pass, validate 0 warnings, 616 HTML pages, 27,383 internal
+  links 0 broken. GA4/buy_click/Pinterest claim/splash/nav/filters kept.
+
 ## Update 2026-12-22 — SEO patch (Mohamed approved)
 - Brand H1 + intro on homepage, Organization/WebSite JSON-LD @id anchors
   + description + inLanguage, sameAs Pinterest profile URL, About

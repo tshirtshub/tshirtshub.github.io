@@ -50,6 +50,8 @@ stored as USD.
   combining filters — product type and design theme — plus the
   Find My Shirt game in the filter toolbar. No search, price filter,
   sort or product counts.
+- Gift guides at /gift-guides/ (footer + homepage linked, nav unchanged):
+  3 long-tail guides auto-picking real catalog designs by title keywords.
 - Prominent Pinterest button (header, hero, splash, banner, product, footer)
   labelled **My Pins**, linking to the Created tab in a new tab.
 - Shop: labelled product-type and design-theme filters only, **Clear**
