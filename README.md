@@ -1,4 +1,4 @@
-# T-shirts Hub — zero-cost POD storefront
+# Tshirt Hub — zero-cost POD storefront
 
 Live: https://tshirtshub.github.io/
 Pinterest (Created pins): https://www.pinterest.com/TshirtsHub212/_created/
@@ -9,8 +9,8 @@ with GitHub Actions + GitHub Pages, stdlib-only Python, no build dependencies.
 
 ## Catalog sync (hourly)
 
-`.github/workflows/sync-and-build.yml` runs **every hour at minute 17 UTC**
-(cron `17 * * * *`, plus manual trigger): tests → sync → build → validate →
+`.github/workflows/sync-and-build.yml` runs **every hour at minutes 17 and 47 UTC**
+(crons `17 * * * *` and `47 * * * *`, plus manual trigger): tests → sync → build → validate →
 commit catalog → deploy GitHub Pages. GitHub may delay scheduled runs.
 
 ViralStyle does not expose a public "all campaigns by seller" list, so sync
@@ -45,14 +45,16 @@ stored as USD.
 - Entry splash with real product mockups and an **Enter Shop** button
   (remembered in `localStorage`, Esc closes, Tab is trapped in the dialog,
   background scroll locks, content remains crawlable and visible without JS).
-- Landing page: hero collage, product-type tiles, category tiles, then the
-  full **All designs** catalog grid (first 48, Load more + pagination,
-  type/category/sort filters), how-buying-works, Pinterest banner.
+- Landing page: welcome splash once per session, then the full
+  **All designs** catalog grid (newest first, Load more), with only two
+  combining filters — product type and design theme — plus the
+  Find My Shirt game in the filter toolbar. No search, price filter,
+  sort or product counts.
 - Prominent Pinterest button (header, hero, splash, banner, product, footer)
   labelled **My Pins**, linking to the Created tab in a new tab.
-- Shop: labelled product-type/category/sort filters, obvious **Reset
-  filters**, clear "Showing X of N — page P of T" count, pagination by
-  default, **Load more** while filtering. There is no site search.
+- Shop: labelled product-type and design-theme filters only, **Clear**
+  reset, pagination by default, **Load more** while filtering.
+  There is no site search.
 - Product-type categories (T-Shirts, Hoodies, Mugs, Caps & Hats, etc.) come
   from ViralStyle API products — never guessed from the design title.
   Pinterest-only products stay in Other Products until API data types them.
@@ -90,17 +92,23 @@ links that are not the configured Created URL, stale cadence copy, shop
 filter hooks missing, unsafe buy-link `rel`, search remnants, or missing
 product-type pages/counts.
 
-Next SEO step: submit `https://tshirtshub.github.io/sitemap.xml` in
-Google Search Console.
+SEO state (2026-12-22): brand is **Tshirt Hub** (renamed 2026-12-20;
+old spellings kept as structured-data alternateName). Homepage title is
+brand-first, favicon set is live, Search Console ownership was verified
+2026-12-15 and the sitemap submitted; Google still showed a 6-day-old
+cached result (old title, "GitHub" site name, globe favicon) on
+2026-12-22, so a recrawl is pending. Recheck Search Console and Google
+from 2026-12-23, then about every 3 days. robots.txt advertises only
+sitemap.xml on purpose (txt/feed muddy Search Console fetch status);
+sitemap.txt/feed.xml still exist for other submission routes. IndexNow
+(Bing/Yandex) is submitted by the workflow after deploy.
 
 ## Catalog coverage
 
-491 products (2026-12-15 copyright/broken-link audit; available-as counts
-with matching mockups: T-Shirts 479, Hoodies 188, Long Sleeve 144,
-Sweatshirts 93, Other Products 18, Tank Tops 3, Mugs 1, Caps & Hats 0).
-Discovery: 860 Pinterest pins → 625 pin products/destinations, merged with
-ViralStyle API, collection, known campaigns and marketplace scan; full
-verification checked 1,089 candidates. The seller dashboard total (822)
+549 products on 2026-12-21 evening (Pinterest shirt board 1,009 pins;
+seller dashboard 888 campaigns / 871 active that day). Discovery merges
+Pinterest pins with the ViralStyle API, collection, known campaigns and
+marketplace scan. The seller dashboard total
 includes religion/LGBTQ/copyright exclusions, no-image and duplicate
 campaigns, plus campaigns never pinned/recorded publicly, which are not
 publicly discoverable; adding campaigns to a public ViralStyle collection

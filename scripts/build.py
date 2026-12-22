@@ -10,6 +10,7 @@ from store_common import PRODUCT_TYPE_ORDER, ROOT, categorize, clean_products, l
 CFG = load_json("config.json", {})
 BASE = CFG.get("base_url", "https://tshirtshub.github.io").rstrip("/")
 PIN_URL = CFG.get("pinterest_url", "https://www.pinterest.com/TshirtsHub212/_created/")
+PIN_PROFILE = "https://www.pinterest.com/TshirtsHub212/"
 BRAND = CFG.get("brand", "Tshirt Hub")
 GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
 DIST = ROOT / "dist"
@@ -635,6 +636,22 @@ def catalog_toolbar(products, categories, types, catalog, total_pages):
 <div class="filter-actions"><p id="count" role="status" aria-live="polite">All designs</p></div>
 """
 
+CATEGORY_INTROS = {
+    "Funny & Quotes": "Sarcastic one-liners, savage comebacks and quote tees that say it so you do not have to. These funny graphic t-shirts and hoodies make easy gifts for anyone with a sharp sense of humor.",
+    "Animals": "Cats, dogs, raccoons, frogs and other creatures with big personalities, printed on graphic tees and hoodies. A go-to gift for pet lovers and animal people of every kind.",
+    "Family & Relationships": "Mom, dad, grandma, auntie, couples and favorite-child designs made for family photos, reunions and thoughtful gifts. Matching and milestone tees for the people closest to you.",
+    "Holidays & Events": "Christmas, Halloween, Thanksgiving and celebration designs that arrive ready for the season. Festive graphic tees and hoodies for parties, photos and holiday gifts.",
+    "Occupations": "Nurses, teachers, drivers, mechanics and other hard-working professions, celebrated with pride and a little humor. Work-life graphic tees that make great coworker gifts.",
+    "Sports": "Football, boxing, gym and game-day energy on graphic tees and hoodies. Designs for players, fans and anyone who lives for the next match.",
+    "Entertainment": "Music, gaming, anime, movies and pop-culture inspired graphics for fans. Bold statement tees and hoodies that start conversations.",
+    "Places": "City, state and hometown pride designs, from Texas to New York and beyond. Souvenir-style graphic tees for locals, travelers and anyone missing home.",
+    "Awareness & Beliefs": "Designs that speak up: rights, kindness, mental health and causes people care about. Wear the message on a graphic tee or hoodie.",
+    "Hobbies": "Coffee, fishing, reading, cooking and the pastimes that make weekends better. Hobby graphic tees and hoodies for enthusiasts and gift-givers.",
+    "Schools & Colleges": "Student life, graduation and classroom humor on graphic tees and hoodies. Gifts for students, teachers and proud graduates.",
+    "Age": "Birthday milestones and getting-older jokes, worn with pride. Funny age graphic tees for milestone birthdays and senior humor.",
+    "Interests": "Retro, vintage, streetwear, science and aesthetic graphics with a distinct style. Statement designs for people who dress like themselves.",
+}
+
 def listing_pages(base_path, title, desc, products, intro, categories=None, types=None, catalog=None, image_type="", sitemap_urls=None):
     urls, total = [], max(1, math.ceil(len(products) / PAGE_SIZE))
     for page in range(1, total + 1):
@@ -756,11 +773,13 @@ def main():
                       + f'<span>{esc(t)}</span></a>')
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
+        {"@type": "Organization", "@id": BASE + "/#organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
          "logo": BASE + "/assets/icon-512.png",
-         "sameAs": [PIN_URL, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
-        {"@type": "WebSite", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
-         "publisher": {"@type": "Organization", "name": BRAND}},
+         "description": "Tshirt Hub is an online storefront for funny, viral and quote graphic t-shirts, hoodies, sweatshirts, mugs and gifts, printed to order by ViralStyle.",
+         "sameAs": [PIN_PROFILE, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
+        {"@type": "WebSite", "@id": BASE + "/#website", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
+         "description": "Shop funny graphic t-shirts, hoodies and unique gifts at Tshirt Hub. New designs are added hourly.",
+         "inLanguage": "en", "publisher": {"@id": BASE + "/#organization"}},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "Where can I buy these t-shirts?",
              "acceptedAnswer": {"@type": "Answer", "text": "Each design links to its ViralStyle product page, where you choose size and color and pay securely. Printing and shipping are handled by ViralStyle."}},
@@ -770,8 +789,8 @@ def main():
              "acceptedAnswer": {"@type": "Answer", "text": "The catalog syncs hourly with new designs, and the newest designs are shown first."}}]}]}
     home = f"""<div class="wrap">
 <section id="all-designs" style="padding-top:28px"><span class="kicker">Updated hourly</span>
-<h1 style="margin:8px 0 6px">Funny &amp; Viral Graphic T-Shirts</h1>
-<p class="muted prose" style="margin:0">All designs in one place: unique funny t-shirts, quote tees, streetwear graphics, hoodies, sweatshirts, mugs and more. Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
+<h1 style="margin:8px 0 6px">Tshirt Hub — Funny &amp; Viral Graphic T-Shirts</h1>
+<p class="muted prose" style="margin:0">Welcome to Tshirt Hub, where all designs live in one place: unique funny t-shirts, quote tees, streetwear graphics, hoodies, sweatshirts, mugs and more. Choose a product type and a design theme — the designs below update instantly. Buy securely on ViralStyle.</p>
 {catalog_toolbar(products, sorted(c for c, v in cats.items() if len(v) >= 5), [t for t, _ in ordered_types], products, max(1, math.ceil(len(products) / PAGE_SIZE)))}
 <div class="grid" id="grid" data-catalog-src="/assets/catalog.json?v={CATALOG_V}">{''.join(card(p, eager=i<4, priority=i==0) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
@@ -806,7 +825,7 @@ def main():
     for cat, items in sorted(cats.items()):
         urls += listing_pages(f"/categories/{slugify(cat)}/", f"{cat} T-Shirts",
                               f"Shop {cat.lower()} graphic t-shirts and hoodies at {BRAND}. Unique prints, secure checkout on ViralStyle.",
-                              items, f"Browse {cat.lower()} t-shirt and hoodie designs — funny, bold and gift-ready graphics, updated hourly.")
+                              items, CATEGORY_INTROS.get(cat, f"Browse {cat.lower()} t-shirt and hoodie designs — funny, bold and gift-ready graphics, updated hourly."))
     for typ, items in ordered_types:
         urls += listing_pages(f"/types/{slugify(typ)}/", f"Graphic {typ}",
                               f"Shop graphic {typ.lower()} with funny, viral and quote designs at {BRAND}. Secure checkout on ViralStyle.",
@@ -850,7 +869,7 @@ def main():
                    **({"offers": {"@type": "Offer", "url": p["url"], "priceCurrency": p.get("currency", "USD"),
                                   "price": f"{float(p['price']):.2f}",
                                   "availability": "https://schema.org/InStock" if str(p.get("status") or "ONLINE").upper() == "ONLINE" else "https://schema.org/OutOfStock",
-                                  "itemCondition": "https://schema.org/NewCondition", "priceValidUntil": "2027-12-31", "seller": {"@type": "Organization", "name": BRAND}}} if p.get("price") else {})},
+                                  "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "ViralStyle", "url": "https://viralstyle.com"}}} if p.get("price") else {})},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                       {"@type": "ListItem", "position": 2, "name": p["product_type"],
@@ -900,6 +919,7 @@ def main():
     about = f"""<div class="wrap"><section><div class="prose"><h1>About {BRAND}</h1>
 <p class="muted">{BRAND} collects funny, viral, quote and streetwear graphic tee designs in one organized storefront, updated hourly from the public ViralStyle catalog.</p>
 <h2>How buying works</h2><p class="muted">Every Buy button opens the exact design on ViralStyle. There you choose size and color and complete secure checkout. ViralStyle handles payment, printing, shipping and buyer support, and confirms the final USD price before you pay.</p>
+<h2>One store, a few spellings</h2><p class="muted">People also search for us as T-shirts Hub or Tshirts Hub — it is the same {BRAND} store. Start with our <a href="/categories/" style="color:var(--accent);font-weight:800">design categories</a> or browse by <a href="/types/t-shirts/" style="color:var(--accent);font-weight:800">graphic t-shirts</a> and <a href="/types/hoodies/" style="color:var(--accent);font-weight:800">hoodies</a>.</p>
 <h2>New designs</h2><p class="muted">The catalog syncs automatically every hour, so new and relaunched designs appear here without manual listing work. </p></div>
 <div class="steps">
 <div class="step"><b>1</b><h3>Pick a design</h3><p class="muted">Browse product types and categories here at {BRAND}.</p></div>
@@ -910,7 +930,7 @@ def main():
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     about_schema = {"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "url": BASE + "/about/",
                     "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
-                                   "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_URL]}}
+                                   "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_PROFILE]}}
     urls.append(write_page("/about/", layout(f"About {BRAND} – Graphic Tee Store", f"About {BRAND}, the funny and viral graphic t-shirt store, and how buying tees and hoodies through ViralStyle works.", "/about/", about, about_schema)))
 
     contact = f"""<div class="wrap"><section><div class="prose"><span class="kicker">Custom design requests</span>

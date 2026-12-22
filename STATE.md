@@ -1,4 +1,19 @@
-# STATE — T-shirts Hub storefront (resumable)
+# STATE — Tshirt Hub storefront (resumable)
+
+## Update 2026-12-22 — SEO patch (Mohamed approved)
+- Brand H1 + intro on homepage, Organization/WebSite JSON-LD @id anchors
+  + description + inLanguage, sameAs Pinterest profile URL, About
+  spelling-variants sentence with category/type links, unique category
+  intros, removed invented priceValidUntil (seller = ViralStyle).
+- robots.txt keeps ONLY sitemap.xml by design (validate-enforced;
+  txt/feed muddy Search Console fetch status).
+- Catalog 549 products (2026-12-21), Pinterest board 1,009 pins,
+  hourly sync :17/:47 UTC, splash once/session, nav
+  Shop/Categories/Contact/About, only type+theme filters, My Pins.
+- Google 2026-12-22: domain + quoted brand #1, unquoted brand not in
+  first 17, 6-day-old cache (old title/GitHub/globe). Search Console
+  recheck from 2026-12-23 as rolsnik601@gmail.com.
+- Older sections below are historical build log, not current state.
 
 Last updated: 2026-12-14 (build run 2 — best local version pass)
 
