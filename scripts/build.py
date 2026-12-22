@@ -17,6 +17,10 @@ GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
 # a p:domain_verify meta value). Empty until Mohamed completes that flow;
 # never invent a value.
 PINTEREST_CLAIM_CODE = CFG.get("pinterest_claim_code", "")
+# GA4 measurement ID (Mohamed approved free GA4 22 Dec 2026). Empty = no
+# analytics snippet emitted. No personal data is sent; buy_click carries
+# only the public product title and ViralStyle URL.
+GA4_MEASUREMENT_ID = CFG.get("ga4_measurement_id", "")
 ALT_NAMES = ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub",
              "Tshirts Hub", "tshirtshub.github.io"]
 # Last significant edit to static page copy (About/Contact/game). Bump by
@@ -441,6 +445,16 @@ try{const r=new URLSearchParams(location.search).get('r');
 if(r){const parts=r.split('-').filter(Boolean);const valid=QUESTIONS.flatMap(q=>q.opts.map(o=>o[1]));
 if(parts.length&&parts.every(x=>valid.includes(x))){answers.push(...parts);step=QUESTIONS.length;bar.style.width='100%';showResults();}else render();}
 else render();}catch(e){render();}}
+
+document.addEventListener('click',e=>{
+const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+if(!a||typeof window.gtag!=='function')return;
+let u;try{u=new URL(a.href);}catch(err){return;}
+if(u.hostname!=='viralstyle.com'&&!u.hostname.endsWith('.viralstyle.com'))return;
+const card=a.closest('.card');
+const titleEl=(card&&card.querySelector('h3'))||document.querySelector('h1');
+const title=titleEl?titleEl.textContent.trim().slice(0,200):'';
+window.gtag('event','buy_click',{product_title:title,link_url:a.href,page_path:location.pathname});});
 """
 
 CSS_V=hashlib.sha256(CSS.encode()).hexdigest()[:10]
@@ -565,8 +579,14 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
                            if path == "/" and GOOGLE_SITE_VERIFICATION else "")
     if path == "/" and PINTEREST_CLAIM_CODE:
         google_verification += f'<meta name="p:domain_verify" content="{esc(PINTEREST_CLAIM_CODE)}" />'
+    ga4 = ""
+    if GA4_MEASUREMENT_ID:
+        gid = esc(GA4_MEASUREMENT_ID)
+        ga4 = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+               f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}"
+               f"gtag('js',new Date());gtag('config','{gid}');</script>")
     return f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}{ga4}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
 {f'<link rel="canonical" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
 <meta property="og:locale" content="en_US"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">

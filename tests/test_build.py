@@ -79,6 +79,16 @@ class RenderTest(unittest.TestCase):
         self.assertIn('property="og:site_name" content="Tshirt Hub"', html)
         self.assertNotIn("p:domain_verify", html)  # empty claim code emits nothing
 
+    def test_ga4_snippet_all_pages_and_buy_click(self):
+        self.assertEqual(build.GA4_MEASUREMENT_ID, "G-M3GRN91VV4")
+        for path in ("/", "/shop/"):
+            html = build.layout("Tshirt Hub", "Browse.", path, "<h1>Home</h1>")
+            head = html.split("</head>", 1)[0]
+            self.assertIn("googletagmanager.com/gtag/js?id=G-M3GRN91VV4", head)
+            self.assertIn("gtag('config','G-M3GRN91VV4')", head)
+        self.assertIn("buy_click", build.JS)
+        self.assertIn("viralstyle.com", build.JS)
+
     def test_eager_card_and_contact_nav(self):
         self.assertIn('loading="eager"', build.card(PRODUCT, eager=True))
         html = build.layout("Contact | T-shirts Hub", "Contact.", "/contact/", "<h1>Contact</h1>")
