@@ -261,7 +261,17 @@ class GiftGuideTest(unittest.TestCase):
         picks = build.guide_picks(build.GIFT_GUIDES[0], products, cats)
         self.assertIn(products[0], picks)
         self.assertNotIn(products[1], picks)
-        self.assertEqual(len(build.GIFT_GUIDES), 3)
+        self.assertEqual(len(build.GIFT_GUIDES), 9)
         html = build.layout("T", "D", "/", "<h1>x</h1>")
         self.assertIn('href="/gift-guides/"', html)  # footer link, nav unchanged
         self.assertNotIn('>Gift guides</a></nav>', html)
+
+
+class ImageSitemapTest(unittest.TestCase):
+    def test_image_entries_valid_xml(self):
+        import xml.etree.ElementTree as ET
+        files = build.sitemap_files(["/products/a-b/"], {}, "2026-12-22",
+            {"/products/a-b/": ("https://assets.viralstyle.com/x.jpg", "A & B")})
+        ET.fromstring(files["sitemap.xml"])
+        self.assertIn("<image:loc>https://assets.viralstyle.com/x.jpg</image:loc>", files["sitemap.xml"])
+        self.assertIn("A &amp; B", files["sitemap.xml"])

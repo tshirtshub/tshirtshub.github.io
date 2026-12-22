@@ -462,7 +462,7 @@ JS_V=hashlib.sha256(JS.encode()).hexdigest()[:10]
 
 def esc(x): return html.escape(str(x or ""), quote=True)
 
-def sitemap_files(paths, lastmod, catalog_fresh):
+def sitemap_files(paths, lastmod, catalog_fresh, images=None):
     """XML sitemap plus text/Atom alternates Google also accepts.
 
     Search Console reported "Couldn't fetch" for the valid XML sitemap on
@@ -471,9 +471,13 @@ def sitemap_files(paths, lastmod, catalog_fresh):
     """
     absolute = [BASE + u for u in paths]
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for u in paths:
-        xml.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod></url>")
+        img = (images or {}).get(u)
+        img_xml = (f"<image:image><image:loc>{esc(img[0])}</image:loc>"
+                   f"<image:title>{esc(img[1])}</image:title></image:image>") if img else ""
+        xml.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod>{img_xml}</url>")
     xml.append("</urlset>")
     atom = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<feed xmlns="http://www.w3.org/2005/Atom">',
@@ -716,8 +720,63 @@ GIFT_GUIDES = [
      "tips": ["Coworker-safe: keep it about coffee itself rather than anything personal, and it works for Secret Santa and office gifts.",
               "Pair it with their usual order or a bag of beans if you want the gift to feel bigger without spending much more.",
               "Mugs exist for some designs too: open the product page to see every available product type before you buy."]},
+
+    {"slug": "retro-vintage-graphic-shirts",
+     "title": "Retro & Vintage Graphic Shirt Gifts",
+     "desc": "Retro and vintage graphic t-shirts and hoodies with old-school style. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["retro", "vintage"],
+     "category": "Interests",
+     "intro": "Retro and vintage graphics work as gifts because the style does the talking: faded ink, old-school lettering and throwback artwork suit almost anyone, whatever their age. These designs lean into that worn-in look on purpose, so they pair easily with jeans and everyday outfits.",
+     "tips": ["Vintage-style prints are meant to look slightly faded; that distressed finish is part of the design, not a printing fault.",
+              "Match the era to the person: 80s arcade and varsity styles read playful, while vintage typography reads more classic.",
+              "A hoodie version makes a strong gift for cooler months; open the design to see every product type it comes in."]},
+    {"slug": "funny-gamer-gift-shirts",
+     "title": "Funny Gamer Gift Shirts",
+     "desc": "Funny gamer t-shirts and hoodies for video game and arcade fans. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["gamer", "gaming", "arcade", "pixel"],
+     "category": "Entertainment",
+     "intro": "Gamers wear their hobby proudly, and a funny gaming shirt is an easy win for birthdays and holidays. These designs nod to arcade classics, pixel art and the phrases every player recognises, without needing to know which exact game they are playing this month.",
+     "tips": ["Retro arcade and pixel-art designs suit older gamers; bold gamer slogans suit younger players and streamers.",
+              "Check the wording: inside jokes land best when they match the games they actually play.",
+              "Hoodies are the classic gaming uniform for long sessions and cold rooms."]},
+    {"slug": "funny-mom-gift-shirts",
+     "title": "Funny Mom Gift Shirts",
+     "desc": "Funny mom t-shirts and hoodies for Mother's Day, birthdays and family photos. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["mom", "mama", "mother"],
+     "category": "Family & Relationships",
+     "intro": "A funny mom shirt says the quiet part out loud: the rules, the wooden spoon, the final season of school runs. These designs make warm, funny gifts for Mother's Day, birthdays and family photos, and they get worn long after the occasion.",
+     "tips": ["Pick the joke that sounds like her: strict-mom humour, proud-mom designs and grandma-adjacent jokes each suit a different mother.",
+              "Order early for Mother's Day: designs are printed to order and US delivery typically takes 7-14 days after printing.",
+              "Matching family designs photograph well if you are buying for a reunion or holiday picture."]},
+    {"slug": "funny-dad-gift-shirts",
+     "title": "Funny Dad Gift Shirts",
+     "desc": "Funny dad t-shirts and hoodies for Father's Day and birthdays. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["dad", "father"],
+     "category": "Family & Relationships",
+     "intro": "Dad humour is its own genre, and a funny dad shirt is the safest Father's Day and birthday gift there is. These designs cover proud dads, girl dads, skeleton-dad jokes and the classic dad moves everyone recognises.",
+     "tips": ["Match the joke to his style: proud and sentimental, dry and sarcastic, or full dad-joke energy.",
+              "Order early for Father's Day: printed to order, with US delivery typically 7-14 days after printing.",
+              "When unsure on size, a hoodie in his usual size is more forgiving than a fitted tee."]},
+    {"slug": "funny-work-and-teacher-gift-shirts",
+     "title": "Funny Work & Teacher Gift Shirts",
+     "desc": "Funny work, office and teacher t-shirts and hoodies for coworkers and educators. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["teacher", "teaching", "office", "work", "job"],
+     "category": "Occupations",
+     "intro": "Work humour is the gift coworkers actually wear: meeting jokes, office truths and teacher designs that say what the staff room is thinking. These shirts work for Secret Santa, teacher appreciation, retirements and anyone surviving another work week.",
+     "tips": ["Keep coworker gifts about the job itself, not the person, so the joke stays friendly in the office.",
+              "Teacher designs make easy appreciation and end-of-school-year gifts; check the wording fits their classroom.",
+              "For retirements, pair the shirt with a card from the whole team for a bigger effect."]},
+    {"slug": "music-lover-gift-shirts",
+     "title": "Music Lover Gift Shirts",
+     "desc": "Music lover t-shirts and hoodies: rock, band and retro music graphics. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["music", "rock", "band", "guitar"],
+     "category": "Entertainment",
+     "intro": "Music fans collect shirts the way they collect songs. These rock, band and retro music graphics suit concert-goers, marching-band families and anyone whose personality is at least partly a playlist.",
+     "tips": ["Vintage rock graphics suit classic-rock fans; marching-band designs are made for band parents and students.",
+              "A hoodie version works for outdoor concerts and evening gigs.",
+              "Open the design to see every product type and colour before you buy."]},
 ]
-GUIDE_BLOCKED = ("fuck", "shit", "bitch", "damn", "hell", "ass ", "sexy", "drunk", "beer", "weed")
+GUIDE_BLOCKED = ("fuck", "shit", "bitch", "damn", "hell", "ass ", "sexy", "drunk", "beer", "weed", "dong", "kill", "fight")
 def guide_picks(guide, products, cats, limit=8):
     import re as _re
     def clean(p):
@@ -891,7 +950,7 @@ def main():
 </section>
 <section style="padding-top:8px"><div class="game-banner"><div><h2>🎮 Find My Shirt</h2><p class="muted">Answer 4 fun taps and we match you with designs from the store. No signup — just play.</p></div><a class="btn" href="/find-my-shirt/">▶ Play now</a></div></section>
 <section style="padding-top:8px"><div class="section-head"><h2>Gift guides</h2><a href="/gift-guides/">All gift guides →</a></div>
-<p class="muted prose">Not sure what to buy? Start with a person, not a product: our gift guides collect real designs for pet lovers, milestone birthdays and coffee drinkers.</p>
+<p class="muted prose">Not sure what to buy? Start with a person, not a product: our gift guides collect real designs for pet lovers, moms, dads, gamers, music fans and more.</p>
 <div class="chips">{''.join(f'<a class="chip" href="/gift-guides/{g["slug"]}/">{esc(g["title"])}</a>' for g, _ in guides)}</div></section>
 <section style="padding-top:8px"><h2>Shop graphic tees by product &amp; theme</h2>
 <p class="muted prose">Looking for a funny gift tee, a bold quote shirt, a retro graphic or a streetwear design? Start with a product type, then narrow by theme. New designs are added hourly and every design checks out securely on ViralStyle, where you choose size and colour.</p>
@@ -910,7 +969,8 @@ def main():
                           sorted(c for c, v in cats.items() if len(v) >= 5), [t for t, _ in ordered_types], products)
     cat_body = f"""<div class="wrap"><section><h1>Product Types &amp; Categories</h1><p class="muted prose">Shop by the actual product — hoodies, mugs, caps and more where available — or by design theme.</p>
 <h2>Shop by product type</h2><div class="cat-grid">{type_tiles()}</div></section>
-<section style="padding-top:8px"><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section></div>"""
+<section style="padding-top:8px"><h2>Shop by category</h2><div class="cat-grid">{cat_tiles()}</div></section>
+<section style="padding-top:8px"><h2>Gift guides</h2><p class="muted prose">Buying for someone else? Start with a person: our gift guides collect real designs with honest buying tips.</p><div class="chips">{''.join(f'<a class="chip" href="/gift-guides/{g["slug"]}/">{esc(g["title"])}</a>' for g, _ in guides)}</div></section></div>"""
     cat_schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "T-Shirt Categories & Product Types",
                    "description": f"Browse {BRAND} graphic t-shirt categories and product types.", "url": BASE + "/categories/"},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -1008,7 +1068,7 @@ def main():
 <p class="muted prose" style="margin-top:22px">Still stuck? Play <a href="/find-my-shirt/" style="color:var(--accent);font-weight:800">Find My Shirt</a>, browse <a href="/categories/" style="color:var(--accent);font-weight:800">design categories</a>, or see the newest <a href="/shop/" style="color:var(--accent);font-weight:800">graphic t-shirts and hoodies</a>.</p>
 </section></div>"""
     guides_schema = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Gift Guides | {BRAND}",
-                      "description": "Gift guides collecting funny graphic t-shirts and hoodies for pet lovers, milestone birthdays and coffee drinkers.",
+                      "description": "Gift guides collecting funny graphic t-shirts and hoodies for pet lovers, moms, dads, gamers, music fans, retro style and more.",
                       "url": BASE + "/gift-guides/",
                       "mainEntity": {"@type": "ItemList", "itemListElement": [
                           {"@type": "ListItem", "position": i + 1, "url": BASE + f"/gift-guides/{g['slug']}/", "name": g["title"]}
@@ -1017,7 +1077,7 @@ def main():
                          {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                          {"@type": "ListItem", "position": 2, "name": "Gift guides", "item": BASE + "/gift-guides/"}]}]
     urls.append(write_page("/gift-guides/", layout(f"Gift Guides – Funny Shirts for Every Person | {BRAND}",
-                                                   "Gift guides from Tshirt Hub: funny graphic t-shirts and hoodies for pet lovers, milestone birthdays and coffee drinkers, with honest buying tips.",
+                                                   "Gift guides from Tshirt Hub: funny graphic t-shirts and hoodies for pet lovers, moms, dads, gamers, music fans and retro style, with honest buying tips.",
                                                    "/gift-guides/", guides_index, guides_schema)))
     for g, picks in guides:
         tips = "".join(f"<li>{esc(t)}</li>" for t in g["tips"])
@@ -1046,7 +1106,12 @@ def main():
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                       {"@type": "ListItem", "position": 2, "name": "Gift guides", "item": BASE + "/gift-guides/"},
-                      {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE + f"/gift-guides/{g['slug']}/"}]}]
+                      {"@type": "ListItem", "position": 3, "name": g["title"], "item": BASE + f"/gift-guides/{g['slug']}/"}]},
+                  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                      {"@type": "Question", "name": "Where do I buy these designs?",
+                       "acceptedAnswer": {"@type": "Answer", "text": "Each design links to its ViralStyle product page, where you choose size and colour and pay securely. ViralStyle handles printing, shipping and buyer support."}},
+                      {"@type": "Question", "name": "How long does delivery take?",
+                       "acceptedAnswer": {"@type": "Answer", "text": "Designs are printed to order. US delivery typically takes 7-14 days after printing; the exact estimate is shown on ViralStyle before checkout."}}]}]
         og = picks[0]["image"] if picks and picks[0].get("image", "").startswith("http") else ""
         urls.append(write_page(f"/gift-guides/{g['slug']}/",
                                layout(f"{g['title']} | {BRAND}", g["desc"], f"/gift-guides/{g['slug']}/",
@@ -1139,7 +1204,12 @@ def main():
         lastmod[u] = CONTENT_UPDATED
     for g, picks in guides:
         lastmod[f"/gift-guides/{g['slug']}/"] = max(CONTENT_UPDATED, newest(picks))
-    for name, content in sitemap_files(urls, lastmod, catalog_fresh).items():
+    sitemap_images = {p["path"]: (p["image"], display_title(p)) for p in products
+                      if (p.get("image") or "").startswith("http")}
+    for g, picks in guides:
+        if picks and (picks[0].get("image") or "").startswith("http"):
+            sitemap_images[f"/gift-guides/{g['slug']}/"] = (picks[0]["image"], g["title"])
+    for name, content in sitemap_files(urls, lastmod, catalog_fresh, sitemap_images).items():
         (DIST / name).write_text(content, encoding="utf-8")
     # IndexNow (Bing/Yandex): key file + workflow submits the sitemap URL
     # list after deploy so new product pages are discovered fast.

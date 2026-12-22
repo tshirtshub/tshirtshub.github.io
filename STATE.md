@@ -1,5 +1,15 @@
 # STATE — Tshirt Hub storefront (resumable)
 
+## Update 2026-12-22 — Guides batch 2 + image sitemap (Mohamed: keep developing)
+- 6 new gift guides (retro/vintage 8, music 8, work/teacher 7, gamer 4,
+  mom 4, dad 4 picks; nurses skipped: only 1 real pick) = 9 guides total,
+  auto-picked, profanity/alcohol filtered, FAQPage schema added to guides,
+  guide chips on /categories/, product pages link back to their guide.
+- Image sitemap entries in sitemap.xml: 558 image entries (549 products
+  + 9 guides), valid XML, honest lastmod unchanged.
+- 62 tests pass, validate 0 warnings, 622 HTML pages, sitemap 581 URLs,
+  27,743 internal links 0 broken. GA4/buy_click/Pinterest claim kept.
+
 ## Update 2026-12-22 — Gift guides (Mohamed: improve search + develop store)
 - New /gift-guides/ index + 3 long-tail guides (cat/dog lovers 8 picks,
   milestone birthday 5, coffee lovers 5), Article+Breadcrumb+ItemList
