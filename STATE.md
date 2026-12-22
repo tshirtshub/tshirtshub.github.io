@@ -1,5 +1,19 @@
 # STATE — Tshirt Hub storefront (resumable)
 
+## Update 2026-12-22 — Batch 3 (Mohamed: don't stop, be better than everyone)
+- Favorites (heart on every card + product page, localStorage th-favorites,
+  /favorites/ noindex page, no account), recently viewed (th-recent,
+  homepage section, max 4 shown), product share + copy link, image zoom
+  dialog, mobile sticky buy bar, related products scored by shared title
+  words + product types instead of rotation.
+- New honest help pages in sitemap: /size-guide/ (exact chart on ViralStyle,
+  no invented measurements) and /shipping-returns/ (printed to order,
+  US 7-14 days after printing, ViralStyle seller/shipper, FAQ schema).
+  Footer links only; nav Shop/Categories/Contact/About unchanged.
+- 63 tests pass, validate 0 warnings, 625 HTML pages, sitemap 583 URLs,
+  31,348 internal links 0 broken. GA4/buy_click/Pinterest claim/splash/
+  filters/My Pins/exclusions kept. $0.
+
 ## Update 2026-12-22 — Guides batch 2 + image sitemap (Mohamed: keep developing)
 - 6 new gift guides (retro/vintage 8, music 8, work/teacher 7, gamer 4,
   mom 4, dad 4 picks; nurses skipped: only 1 real pick) = 9 guides total,

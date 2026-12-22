@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the static Tshirt Hub storefront into dist/. Stdlib only."""
-import hashlib, html, json, math, shutil, sys
+import hashlib, html, json, math, re, shutil, sys
 from datetime import date
 from pathlib import Path
 
@@ -291,6 +291,22 @@ footer .logo{font-size:1.24rem}
 .quiz-opt small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
 .quiz-actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}
 @media(max-width:640px){.quiz-opts{grid-template-columns:1fr}.toolbar-game .btn{flex:1 1 auto}.toolbar-game .game-label{flex:1 1 100%}}
+.card{position:relative}.fav-btn{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(10,13,20,.82);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+.fav-btn[aria-pressed="true"]{color:#ff5c7a;border-color:#ff5c7a}
+.fav-btn:hover,.fav-btn:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.product-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}
+.product-actions .btn{min-height:48px}
+.zoom-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:24px}
+.zoom-hint{color:var(--muted);font-size:.88rem;font-weight:700;margin:10px 2px 0}
+#zoom-dialog{border:1px solid var(--line);border-radius:22px;background:#0d111c;color:var(--text);padding:14px;max-width:min(94vw,860px);width:100%}
+#zoom-dialog::backdrop{background:rgba(0,0,0,.82)}
+#zoom-dialog img{width:100%;height:auto;border-radius:14px}
+.sticky-buy{display:none}
+@media(max-width:760px){.sticky-buy{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;align-items:center;gap:12px;background:rgba(13,17,28,.96);border:1px solid #3d4c70;border-radius:18px;padding:10px 12px;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.sticky-buy .sb-price{font-weight:900;color:var(--accent);white-space:nowrap}
+.sticky-buy .btn{flex:1;min-height:50px;padding:12px 10px}
+body{padding-bottom:78px}}
 @media(prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 *,*::before,*::after{transition:none!important;animation:none!important}
@@ -339,7 +355,7 @@ function card(p,index=0){const types=p.product_types&&p.product_types.length?p.p
 const wanted=state.type;const pref=wanted&&types.includes(wanted)?wanted:(types.includes('T-Shirts')?'T-Shirts':null);const displayTypes=pref?[pref,...types.filter(t=>t!==pref)]:types;const shownImage=(wanted&&p.images&&p.images[wanted])||(p.images&&p.images['T-Shirts'])||p.image;
 const media=`<img loading="${index<4?'eager':'lazy'}" decoding="async" width="600" height="600" src="${esc(shownImage)}" alt="${esc(p.title+' graphic '+(displayTypes[0]||'t-shirt').toLowerCase()+' design')}">`;
 const ended=p.status&&p.status!=='ONLINE';
-return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><a class="thumb" href="${esc(p.path)}" tabindex="-1" aria-hidden="true">${media}</a><div class="body"><span class="cat">${esc(p.categories[0]||'Graphic Designs')} · ${esc(displayTypes.join(' · '))}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">${types.length>1?'From ':''}$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank" aria-label="${ended?'View':'Buy'} ${esc(p.title)} on ViralStyle (opens in a new tab)">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
+return `<article class="card" style="--i:${Math.min(window.__cardIndex++||0,15)}"><button type="button" class="fav-btn" aria-pressed="false" aria-label="Save ${esc(p.title)} to favorites" data-path="${esc(p.path)}" data-title="${esc(p.title)}" data-image="${esc(shownImage)}" data-url="${esc(p.url)}" data-price="${p.price||''}" data-category="${esc(p.categories[0]||'')}" data-type="${esc(displayTypes[0]||'')}" data-types="${esc(types.join('|'))}" data-status="${esc(p.status||'ONLINE')}">\u2661</button><a class="thumb" href="${esc(p.path)}" tabindex="-1" aria-hidden="true">${media}</a><div class="body"><span class="cat">${esc(p.categories[0]||'Graphic Designs')} · ${esc(displayTypes.join(' · '))}</span>${ended?`<span class="status ended">${esc(p.status)}</span>`:''}<h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>${p.price?`<span class="price">${types.length>1?'From ':''}$${Number(p.price).toFixed(2)}</span>`:'<span class="price" aria-hidden="true"></span>'}<a class="btn buy" href="${esc(p.url)}" rel="nofollow sponsored noopener" target="_blank" aria-label="${ended?'View':'Buy'} ${esc(p.title)} on ViralStyle (opens in a new tab)">${ended?'View on ViralStyle':'Buy on ViralStyle'}</a></div></article>`;}
 const originalGrid=grid?grid.innerHTML:'',originalCount=count?count.textContent:'';
 let filteredRows=[],shownCount=48,filtering=false,applySeq=0,renderedCount=0;
 function renderFiltered(append=false){window.__cardIndex=append?renderedCount:0;
@@ -446,6 +462,35 @@ if(r){const parts=r.split('-').filter(Boolean);const valid=QUESTIONS.flatMap(q=>
 if(parts.length&&parts.every(x=>valid.includes(x))){answers.push(...parts);step=QUESTIONS.length;bar.style.width='100%';showResults();}else render();}
 else render();}catch(e){render();}}
 
+const storeGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return[];}};
+const storeSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const favData=el=>({path:el.dataset.path,title:el.dataset.title,image:el.dataset.image,url:el.dataset.url,price:el.dataset.price?Number(el.dataset.price):null,categories:[el.dataset.category||'Graphic Designs'],product_type:el.dataset.type||'T-Shirts',product_types:(el.dataset.types||el.dataset.type||'T-Shirts').split('|'),status:el.dataset.status||'ONLINE'});
+function paintFavs(){const favs=storeGet('th-favorites');const paths=new Set(favs.map(x=>x.path));
+document.querySelectorAll('.fav-btn').forEach(b=>{const on=paths.has(b.dataset.path);b.setAttribute('aria-pressed',on?'true':'false');const label=(on?'\u2665':'\u2661')+(b.style.position==='static'?(on?' Saved':' Save'):'');if(b.textContent!==label)b.textContent=label;b.setAttribute('aria-label',(on?'Remove ':'Save ')+b.dataset.title+(on?' from':' to')+' favorites');});}
+document.addEventListener('click',e=>{const b=e.target.closest?e.target.closest('.fav-btn'):null;if(!b)return;
+let favs=storeGet('th-favorites');const d=favData(b);
+favs=favs.some(x=>x.path===d.path)?favs.filter(x=>x.path!==d.path):[d,...favs].slice(0,60);
+storeSet('th-favorites',favs);paintFavs();renderFavs();});
+function renderFavs(){const g=document.querySelector('#favorites-grid');if(!g)return;const favs=storeGet('th-favorites');
+const empty=document.querySelector('#favorites-empty');if(empty)empty.hidden=favs.length>0;
+g.innerHTML=favs.map((x,i)=>card(x,i)).join('');paintFavs();}
+const prodEl=document.querySelector('.product[data-path]');
+if(prodEl){const d=favData(prodEl);let recent=storeGet('th-recent').filter(x=>x.path!==d.path);
+recent=[d,...recent].slice(0,12);storeSet('th-recent',recent);}
+const recentSec=document.querySelector('#recently-viewed');
+if(recentSec){const recent=storeGet('th-recent').slice(0,4);
+if(recent.length){recentSec.hidden=false;recentSec.querySelector('.grid').innerHTML=recent.map((x,i)=>card(x,i)).join('');}}
+paintFavs();renderFavs();
+new MutationObserver(()=>paintFavs()).observe(document.body,{childList:true,subtree:true});
+const shareBtn=document.querySelector('#share-product'),copyBtn=document.querySelector('#copy-link'),shareMsg=document.querySelector('#share-msg');
+async function shareProduct(){const data={title:document.title,text:'Check out this design on Tshirt Hub:',url:location.href};
+try{if(navigator.share){await navigator.share(data);}else{await navigator.clipboard.writeText(data.text+' '+data.url);if(shareMsg)shareMsg.textContent='Link copied — paste it anywhere to share.';}}catch(e){}}
+if(shareBtn)shareBtn.addEventListener('click',shareProduct);
+if(copyBtn)copyBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);if(shareMsg)shareMsg.textContent='Link copied.';}catch(e){if(shareMsg)shareMsg.textContent=location.href;}});
+const zoomBtn=document.querySelector('.zoom-btn'),zoomDlg=document.querySelector('#zoom-dialog');
+if(zoomBtn&&zoomDlg){zoomBtn.addEventListener('click',()=>{if(zoomDlg.showModal)zoomDlg.showModal();});
+zoomDlg.addEventListener('click',e=>{if(e.target===zoomDlg)zoomDlg.close();});
+const zc=zoomDlg.querySelector('#zoom-close');if(zc)zc.addEventListener('click',()=>zoomDlg.close());}
 document.addEventListener('click',e=>{
 const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
 if(!a||typeof window.gtag!=='function')return;
@@ -612,7 +657,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated regularly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/gift-guides/">Gift guides</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/gift-guides/">Gift guides</a><a href="/favorites/">My favorites</a><a href="/size-guide/">Size guide</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and color and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
@@ -631,7 +676,11 @@ def card(p, eager=False, image_type="", priority=False):
     price = f'<span class="price">{"From " if len(types) > 1 else ""}{price_text(p)}</span>' if p.get("price") else '<span class="price" aria-hidden="true"></span>'
     ended = str(p.get("status") or "ONLINE").upper() != "ONLINE"
     status = f'<span class="status ended">{esc(p.get("status"))}</span>' if ended else ""
-    return f"""<article class="card"><a class="thumb" href="{p['path']}" tabindex="-1" aria-hidden="true">{media}</a><div class="body">
+    fav = (f'<button type="button" class="fav-btn" aria-pressed="false" aria-label="Save {esc(display_title(p))} to favorites" '
+           f'data-path="{esc(p["path"])}" data-title="{esc(display_title(p))}" data-image="{esc(image)}" data-url="{esc(p["url"])}" '
+           f'data-price="{p.get("price") or ""}" data-category="{esc(p["categories"][0])}" data-type="{esc(types[0])}" '
+           f'data-types="{esc("|".join(types))}" data-status="{esc(p.get("status") or "ONLINE")}">\u2661</button>')
+    return f"""<article class="card">{fav}<a class="thumb" href="{p['path']}" tabindex="-1" aria-hidden="true">{media}</a><div class="body">
 <span class="cat">{esc(p['categories'][0])} · {esc(" · ".join(types))}</span>{status}<h3><a href="{p['path']}">{esc(display_title(p))}</a></h3>{price}
 <a class="btn buy" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank" aria-label="{'View' if ended else 'Buy'} {esc(display_title(p))} on ViralStyle (opens in a new tab)">{"View on ViralStyle" if ended else "Buy on ViralStyle"}</a></div></article>"""
 
@@ -948,6 +997,7 @@ def main():
 <div class="grid" id="grid" data-catalog-src="/assets/catalog.json?v={CATALOG_V}">{''.join(card(p, eager=i<4, priority=i==0) for i,p in enumerate(products[:PAGE_SIZE]))}</div>
 <div class="load-more" id="load-more" hidden><button class="btn" type="button">Load more designs</button></div>
 </section>
+<section id="recently-viewed" style="padding-top:8px" hidden><div class="section-head"><h2>Recently viewed</h2><a href="/favorites/">My favorites \u2192</a></div><div class="grid"></div></section>
 <section style="padding-top:8px"><div class="game-banner"><div><h2>🎮 Find My Shirt</h2><p class="muted">Answer 4 fun taps and we match you with designs from the store. No signup — just play.</p></div><a class="btn" href="/find-my-shirt/">▶ Play now</a></div></section>
 <section style="padding-top:8px"><div class="section-head"><h2>Gift guides</h2><a href="/gift-guides/">All gift guides →</a></div>
 <p class="muted prose">Not sure what to buy? Start with a person, not a product: our gift guides collect real designs for pet lovers, moms, dads, gamers, music fans and more.</p>
@@ -1012,8 +1062,12 @@ def main():
         p["_desc"] = d
     for idx, p in enumerate(products):
         pool = [x for x in cats.get(p["categories"][0], []) if x is not p]
-        start = (idx * 4) % len(pool) if len(pool) > 4 else 0
-        related = (pool[start:] + pool[:start])[:4]
+        words = {w for w in re.findall(r"[a-z0-9]+", display_title(p).lower()) if len(w) > 3}
+        def rel_score(x):
+            xw = {w for w in re.findall(r"[a-z0-9]+", display_title(x).lower()) if len(w) > 3}
+            return (len(words & xw) * 3 + len(set(p["product_types"]) & set(x["product_types"]))
+                    + (1 if x.get("price") else 0))
+        related = sorted(pool, key=lambda x: (-rel_score(x), pool.index(x)))[:4]
         if len(related) < 4:
             related += [x for x in products if x is not p and x not in related][:4 - len(related)]
         image = real_image(p)
@@ -1036,10 +1090,14 @@ def main():
                       {"@type": "ListItem", "position": 4, "name": display_title(p), "item": BASE + p["path"]}]}]
         body_desc_text = body_desc(p)
         body = f"""<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/types/{slugify(p['product_type'])}/">{esc(p['product_type'])}</a> › <a href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a> › <span aria-current="page">{esc(display_title(p))}</span></nav>
-<div class="product"><div class="thumb">{img}</div><div><a class="cat" href="/types/{slugify(p['product_type'])}/">{esc(p['product_type'])}</a> · <a class="cat" href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a>
+<div class="product" data-path="{esc(p['path'])}" data-title="{esc(display_title(p))}" data-image="{esc(image)}" data-url="{esc(p['url'])}" data-price="{p.get('price') or ''}" data-category="{esc(p['categories'][0])}" data-type="{esc(p['product_type'])}" data-types="{esc('|'.join(p['product_types']))}" data-status="{esc(p.get('status') or 'ONLINE')}"><div><button type="button" class="zoom-btn" aria-label="Zoom image of {esc(display_title(p))}"><span class="thumb" style="display:flex">{img}</span></button><p class="zoom-hint">Tap the image to zoom</p><dialog id="zoom-dialog" aria-label="Large image of {esc(display_title(p))}"><img width="900" height="900" src="{esc(image)}" alt="{esc(display_title(p))} large view"><p style="text-align:right;margin:12px 0 0"><button type="button" class="btn secondary" id="zoom-close">Close</button></p></dialog></div><div><a class="cat" href="/types/{slugify(p['product_type'])}/">{esc(p['product_type'])}</a> · <a class="cat" href="/categories/{slugify(p['categories'][0])}/">{esc(p['categories'][0])}</a>
 <h1>{esc(display_title(p))}</h1>{f'<p><span class="status ended">{esc(p.get("status"))}</span></p>' if str(p.get("status") or "ONLINE").upper() != "ONLINE" else ''}{f'<p class="bigprice">{"From " if len(p["product_types"]) > 1 else ""}{price_text(p)}</p>' if p.get('price') else ''}<p class="muted"><strong>Available as:</strong> {esc(", ".join(p["product_types"]))}</p>
 <p class="muted">{esc(body_desc_text)}</p>
 <div class="buy-row"><a class="btn" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy {esc(display_title(p))} on ViralStyle (opens in a new tab)">Buy this design on ViralStyle</a></div>
+<div class="product-actions"><button type="button" class="btn secondary fav-btn" style="position:static;width:auto;height:auto;border-radius:999px;padding:12px 20px;font-size:1rem" aria-pressed="false" aria-label="Save {esc(display_title(p))} to favorites" data-path="{esc(p['path'])}" data-title="{esc(display_title(p))}" data-image="{esc(image)}" data-url="{esc(p['url'])}" data-price="{p.get('price') or ''}" data-category="{esc(p['categories'][0])}" data-type="{esc(p['product_type'])}" data-types="{esc('|'.join(p['product_types']))}" data-status="{esc(p.get('status') or 'ONLINE')}">\u2661</button><button type="button" class="btn secondary" id="share-product">Share</button><button type="button" class="btn secondary" id="copy-link">Copy link</button></div>
+<p class="muted" id="share-msg" role="status"></p>
+<p class="muted"><a href="/size-guide/" style="color:var(--accent);font-weight:800">Size guide</a> \u00b7 <a href="/shipping-returns/" style="color:var(--accent);font-weight:800">Shipping &amp; returns</a> \u00b7 <a href="/favorites/" style="color:var(--accent);font-weight:800">My favorites</a></p>
+<div class="sticky-buy"><span class="sb-price">{price_text(p)}</span><a class="btn" href="{esc(p['url'])}" rel="nofollow sponsored noopener" target="_blank" aria-label="Buy {esc(display_title(p))} on ViralStyle (opens in a new tab)">Buy on ViralStyle</a></div>
 <ul class="details"><li>Size, colour and final USD price confirmed on ViralStyle before checkout</li>
 <li>Secure payment, printing, shipping and buyer support by ViralStyle</li>
 <li>Printed to order; US delivery typically 7–14 days after printing — exact estimate on ViralStyle</li>
@@ -1180,6 +1238,66 @@ def main():
     urls.append(write_page("/contact/", layout(f"Contact | {BRAND}",
                                                f"Contact {BRAND} on Threads or Instagram to request a custom design on a t-shirt, hoodie, cap or mug.",
                                                "/contact/", contact, contact_schema)))
+
+    size_body = f"""<div class="wrap"><section><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Size guide</span></nav>
+<span class="kicker">{esc(BRAND)} help</span><h1>T-Shirt &amp; Hoodie Size Guide</h1>
+<p class="muted prose">Every design at {BRAND} is printed to order by ViralStyle, and exact sizes, fits and measurements differ by product type and style. The size chart on the ViralStyle product page is the one to trust — open any design, choose your product type, and check its chart before you pay.</p>
+<h2>How to choose your size</h2>
+<ul class="details prose"><li>Measure a shirt or hoodie you already like: lay it flat and note the chest width and body length, then compare with the chart on ViralStyle.</li>
+<li>Between two sizes? For a relaxed fit or a gift, most people prefer sizing up — especially for hoodies and sweatshirts worn over other layers.</li>
+<li>For a fitted look, choose your usual size and check the chart's chest measurement against your own.</li>
+<li>Buying a gift and unsure? A hoodie in their usual size is more forgiving than a fitted tee.</li>
+<li>Size, colour and the final USD price are always confirmed on ViralStyle before checkout — nothing is charged here.</li></ul>
+<h2>Wrong size after delivery?</h2>
+<p class="muted prose">Orders are printed, shipped and supported by ViralStyle, the seller and shipper. For size exchanges, returns or order help, check your ViralStyle order email first, then contact ViralStyle support via <a href="https://viralstyle.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">viralstyle.com</a>. See also <a href="/shipping-returns/" style="color:var(--accent);font-weight:800">shipping &amp; returns</a>.</p>
+<p style="margin-top:22px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
+    size_schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"Size Guide | {BRAND}",
+                    "description": "How to choose t-shirt and hoodie sizes at Tshirt Hub: exact charts are on each ViralStyle product page, with honest tips for gifts and between-size choices.",
+                    "url": BASE + "/size-guide/"},
+                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                       {"@type": "ListItem", "position": 2, "name": "Size guide", "item": BASE + "/size-guide/"}]}]
+    urls.append(write_page("/size-guide/", layout(f"T-Shirt & Hoodie Size Guide | {BRAND}",
+                                                  "Tshirt Hub size guide: how to pick t-shirt and hoodie sizes, where to find the exact chart on ViralStyle, and tips for gifts and between-size choices.",
+                                                  "/size-guide/", size_body, size_schema)))
+    ship_body = f"""<div class="wrap"><section><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">Shipping &amp; returns</span></nav>
+<span class="kicker">{esc(BRAND)} help</span><h1>Shipping, Delivery &amp; Returns</h1>
+<p class="muted prose">{BRAND} is the storefront; every design is sold, printed, shipped and supported by <strong>ViralStyle</strong>. That keeps checkout secure and means one place handles your payment, printing, delivery and buyer support.</p>
+<h2>How ordering works</h2>
+<ul class="details prose"><li>Pick a design here and press Buy — the exact design opens on ViralStyle.</li>
+<li>Choose product type, size and colour there; the final USD price, including shipping, is confirmed before you pay.</li>
+<li>Designs are printed to order, so printing happens after your order, then your item ships.</li></ul>
+<h2>Delivery times</h2>
+<p class="muted prose">US delivery typically takes <strong>7–14 days after printing</strong>. The exact delivery estimate for your address and product is shown on ViralStyle before checkout, and your ViralStyle order email is the source for tracking and updates. Ordering for a birthday or holiday? Order early to allow for printing plus shipping.</p>
+<h2>Returns, wrong size &amp; order help</h2>
+<p class="muted prose">Returns, exchanges and order problems are handled by ViralStyle, the seller and shipper. Check your ViralStyle order email first for your order details, then contact ViralStyle support via <a href="https://viralstyle.com" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800">viralstyle.com</a>. Before ordering, see our <a href="/size-guide/" style="color:var(--accent);font-weight:800">size guide</a> to pick the right size first time.</p>
+<h2>Questions about a design?</h2>
+<p class="muted prose">For custom design requests, message us via the <a href="/contact/" style="color:var(--accent);font-weight:800">contact page</a>. For an order you already placed, ViralStyle support is always the fastest route.</p>
+<p style="margin-top:22px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
+    ship_schema = [{"@context": "https://schema.org", "@type": "WebPage", "name": f"Shipping & Returns | {BRAND}",
+                    "description": "Shipping, delivery and returns at Tshirt Hub: printed to order by ViralStyle, US delivery typically 7-14 days after printing, returns handled by ViralStyle.",
+                    "url": BASE + "/shipping-returns/"},
+                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                       {"@type": "ListItem", "position": 2, "name": "Shipping & returns", "item": BASE + "/shipping-returns/"}]},
+                   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                       {"@type": "Question", "name": "How long does delivery take?",
+                        "acceptedAnswer": {"@type": "Answer", "text": "Designs are printed to order by ViralStyle. US delivery typically takes 7-14 days after printing; the exact estimate is shown on ViralStyle before checkout."}},
+                       {"@type": "Question", "name": "Who handles returns?",
+                        "acceptedAnswer": {"@type": "Answer", "text": "ViralStyle is the seller and shipper and handles returns, exchanges and order support. Check your ViralStyle order email, then contact ViralStyle support."}}]}]
+    urls.append(write_page("/shipping-returns/", layout(f"Shipping, Delivery & Returns | {BRAND}",
+                                                        "Shipping and returns at Tshirt Hub: designs printed to order by ViralStyle, US delivery typically 7-14 days after printing, returns handled by ViralStyle.",
+                                                        "/shipping-returns/", ship_body, ship_schema)))
+    fav_body = f"""<div class="wrap"><section><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <span aria-current="page">My favorites</span></nav>
+<span class="kicker">{esc(BRAND)}</span><h1>My Favorite Designs</h1>
+<p class="muted prose">Designs you saved with the heart button, kept on this device — no account needed. Tap a heart again to remove a design.</p>
+<div class="note" id="favorites-empty" hidden><strong>No favorites yet.</strong><br>Tap the heart on any design to save it here.<p style="margin-top:16px"><a class="btn" href="/shop/">Browse designs</a></p></div>
+<div class="grid" id="favorites-grid"></div>
+<noscript><p class="note">Favorites need JavaScript. Browse <a href="/shop/" style="color:var(--accent);font-weight:800">all designs</a> instead.</p></noscript>
+</section></div>"""
+    write_page("/favorites/", layout(f"My Favorite Designs | {BRAND}",
+                                     "Your saved favorite graphic t-shirt and hoodie designs at Tshirt Hub, kept on this device with no account needed.",
+                                     "/favorites/", fav_body, robots="noindex,follow"))
     not_found = f"""<div class="wrap"><section><h1>Page not found</h1>
 <p class="muted prose">That design may have ended or moved. Browse product types or categories instead.</p>
 <div class="chips">{type_chips}</div><div class="chips">{chips}</div>
@@ -1200,7 +1318,7 @@ def main():
         lastmod[f"/categories/{slugify(cat)}/"] = newest(items)
     for typ, items in ordered_types:
         lastmod[f"/types/{slugify(typ)}/"] = newest(items)
-    for u in ("/about/", "/contact/", "/find-my-shirt/", "/gift-guides/"):
+    for u in ("/about/", "/contact/", "/find-my-shirt/", "/gift-guides/", "/size-guide/", "/shipping-returns/"):
         lastmod[u] = CONTENT_UPDATED
     for g, picks in guides:
         lastmod[f"/gift-guides/{g['slug']}/"] = max(CONTENT_UPDATED, newest(picks))

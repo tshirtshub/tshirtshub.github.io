@@ -143,7 +143,9 @@ class RedesignTest(unittest.TestCase):
         self.assertIn("pageshow", build.JS)
         self.assertIn("sessionStorage", build.JS)
         self.assertIn("th-splash-seen", build.JS)
-        self.assertNotIn("localStorage", build.JS)
+        # splash flag is session-only; localStorage is only favorites/recent
+        self.assertIn("th-favorites", build.JS)
+        self.assertIn("th-recent", build.JS)
         html = build.layout("T", "D", "/", "<h1>x</h1>")
         self.assertIn('id="splash"', html)
         self.assertIn("Enter Shop", html)
@@ -275,3 +277,14 @@ class ImageSitemapTest(unittest.TestCase):
         ET.fromstring(files["sitemap.xml"])
         self.assertIn("<image:loc>https://assets.viralstyle.com/x.jpg</image:loc>", files["sitemap.xml"])
         self.assertIn("A &amp; B", files["sitemap.xml"])
+
+
+class Batch3Test(unittest.TestCase):
+    def test_favorites_recent_share_zoom_sticky(self):
+        for needle in ("th-favorites", "th-recent", "share-product", "zoom-dialog", "fav-btn"):
+            self.assertIn(needle, build.JS + build.CSS)
+        html = build.layout("T", "D", "/", "<h1>x</h1>")
+        for href in ('href="/favorites/"', 'href="/size-guide/"', 'href="/shipping-returns/"'):
+            self.assertIn(href, html)  # footer only, nav unchanged
+        nav = html.split('<nav aria-label="Main">')[1].split("</nav>")[0]
+        self.assertNotIn("favorites", nav)
