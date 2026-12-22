@@ -120,3 +120,10 @@ diffed against a cache, rechecking catalog buy links daily in stalest-first
 240/hour batches (8-way bounded parallel), then new candidates.
 
 Background photo: "T-Shirts on a Rack" by Ali Babajahdi on Pexels (free license), optimized locally as `assets/background.jpg` / `assets/background-mobile.jpg`.
+## Pinterest website claim (pending Mohamed)
+Claiming tshirtshub.github.io on Pinterest (Settings > Claimed accounts >
+Websites) gives a `p:domain_verify` meta value. Paste it into
+`pinterest_claim_code` in config.json and rebuild — build.py emits the tag
+on the homepage only when the value is non-empty. Do not invent a value.
+Sitemap lastmod is honest: products use first_seen, listings use the newest
+product in them, static pages use CONTENT_UPDATED in build.py.

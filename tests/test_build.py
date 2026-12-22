@@ -73,6 +73,12 @@ class RenderTest(unittest.TestCase):
         shop = build.layout("Shop", "Browse designs.", "/shop/", "<h1>Shop</h1>")
         self.assertNotIn("google-site-verification", shop)
 
+    def test_brand_alt_names_and_og_site_name(self):
+        self.assertIn("tshirtshub.github.io", build.ALT_NAMES)
+        html = build.layout("Tshirt Hub", "Browse.", "/shop/", "<h1>Shop</h1>")
+        self.assertIn('property="og:site_name" content="Tshirt Hub"', html)
+        self.assertNotIn("p:domain_verify", html)  # empty claim code emits nothing
+
     def test_eager_card_and_contact_nav(self):
         self.assertIn('loading="eager"', build.card(PRODUCT, eager=True))
         html = build.layout("Contact | T-shirts Hub", "Contact.", "/contact/", "<h1>Contact</h1>")

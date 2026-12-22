@@ -13,6 +13,15 @@ PIN_URL = CFG.get("pinterest_url", "https://www.pinterest.com/TshirtsHub212/_cre
 PIN_PROFILE = "https://www.pinterest.com/TshirtsHub212/"
 BRAND = CFG.get("brand", "Tshirt Hub")
 GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
+# Pinterest website-claim code (Settings > Claimed accounts > Websites gives
+# a p:domain_verify meta value). Empty until Mohamed completes that flow;
+# never invent a value.
+PINTEREST_CLAIM_CODE = CFG.get("pinterest_claim_code", "")
+ALT_NAMES = ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub",
+             "Tshirts Hub", "tshirtshub.github.io"]
+# Last significant edit to static page copy (About/Contact/game). Bump by
+# hand when that copy changes; sitemap lastmod must stay honest.
+CONTENT_UPDATED = "2026-12-22"
 DIST = ROOT / "dist"
 PAGE_SIZE = 48
 CATALOG_V = "dev"
@@ -554,6 +563,8 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
     year = date.today().year
     google_verification = (f'<meta name="google-site-verification" content="{esc(GOOGLE_SITE_VERIFICATION)}" />'
                            if path == "/" and GOOGLE_SITE_VERIFICATION else "")
+    if path == "/" and PINTEREST_CLAIM_CODE:
+        google_verification += f'<meta name="p:domain_verify" content="{esc(PINTEREST_CLAIM_CODE)}" />'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
@@ -773,11 +784,11 @@ def main():
                       + f'<span>{esc(t)}</span></a>')
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
-        {"@type": "Organization", "@id": BASE + "/#organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
+        {"@type": "Organization", "@id": BASE + "/#organization", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/",
          "logo": BASE + "/assets/icon-512.png",
          "description": "Tshirt Hub is an online storefront for funny, viral and quote graphic t-shirts, hoodies, sweatshirts, mugs and gifts, printed to order by ViralStyle.",
          "sameAs": [PIN_PROFILE, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
-        {"@type": "WebSite", "@id": BASE + "/#website", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
+        {"@type": "WebSite", "@id": BASE + "/#website", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/",
          "description": "Shop funny graphic t-shirts, hoodies and unique gifts at Tshirt Hub. New designs are added hourly.",
          "inLanguage": "en", "publisher": {"@id": BASE + "/#organization"}},
         {"@type": "FAQPage", "mainEntity": [
@@ -912,7 +923,7 @@ def main():
     quiz_schema = {"@context": "https://schema.org", "@type": "WebPage", "name": f"Find My Shirt Game | {BRAND}",
                    "description": f"Play Find My Shirt at {BRAND}: answer 4 fun questions and get matched with funny graphic t-shirts, hoodies and gifts.",
                    "url": BASE + "/find-my-shirt/",
-                   "isPartOf": {"@type": "WebSite", "name": BRAND, "alternateName": ["T-shirts Hub", "tshirtshub"], "url": BASE + "/"}}
+                   "isPartOf": {"@type": "WebSite", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/"}}
     urls.append(write_page("/find-my-shirt/", layout(f"Find My Shirt Game – Match Your Graphic Tee | {BRAND}",
                                                      f"Play the Find My Shirt game at {BRAND}: 4 taps about your mood and style match you with funny graphic t-shirts, hoodies and unique gifts. No signup.",
                                                      "/find-my-shirt/", quiz_body, quiz_schema)))
@@ -929,7 +940,7 @@ def main():
 <section style="padding-bottom:0"><div class="pin-banner"><div><h2>My Pins</h2><p class="muted">See the latest @TshirtsHub212 pins and jump straight to a design.</p></div>{pin_btn("My Pins")}</div></section>
 <p style="margin-top:26px"><a class="btn" href="/shop/">Shop all designs</a></p></section></div>"""
     about_schema = {"@context": "https://schema.org", "@type": "AboutPage", "name": f"About {BRAND}", "url": BASE + "/about/",
-                    "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub", "Tshirts Hub"], "url": BASE + "/",
+                    "mainEntity": {"@type": "Organization", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/",
                                    "sameAs": ["https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/", PIN_PROFILE]}}
     urls.append(write_page("/about/", layout(f"About {BRAND} – Graphic Tee Store", f"About {BRAND}, the funny and viral graphic t-shirt store, and how buying tees and hoodies through ViralStyle works.", "/about/", about, about_schema)))
 
@@ -967,9 +978,22 @@ def main():
 <p style="margin-top:22px"><a class="btn" href="/shop/">Browse all designs</a></p></section></div>"""
     write_page("/404.html", layout(f"Page not found | {BRAND}", "This page could not be found at Tshirt Hub. Browse product types and categories in the current collection instead.",
                                    "/404.html", not_found, robots="noindex,follow", canonical=False, splash=False))
-    today = date.today().isoformat()
-    catalog_fresh = max(((p.get("last_seen") or "")[:10] for p in products), default="") or today
+    # Honest lastmod: a page's date changes only when its content does.
+    # Products use first_seen; catalog listings use the newest product that
+    # entered them; static copy uses CONTENT_UPDATED. Hourly sync touching
+    # last_seen must not restamp every URL (Google distrusts that).
+    def newest(items):
+        return max(((x.get("first_seen") or "")[:10] for x in items), default="") or CONTENT_UPDATED
+    catalog_fresh = newest(products)
     lastmod = {p["path"]: ((p.get("first_seen") or catalog_fresh)[:10]) for p in products}
+    for u in ("/", "/shop/", "/categories/"):
+        lastmod[u] = catalog_fresh
+    for cat, items in cats.items():
+        lastmod[f"/categories/{slugify(cat)}/"] = newest(items)
+    for typ, items in ordered_types:
+        lastmod[f"/types/{slugify(typ)}/"] = newest(items)
+    for u in ("/about/", "/contact/", "/find-my-shirt/"):
+        lastmod[u] = CONTENT_UPDATED
     for name, content in sitemap_files(urls, lastmod, catalog_fresh).items():
         (DIST / name).write_text(content, encoding="utf-8")
     # IndexNow (Bing/Yandex): key file + workflow submits the sitemap URL
