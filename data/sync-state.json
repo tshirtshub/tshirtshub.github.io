@@ -10,7 +10,7 @@
     "https://viralstyle.com/c/QEloG4": 4
   },
   "cycle_complete": false,
-  "last_run": "2026-12-23T13:43:20.170613+00:00",
+  "last_run": "2026-12-23T15:59:50.072578+00:00",
   "next_page": 1,
   "note": "First live sync pending: run scripts/sync.py from GitHub Actions or any normal web connection.",
   "seen_in_cycle": [
@@ -780,28 +780,28 @@
   ],
   "fetched_pages_last_run": 2,
   "known_cursor": 0,
-  "known_candidates": 1012,
-  "known_checked_last_run": 166,
-  "known_verified_last_run": 162,
-  "known_rejected_last_run": 4,
-  "pinterest_pins_last_run": 950,
-  "pinterest_candidates_last_run": 707,
-  "marketplace_cursor": 1752,
+  "known_candidates": 1007,
+  "known_checked_last_run": 53,
+  "known_verified_last_run": 53,
+  "known_rejected_last_run": 0,
+  "pinterest_pins_last_run": 934,
+  "pinterest_candidates_last_run": 697,
+  "marketplace_cursor": 1800,
   "marketplace_pages_last_run": [
     0,
     48,
     96,
-    1704
+    1752
   ],
-  "removed_ended_last_run": 4,
-  "clean_removed_last_run": 105,
+  "removed_ended_last_run": 0,
+  "clean_removed_last_run": 108,
   "candidate_cache": {
     "slug:we-didnt-even-kiss": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:are-you-okay-absolutely-not-bdhut-im-funn": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:women-dont-owe-you-shit": {
@@ -809,11 +809,11 @@
       "status": "ok"
     },
     "slug:we-the-people-means-everyone": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:vasectomie-prevent-abortion": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:vote-your-bottoms-and-ossoff": {
@@ -821,19 +821,19 @@
       "status": "ok"
     },
     "slug:the-shirt-of-today": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:three-snails-and-a-moon": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:train-station": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:roses-are-red-kamalas-not-black": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:reated-chivalry": {
@@ -845,19 +845,19 @@
       "status": "ok"
     },
     "slug:talarico-for-texas": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:sorry-cant-baseball-bye": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:strokin": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:roll-for-0-p-emotional-damage": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:r2d2": {
@@ -865,35 +865,35 @@
       "status": "ok"
     },
     "slug:pink-floyd-wish-you-here-t-shirt": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:muffin": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:nice-shirtfj": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:make-america-minneapolis": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:my-bead-is-anti-fascist": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:my-tolerance-for-people-lasts-this-long": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:pbs-is-punk": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:no-balance": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:limited-edition3": {
@@ -909,15 +909,15 @@
       "status": "ok"
     },
     "slug:immigrants-are-not-criminals-but-the-pr": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:if-yall-had-just-listened-to-black-wome": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:im-that-crazy-hispanic-fan": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:i-want-to-cry-but-have-sht-to-do": {
@@ -925,15 +925,15 @@
       "status": "ok"
     },
     "slug:i-have-3-dollars": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:i-support-womens-rights-wrongs": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:i-like-coffee": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:i-forget-what-eight-was-for": {
@@ -941,19 +941,19 @@
       "status": "ok"
     },
     "slug:i-have-otsd": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:i-dont-care-how-many-girls-make-him-lau": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:he-wasnt-shot-he-didnt-win-hes-on-t": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:good-shirt": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:grantifa": {
@@ -961,31 +961,31 @@
       "status": "ok"
     },
     "slug:gen-z": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obayhma-united-states": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:gen-x-lots-of-memories-no-evidence": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:gulf-of-mexico-kennedy-center-lake-onta": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:gulf-of-obama-lake-obama-united-states": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:eeat-the-rich": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:fuckmy-biscuit": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:fluorine-uranium-carbofhdn-potassium-titani": {
@@ -993,35 +993,35 @@
       "status": "ok"
     },
     "slug:dr-jermaine-johnson-governor": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:excuse-my-bay-area-attitude": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:dont-come-in-right-now-im-trying-to-f": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:connor-storrie-on-top-of-me-t-shirt-hea": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:black-engineer": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:cat-carrying-shirt": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:ancestral-intelligence": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:connor-storrie-mumford-sons": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:crockett-texas-tough": {
@@ -1029,15 +1029,15 @@
       "status": "ok"
     },
     "slug:blood-stains-are-red": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:alan": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:all-caballeros-hate-ice": {
-      "ts": 1798033377.7387671,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:terrible-things-are-happening-outside": {
@@ -1677,7 +1677,7 @@
       "status": "ok"
     },
     "slug:free-palestine-go-birds-funny-protest-de": {
-      "ts": 1797926221.762616,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:fish-or-buzz-i-always-catch-something-f": {
@@ -5057,7 +5057,7 @@
       "status": "ok"
     },
     "slug:how-to-talk-to-a-racist-funny-vintage-de": {
-      "ts": 1797926221.762616,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:ot-enough-sage-in-the-world-funny-botani": {
@@ -5073,11 +5073,11 @@
       "status": "ok"
     },
     "slug:dat-bitch-funny-election-cartoon-t-shirt": {
-      "ts": 1797926221.762616,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:equal-hurts-nobody-equality-and-justice": {
-      "ts": 1797926221.762616,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "slug:chinga-tu-maga-funny-political-satire-an": {
@@ -5085,7 +5085,7 @@
       "status": "ok"
     },
     "slug:burn-the-patriarchy-dragon-fantasy-femin": {
-      "ts": 1797926221.762616,
+      "ts": 1798041582.9937327,
       "status": "ok"
     },
     "id:3LLEw0": {
@@ -5543,7 +5543,6 @@
     "https://viralstyle.com/c/3LLa27",
     "https://viralstyle.com/c/3LM1Ow",
     "https://viralstyle.com/c/3LM1Q7",
-    "https://viralstyle.com/c/3LM1X0",
     "https://viralstyle.com/c/3LM1vy",
     "https://viralstyle.com/c/3LM953",
     "https://viralstyle.com/c/3LM9EA",
@@ -5579,7 +5578,6 @@
     "https://viralstyle.com/c/54VzZJ",
     "https://viralstyle.com/c/6v61ZE",
     "https://viralstyle.com/c/6v61aM",
-    "https://viralstyle.com/c/6v68Qq",
     "https://viralstyle.com/c/6v6rbX",
     "https://viralstyle.com/c/6vvErm",
     "https://viralstyle.com/c/6vvby1",
@@ -5632,14 +5630,12 @@
     "https://viralstyle.com/c/AGZKnQ",
     "https://viralstyle.com/c/AGZaYn",
     "https://viralstyle.com/c/AGZen2",
-    "https://viralstyle.com/c/AGZo50",
     "https://viralstyle.com/c/BAAGaM",
     "https://viralstyle.com/c/BAArmV",
     "https://viralstyle.com/c/BAL3Lo",
     "https://viralstyle.com/c/BAL3PK",
     "https://viralstyle.com/c/BALD85",
     "https://viralstyle.com/c/BALDo1",
-    "https://viralstyle.com/c/BALG8O",
     "https://viralstyle.com/c/BALO2K",
     "https://viralstyle.com/c/BALO4X",
     "https://viralstyle.com/c/BALO6D",
@@ -5704,7 +5700,6 @@
     "https://viralstyle.com/c/M51Wwn",
     "https://viralstyle.com/c/M51ana",
     "https://viralstyle.com/c/M51oLL",
-    "https://viralstyle.com/c/M51pyM",
     "https://viralstyle.com/c/M51y0G",
     "https://viralstyle.com/c/M51yXk",
     "https://viralstyle.com/c/M51yp9",
@@ -5762,7 +5757,6 @@
     "https://viralstyle.com/c/W2PqMa",
     "https://viralstyle.com/c/W2PywK",
     "https://viralstyle.com/c/XrQ12P",
-    "https://viralstyle.com/c/XrQDkB",
     "https://viralstyle.com/c/XrQK45",
     "https://viralstyle.com/c/XrQKMP",
     "https://viralstyle.com/c/XrQKOK",
@@ -5785,7 +5779,6 @@
     "https://viralstyle.com/c/Z44wqX",
     "https://viralstyle.com/c/Z4m1YZ",
     "https://viralstyle.com/c/Z4mVlA",
-    "https://viralstyle.com/c/Z4meXZ",
     "https://viralstyle.com/c/aOO0V5",
     "https://viralstyle.com/c/aOO67J",
     "https://viralstyle.com/c/aOO8YJ",
@@ -5798,7 +5791,6 @@
     "https://viralstyle.com/c/aOy8aM",
     "https://viralstyle.com/c/aOyKK0",
     "https://viralstyle.com/c/aOyKMP",
-    "https://viralstyle.com/c/aOyXP4",
     "https://viralstyle.com/c/aOybGq",
     "https://viralstyle.com/c/aOyq9q",
     "https://viralstyle.com/c/aOyzr4",
@@ -5812,7 +5804,6 @@
     "https://viralstyle.com/c/bMqkLm",
     "https://viralstyle.com/c/bMqkOl",
     "https://viralstyle.com/c/bMqv67",
-    "https://viralstyle.com/c/bMqv8k",
     "https://viralstyle.com/c/bMqvo1",
     "https://viralstyle.com/c/e443E2",
     "https://viralstyle.com/c/e44Q9m",
@@ -6011,7 +6002,6 @@
     "https://viralstyle.com/nicolasanna/better-a-witch-than-a-nazi-anti-hate-st",
     "https://viralstyle.com/nicolasanna/big-scary-radical-left-agenda-equality",
     "https://viralstyle.com/nicolasanna/blink-if-you-want-me-graphic-design",
-    "https://viralstyle.com/nicolasanna/blond-man-with-glasses-and-rifle-graphic",
     "https://viralstyle.com/nicolasanna/bobbin-chicken-champion-embroidered-sew",
     "https://viralstyle.com/nicolasanna/bold-quotes-retro-graphics-and-iconic-st",
     "https://viralstyle.com/nicolasanna/boxing-interview-comic-tee",
@@ -6253,7 +6243,6 @@
     "3LLa27",
     "3LM1Ow",
     "3LM1Q7",
-    "3LM1X0",
     "3LM1vy",
     "3LM953",
     "3LM9EA",
@@ -6289,7 +6278,6 @@
     "54VzZJ",
     "6v61ZE",
     "6v61aM",
-    "6v68Qq",
     "6v6rbX",
     "6vvErm",
     "6vvby1",
@@ -6342,14 +6330,12 @@
     "AGZKnQ",
     "AGZaYn",
     "AGZen2",
-    "AGZo50",
     "BAAGaM",
     "BAArmV",
     "BAL3Lo",
     "BAL3PK",
     "BALD85",
     "BALDo1",
-    "BALG8O",
     "BALO2K",
     "BALO4X",
     "BALO6D",
@@ -6414,7 +6400,6 @@
     "M51Wwn",
     "M51ana",
     "M51oLL",
-    "M51pyM",
     "M51y0G",
     "M51yXk",
     "M51yp9",
@@ -6472,7 +6457,6 @@
     "W2PqMa",
     "W2PywK",
     "XrQ12P",
-    "XrQDkB",
     "XrQK45",
     "XrQKMP",
     "XrQKOK",
@@ -6495,7 +6479,6 @@
     "Z44wqX",
     "Z4m1YZ",
     "Z4mVlA",
-    "Z4meXZ",
     "a-penny-for-your-thought-funny-quote-te",
     "a-womans-place-is-in-the-dome",
     "aOO0V5",
@@ -6510,7 +6493,6 @@
     "aOy8aM",
     "aOyKK0",
     "aOyKMP",
-    "aOyXP4",
     "aOybGq",
     "aOyq9q",
     "aOyzr4",
@@ -6534,7 +6516,6 @@
     "bMqkLm",
     "bMqkOl",
     "bMqv67",
-    "bMqv8k",
     "bMqvo1",
     "back-in-my-obnoxiously-texan-era-t-shirt",
     "best-santa-visit-ever-holiday-keepsake",
@@ -6542,7 +6523,6 @@
     "better-a-witch-than-a-nazi-anti-hate-st",
     "big-scary-radical-left-agenda-equality",
     "blink-if-you-want-me-graphic-design",
-    "blond-man-with-glasses-and-rifle-graphic",
     "bobbin-chicken-champion-embroidered-sew",
     "bold-quotes-retro-graphics-and-iconic-st",
     "boxing-interview-comic-tee",
