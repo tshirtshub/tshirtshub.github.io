@@ -97,12 +97,17 @@ class RenderTest(unittest.TestCase):
     def test_sitemap_alternates_same_urls(self):
         import xml.etree.ElementTree as ET
         files = build.sitemap_files(["/", "/products/a-b/"], {"/products/a-b/": "2026-12-15"}, "2026-12-15")
-        self.assertEqual(set(files), {"sitemap.xml", "sitemap.txt", "feed.xml"})
+        self.assertEqual(set(files), {"sitemap.xml", "sitemap-pages.xml", "sitemap-products.xml", "sitemap-images.xml", "sitemap.txt", "feed.xml"})
         ET.fromstring(files["sitemap.xml"])
+        ET.fromstring(files["sitemap-pages.xml"])
+        ET.fromstring(files["sitemap-products.xml"])
+        self.assertIn("<sitemapindex", files["sitemap.xml"])
+        self.assertIn("sitemap-products.xml", files["sitemap.xml"])
         ET.fromstring(files["feed.xml"])
         self.assertEqual(files["sitemap.txt"].splitlines(),
                          ["https://tshirtshub.github.io/", "https://tshirtshub.github.io/products/a-b/"])
-        self.assertIn("<loc>https://tshirtshub.github.io/products/a-b/</loc>", files["sitemap.xml"])
+        self.assertIn("<loc>https://tshirtshub.github.io/products/a-b/</loc>", files["sitemap-products.xml"])
+        self.assertIn("<loc>https://tshirtshub.github.io/</loc>", files["sitemap-pages.xml"])
         self.assertIn('<link href="https://tshirtshub.github.io/products/a-b/" rel="alternate"/>', files["feed.xml"])
 
     def test_layout_404_has_no_canonical(self):
@@ -263,7 +268,7 @@ class GiftGuideTest(unittest.TestCase):
         picks = build.guide_picks(build.GIFT_GUIDES[0], products, cats)
         self.assertIn(products[0], picks)
         self.assertNotIn(products[1], picks)
-        self.assertEqual(len(build.GIFT_GUIDES), 9)
+        self.assertEqual(len(build.GIFT_GUIDES), 12)
         html = build.layout("T", "D", "/", "<h1>x</h1>")
         self.assertIn('href="/gift-guides/"', html)  # footer link, nav unchanged
         self.assertNotIn('>Gift guides</a></nav>', html)
@@ -275,8 +280,10 @@ class ImageSitemapTest(unittest.TestCase):
         files = build.sitemap_files(["/products/a-b/"], {}, "2026-12-22",
             {"/products/a-b/": ("https://assets.viralstyle.com/x.jpg", "A & B")})
         ET.fromstring(files["sitemap.xml"])
-        self.assertIn("<image:loc>https://assets.viralstyle.com/x.jpg</image:loc>", files["sitemap.xml"])
-        self.assertIn("A &amp; B", files["sitemap.xml"])
+        ET.fromstring(files["sitemap-products.xml"])
+        self.assertIn("<image:loc>https://assets.viralstyle.com/x.jpg</image:loc>", files["sitemap-images.xml"])
+        self.assertIn("A &amp; B", files["sitemap-images.xml"])
+        self.assertNotIn("<image:loc>", files["sitemap-products.xml"])
 
 
 class Batch3Test(unittest.TestCase):
@@ -288,3 +295,27 @@ class Batch3Test(unittest.TestCase):
             self.assertIn(href, html)  # footer only, nav unchanged
         nav = html.split('<nav aria-label="Main">')[1].split("</nav>")[0]
         self.assertNotIn("favorites", nav)
+
+
+class SeoBatch4Test(unittest.TestCase):
+    def test_head_directives_and_brand_section(self):
+        html = build.layout("T", "D", "/", "<h1>x</h1>")
+        self.assertIn("max-snippet:-1", html)
+        self.assertIn('hreflang="en"', html)
+        self.assertIn('type="application/atom+xml"', html)
+        self.assertIn('href="/types/long-sleeve/"', html)  # footer, nav unchanged
+        nav = html.split('<nav aria-label="Main">')[1].split("</nav>")[0]
+        self.assertEqual(nav.count("<a "), 4)
+
+    def test_new_guides_have_real_picks(self):
+        import json as _json
+        from store_common import clean_products, load_json
+        ex = load_json("data/exclusions.json", {})
+        prods, _ = clean_products(load_json("data/products.json", {"products": []})["products"], ex)
+        cats = {}
+        for p in prods:
+            from store_common import categorize
+            for c in categorize(p):
+                cats.setdefault(c, []).append(p)
+        for g in build.GIFT_GUIDES:
+            self.assertGreaterEqual(len(build.guide_picks(g, prods, cats)), 4, g["slug"])

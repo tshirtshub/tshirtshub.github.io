@@ -1,5 +1,24 @@
 # STATE — Tshirt Hub storefront (resumable)
 
+## Update 2026-12-30 — SEO batch 4 (Mohamed: improve search, rank first; supersedes batch-3 cap)
+- Sync health verified via gh: scheduled runs succeeding (latest 30 Dec
+  02:14 UTC success); intermittent failures are GitHub Pages artifact
+  glitches, not sync. Catalog 561 (12 pins from 28 Dec entered).
+- Sitemap split: sitemap.xml is now a 444-byte sitemap INDEX ->
+  sitemap-pages.xml (37 URLs), sitemap-products.xml (561, no images),
+  sitemap-images.xml (image entries). Was one 212 KB file GSC could
+  not fetch. robots.txt still advertises only sitemap.xml.
+- 3 new gift guides (sarcastic quotes, skeleton graphics, cat lovers)
+  = 12 guides; homepage "Why shop at Tshirt Hub?" brand section;
+  unique product-type intros; footer long-sleeve/sweatshirt/mug links.
+- Head: max-snippet/max-video-preview, hreflang en + x-default, Atom
+  feed autodiscovery. Schema: Organization logo ImageObject + image,
+  product Offer shippingDetails (US, transit 7-14 days after printing).
+- 65 tests pass, validate 0 warnings, 640 HTML pages, sitemap 598 URLs,
+  34,782 internal links 0 broken. $0. Rules kept (splash/nav/filters/
+  My Pins/exclusions). Ranking #1 not guaranteeable; Google recrawl +
+  sitemap read still needed; site name "GitHub" is a github.io limit.
+
 ## Update 2026-12-22 — Batch 3 (Mohamed: don't stop, be better than everyone)
 - Favorites (heart on every card + product page, localStorage th-favorites,
   /favorites/ noindex page, no account), recently viewed (th-recent,

@@ -94,7 +94,9 @@ links that are not the configured Created URL, stale cadence copy, shop
 filter hooks missing, unsafe buy-link `rel`, search remnants, or missing
 product-type pages/counts.
 
-SEO state (2026-12-22): brand is **Tshirt Hub** (renamed 2026-12-20;
+SEO state (2026-12-30): sitemap.xml is a sitemap index (pages /
+products / images children) after Search Console could not fetch the
+single 212 KB file; 12 gift guides; catalog 561. Earlier: (2026-12-22): brand is **Tshirt Hub** (renamed 2026-12-20;
 old spellings kept as structured-data alternateName). Homepage title is
 brand-first, favicon set is live, Search Console ownership was verified
 2026-12-15 and the sitemap submitted; Google still showed a 6-day-old

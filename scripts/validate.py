@@ -30,7 +30,7 @@ def main():
         seen_urls.add(p.get("url"))
     dist = ROOT / "dist"
     for name in ("index.html", "shop/index.html", "categories/index.html", "about/index.html",
-                 "404.html", "sitemap.xml", "sitemap.txt", "feed.xml", "robots.txt", "manifest.webmanifest",
+                 "404.html", "sitemap.xml", "sitemap-pages.xml", "sitemap-products.xml", "sitemap-images.xml", "sitemap.txt", "feed.xml", "robots.txt", "manifest.webmanifest",
                  "assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/og-image.jpg",
                  "assets/icon-192.png", "assets/icon-512.png", "assets/apple-touch-icon.png"):
         if not (dist / name).exists():
@@ -101,9 +101,19 @@ def main():
         for bad in exclusions.get("campaign_ids", []):
             if f"/c/{bad}" in text:
                 errors.append(f"excluded id {bad} in {rel}")
-    # Sitemap targets exist
+    # Sitemap targets exist (sitemap.xml is an index of two children)
     sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8") if (dist / "sitemap.xml").exists() else ""
-    locs = re.findall(r"<loc>(.*?)</loc>", sitemap)
+    if "<sitemapindex" not in sitemap:
+        errors.append("sitemap.xml must be a sitemap index")
+    for child in ("sitemap-pages.xml", "sitemap-products.xml", "sitemap-images.xml"):
+        if f"{base}/{child}" not in sitemap:
+            errors.append(f"sitemap index missing {child}")
+        if not (dist / child).exists():
+            errors.append(f"missing {child}")
+    child_xml = "".join((dist / c).read_text(encoding="utf-8")
+                        for c in ("sitemap-pages.xml", "sitemap-products.xml")
+                        if (dist / c).exists())
+    locs = re.findall(r"<loc>(.*?)</loc>", child_xml)
     if len(locs) != len(set(locs)):
         errors.append("duplicate sitemap URLs")
     for loc in locs:
@@ -116,7 +126,7 @@ def main():
             fs = fs / "index.html"
         if not fs.exists():
             errors.append(f"sitemap target missing: {loc}")
-    for lm in re.findall(r"<lastmod>(.*?)</lastmod>", sitemap):
+    for lm in re.findall(r"<lastmod>(.*?)</lastmod>", sitemap + child_xml):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", lm):
             errors.append(f"bad sitemap lastmod: {lm}")
     robots = (dist / "robots.txt").read_text(encoding="utf-8") if (dist / "robots.txt").exists() else ""
@@ -144,7 +154,7 @@ def main():
         page = dist / "types" / slugify(typ) / "index.html"
         if not page.exists():
             errors.append(f"missing product-type page: {typ}")
-        elif f"Browse graphic {typ.lower()}" not in page.read_text(encoding="utf-8"):
+        elif f"<h1>Graphic {typ}</h1>" not in page.read_text(encoding="utf-8"):
             errors.append(f"product-type page count mismatch: {typ} expected {count}")
     for page in html_files:
         text = page.read_text(encoding="utf-8")

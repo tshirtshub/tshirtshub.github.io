@@ -25,7 +25,7 @@ ALT_NAMES = ["T-shirts Hub", "T-Shirts Hub", "tshirtshub", "TshirtHub",
              "Tshirts Hub", "tshirtshub.github.io"]
 # Last significant edit to static page copy (About/Contact/game). Bump by
 # hand when that copy changes; sitemap lastmod must stay honest.
-CONTENT_UPDATED = "2026-12-22"
+CONTENT_UPDATED = "2026-12-30"
 DIST = ROOT / "dist"
 PAGE_SIZE = 48
 CATALOG_V = "dev"
@@ -508,22 +508,40 @@ JS_V=hashlib.sha256(JS.encode()).hexdigest()[:10]
 def esc(x): return html.escape(str(x or ""), quote=True)
 
 def sitemap_files(paths, lastmod, catalog_fresh, images=None):
-    """XML sitemap plus text/Atom alternates Google also accepts.
+    """Sitemap index + child sitemaps, plus text/Atom alternates.
 
-    Search Console reported "Couldn't fetch" for the valid XML sitemap on
-    this github.io host (a known Google/GitHub Pages pattern), so the same
-    URL set is also published as sitemap.txt and feed.xml for submission.
+    Search Console reported "Couldn't fetch" for the single valid XML
+    sitemap on this github.io host (212 KB with 570 image entries), so
+    sitemap.xml is now a small sitemap INDEX pointing at two children:
+    sitemap-pages.xml (store/category/type/guide pages),
+    sitemap-products.xml (product pages) and sitemap-images.xml
+    (image entries only). Smaller
+    files fetch reliably and Google reports each child separately.
+    The same URL set is also published as sitemap.txt and feed.xml.
     """
-    absolute = [BASE + u for u in paths]
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
-           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
-           'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
-    for u in paths:
-        img = (images or {}).get(u)
-        img_xml = (f"<image:image><image:loc>{esc(img[0])}</image:loc>"
-                   f"<image:title>{esc(img[1])}</image:title></image:image>") if img else ""
-        xml.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod>{img_xml}</url>")
-    xml.append("</urlset>")
+    def urlset(subset, with_images=True):
+        xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+               'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+        for u in subset:
+            img = (images or {}).get(u) if with_images else None
+            img_xml = (f"<image:image><image:loc>{esc(img[0])}</image:loc>"
+                       f"<image:title>{esc(img[1])}</image:title></image:image>") if img else ""
+            xml.append(f"<url><loc>{esc(BASE + u)}</loc><lastmod>{lastmod.get(u, catalog_fresh)}</lastmod>{img_xml}</url>")
+        xml.append("</urlset>")
+        return "\n".join(xml) + "\n"
+    pages = [u for u in paths if not u.startswith("/products/")]
+    products = [u for u in paths if u.startswith("/products/")]
+    ordered = pages + products  # txt/feed match index child order
+    absolute = [BASE + u for u in ordered]
+    def child_lastmod(subset):
+        return max((lastmod.get(u, catalog_fresh) for u in subset), default=catalog_fresh)
+    index = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+             f"<sitemap><loc>{esc(BASE)}/sitemap-pages.xml</loc><lastmod>{child_lastmod(pages)}</lastmod></sitemap>",
+             f"<sitemap><loc>{esc(BASE)}/sitemap-products.xml</loc><lastmod>{child_lastmod(products)}</lastmod></sitemap>",
+             f"<sitemap><loc>{esc(BASE)}/sitemap-images.xml</loc><lastmod>{child_lastmod(products)}</lastmod></sitemap>",
+             "</sitemapindex>"]
     atom = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<feed xmlns="http://www.w3.org/2005/Atom">',
             f"<title>{esc(BRAND)}</title>",
@@ -531,7 +549,7 @@ def sitemap_files(paths, lastmod, catalog_fresh, images=None):
             f'<link href="{esc(BASE)}/feed.xml" rel="self"/>',
             f"<id>{esc(BASE)}/</id>",
             f"<updated>{catalog_fresh}T00:00:00Z</updated>"]
-    for u in paths:
+    for u in ordered:
         title = u.strip("/").rsplit("/", 1)[-1].replace("-", " ").title() or BRAND
         atom.append("<entry>"
                     f"<title>{esc(title)}</title>"
@@ -540,7 +558,10 @@ def sitemap_files(paths, lastmod, catalog_fresh, images=None):
                     f"<updated>{lastmod.get(u, catalog_fresh)}T00:00:00Z</updated>"
                     "</entry>")
     atom.append("</feed>")
-    return {"sitemap.xml": "\n".join(xml) + "\n",
+    return {"sitemap.xml": "\n".join(index) + "\n",
+            "sitemap-pages.xml": urlset(pages),
+            "sitemap-products.xml": urlset(products, with_images=False),
+            "sitemap-images.xml": urlset([u for u in ordered if (images or {}).get(u)]),
             "sitemap.txt": "\n".join(absolute) + "\n",
             "feed.xml": "\n".join(atom) + "\n"}
 
@@ -613,7 +634,7 @@ var en=document.getElementById('enter-shop');if(en)en.addEventListener('click',d
 sp.addEventListener('keydown',function(e){{if(e.key==='Escape')done();}});}})();</script>
 </div></div>"""
 
-def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large",
+def layout(title, desc, path, body, schema=None, og_image="", robots="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
            og_type="website", canonical=True, extra_head="", splash_images=None, splash=True):
     canon = BASE + path
     og_image = og_image or (BASE + "/assets/og-image.jpg")
@@ -637,7 +658,8 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{google_verification}{ga4}
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-{f'<link rel="canonical" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
+{f'<link rel="canonical" href="{esc(canon)}"><link rel="alternate" hreflang="en" href="{esc(canon)}"><link rel="alternate" hreflang="x-default" href="{esc(canon)}">' if canonical else ''}<meta name="robots" content="{robots}">
+<link rel="alternate" type="application/atom+xml" title="{esc(BRAND)} new designs" href="/feed.xml">
 <meta property="og:locale" content="en_US"><meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{esc(BRAND)}">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{esc(canon)}"><meta property="og:image" content="{esc(og_image)}">
@@ -657,7 +679,7 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
 <div><a class="logo" href="/"><span class="logo-mark" aria-hidden="true">TH</span>Tshirt&nbsp;<span>Hub</span></a>
 <p class="muted" style="margin:14px 0 18px;max-width:420px">Funny, viral and quote graphic tees, updated regularly. Checkout, printing and shipping are handled securely by ViralStyle.</p>
 {pin_btn("My Pins")}</div>
-<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/gift-guides/">Gift guides</a><a href="/favorites/">My favorites</a><a href="/size-guide/">Size guide</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
+<div><h2>Shop</h2><div class="foot-links"><a href="/shop/">All graphic designs</a><a href="/types/t-shirts/">Graphic t-shirts</a><a href="/types/hoodies/">Graphic hoodies</a><a href="/categories/">Categories</a><a href="/categories/funny-quotes/">Funny t-shirts</a><a href="/types/long-sleeve/">Long sleeve tees</a><a href="/types/sweatshirts/">Sweatshirts</a><a href="/types/mugs/">Graphic mugs</a><a href="/gift-guides/">Gift guides</a><a href="/favorites/">My favorites</a><a href="/size-guide/">Size guide</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/contact/">Contact &amp; custom designs</a><a href="/about/">About &amp; how buying works</a></div></div>
 <div><h2>How buying works</h2><p class="muted">Pick a design here, then choose size and color and check out securely on ViralStyle. Prices are in USD and confirmed before payment.</p></div>
 </div><div class="foot-bottom"><span>© {year} {esc(BRAND)}</span><span>Designs sold and fulfilled via ViralStyle</span></div></div></footer>
 <script src="/assets/app.js?v={JS_V}" defer></script></body></html>"""
@@ -824,6 +846,33 @@ GIFT_GUIDES = [
      "tips": ["Vintage rock graphics suit classic-rock fans; marching-band designs are made for band parents and students.",
               "A hoodie version works for outdoor concerts and evening gigs.",
               "Open the design to see every product type and colour before you buy."]},
+    {"slug": "funny-sarcastic-quote-shirts",
+     "title": "Funny Sarcastic Quote Shirts",
+     "desc": "Funny sarcastic quote t-shirts and hoodies that say it so you do not have to. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["sarcastic", "sarcasm"],
+     "category": "Funny & Quotes",
+     "intro": "Sarcasm is a love language, and a sarcastic quote shirt does the talking before you even open your mouth. These designs suit coworkers, siblings and friends whose humour runs dry, and they make easy gifts because the joke is the whole point.",
+     "tips": ["Match the tone to the person: dry one-liners for quiet sarcasm, bold typography for people who say it out loud.",
+              "For coworkers, keep the joke about life in general rather than about the boss.",
+              "A hoodie version works well for anyone who lives in layers all winter."]},
+    {"slug": "funny-skeleton-graphic-shirts",
+     "title": "Funny Skeleton Graphic Shirts",
+     "desc": "Funny skeleton graphic t-shirts and hoodies: dancing skeletons, dark humour and vintage bone art. Gift-ready designs from Tshirt Hub, checkout on ViralStyle.",
+     "keywords": ["skeleton", "skull"],
+     "category": "Entertainment",
+     "intro": "Skeleton graphics are funny because they are honest: dancing bones, tired bones and bones that have seen things. These designs suit Halloween, dark-humour fans and anyone whose style leans vintage, gothic or just a little bit spooky all year round.",
+     "tips": ["Dancing and cartoon skeletons read playful; detailed vintage bone art reads more gothic.",
+              "Dark humour lands best when you know the person's taste — when in doubt, pick the sillier design.",
+              "Order early for Halloween: designs are printed to order and US delivery typically takes 7-14 days after printing."]},
+    {"slug": "funny-cat-lover-gift-shirts",
+     "title": "Funny Cat Lover Gift Shirts",
+     "desc": "Funny cat lover t-shirts and hoodies for people ruled by their cat. Gift-ready designs from Tshirt Hub, secure checkout on ViralStyle.",
+     "keywords": ["cat", "kitten"],
+     "category": "Animals",
+     "intro": "Cat people do not own cats; they serve them. These funny cat shirts capture the stare, the attitude and the total devotion of living with a tiny furry landlord, which makes them easy, personal gifts for any cat lover.",
+     "tips": ["Match the cat's personality: judgemental, chaotic, cuddly or all three before breakfast.",
+              "Retro and cartoon cat art suits most ages; quote designs suit owners with a sense of humour about being staff.",
+              "A hoodie is the classic cat-owner uniform — warm, and already covered in fur anyway."]},
 ]
 GUIDE_BLOCKED = ("fuck", "shit", "bitch", "damn", "hell", "ass ", "sexy", "drunk", "beer", "weed", "dong", "kill", "fight")
 def guide_picks(guide, products, cats, limit=8):
@@ -882,7 +931,7 @@ def listing_pages(base_path, title, desc, products, intro, categories=None, type
             extra += f'<link rel="next" href="{esc(BASE + base_path + "page/" + str(page + 1) + "/")}">'
         thin = len(products) < 8 and base_path != "/shop/"
         write_page(path, layout(f"{page_title} | {BRAND}", page_desc, path, body, schema, "",
-                                robots="noindex,follow" if thin else "index,follow,max-image-preview:large",
+                                robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
                                 extra_head=extra))
         if page == 1 and not thin:
             urls.append(path)
@@ -976,7 +1025,7 @@ def main():
         return tiles
     home_schema = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": BASE + "/#organization", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/",
-         "logo": BASE + "/assets/icon-512.png",
+         "logo": {"@type": "ImageObject", "url": BASE + "/assets/icon-512.png", "width": 512, "height": 512}, "image": BASE + "/assets/og-image.jpg",
          "description": "Tshirt Hub is an online storefront for funny, viral and quote graphic t-shirts, hoodies, sweatshirts, mugs and gifts, printed to order by ViralStyle.",
          "sameAs": [PIN_PROFILE, "https://www.threads.com/@pod.creator.hub", "https://www.instagram.com/pod.creator.hub212/"] + ([CFG["viralstyle_store_url"]] if CFG.get("viralstyle_store_url") else [])},
         {"@type": "WebSite", "@id": BASE + "/#website", "name": BRAND, "alternateName": ALT_NAMES, "url": BASE + "/",
@@ -1009,7 +1058,10 @@ def main():
 <p class="muted prose">Tshirt Hub collects funny graphic t-shirts, viral quote tees, retro designs, streetwear graphics, hoodies, sweatshirts and mugs in one place. Every design is printed to order by ViralStyle: pick a shirt, hoodie or mug, choose your size and color, and check out securely there. New t-shirt designs are added hourly, so the newest pins always appear first above.</p>
 <h3>Where can I buy these t-shirts?</h3><p class="muted prose">Each design links to its ViralStyle product page, where you choose size and colour and pay securely. Printing and shipping are handled by ViralStyle.</p>
 <h3>Are the designs available as hoodies?</h3><p class="muted prose">Many designs are also available as hoodies, sweatshirts, long-sleeve tees and mugs. Use the product-type filter above to see only hoodies or only t-shirts.</p>
-<h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section></div>"""
+<h3>How often are new designs added?</h3><p class="muted prose">The catalog syncs hourly with new designs, and the newest designs are shown first on this page.</p></section>
+<section style="padding-top:8px"><h2>Why shop at Tshirt Hub?</h2>
+<p class="muted prose">Tshirt Hub (also searched as T-shirts Hub or Tshirts Hub) is one organized storefront for funny graphic t-shirts, hoodies, sweatshirts, long sleeve tees and mugs. Instead of hunting across hundreds of separate campaign pages, you browse every design in one place, filter by product type and design theme, save favorites, and play <a href="/find-my-shirt/" style="color:var(--accent);font-weight:800">Find My Shirt</a> when you cannot decide. Buying for someone else? Start with our <a href="/gift-guides/" style="color:var(--accent);font-weight:800">gift guides</a> for pet lovers, moms, dads, gamers and more.</p>
+<p class="muted prose">Checkout is handled by ViralStyle, the seller and shipper: you choose size and colour there, the final USD price is confirmed before payment, and US delivery typically takes 7–14 days after printing. See the <a href="/size-guide/" style="color:var(--accent);font-weight:800">size guide</a> and <a href="/shipping-returns/" style="color:var(--accent);font-weight:800">shipping &amp; returns</a> pages for honest details before you order.</p></section></div>"""
     urls.append(write_page("/", layout(f"{BRAND} | Funny Graphic T-Shirts, Hoodies & Gifts",
                                        f"Shop unique funny t-shirts, viral quote tees, streetwear graphics, hoodies and mugs at {BRAND}. New designs added regularly, secure checkout on ViralStyle.",
                                        "/", home, home_schema, "", splash_images=splash_imgs)))
@@ -1033,10 +1085,20 @@ def main():
         urls += listing_pages(f"/categories/{slugify(cat)}/", f"{cat} T-Shirts",
                               f"Shop {cat.lower()} graphic t-shirts and hoodies at {BRAND}. Unique prints, secure checkout on ViralStyle.",
                               items, CATEGORY_INTROS.get(cat, f"Browse {cat.lower()} t-shirt and hoodie designs — funny, bold and gift-ready graphics, updated hourly."))
+    TYPE_INTROS = {
+        "T-Shirts": "The classic graphic tee, done properly: funny quote shirts, viral designs, retro artwork and streetwear graphics, refreshed hourly. Every design is printed to order, so pick the joke, the art or the statement that sounds like you.",
+        "Hoodies": "Graphic hoodies for cold rooms, late nights and long gaming sessions. Funny, retro and statement designs printed to order — the hoodie version of a favourite tee is often the one that gets worn most.",
+        "Long Sleeve": "Long sleeve graphic tees for in-between weather: the same funny, viral and retro designs with extra coverage. A smart gift when a short-sleeve tee feels too light and a hoodie feels too much.",
+        "Sweatshirts": "Graphic sweatshirts with funny quotes, retro art and bold statements. Cozy without the hood, printed to order and easy to gift for birthdays, holidays and coworker exchanges.",
+        "Tank Tops": "Graphic tank tops for summer, the gym and warm-weather humour. Bold designs printed to order — check the size chart on ViralStyle for the fit you like.",
+        "Mugs": "Graphic coffee mugs for people who run on caffeine and sarcasm. Every mug design here is currently listed and printed to order by ViralStyle.",
+        "Caps & Hats": "Graphic caps and hats with statement designs, printed to order. Open a design to see colours and details on ViralStyle.",
+        "Other Products": "More graphic designs in other product types, printed to order. Open any design to see exactly what it is available as on ViralStyle.",
+    }
     for typ, items in ordered_types:
         urls += listing_pages(f"/types/{slugify(typ)}/", f"Graphic {typ}",
                               f"Shop graphic {typ.lower()} with funny, viral and quote designs at {BRAND}. Secure checkout on ViralStyle.",
-                              items, f"Browse graphic {typ.lower()}: funny, viral, retro and streetwear designs, updated hourly.", image_type=typ)
+                              items, TYPE_INTROS.get(typ, f"Browse graphic {typ.lower()}: funny, viral, retro and streetwear designs, updated hourly."), image_type=typ)
     from collections import Counter
     title_counts = Counter(p["title"].strip().lower() for p in products)
     for p in products:
@@ -1080,7 +1142,7 @@ def main():
                    **({"offers": {"@type": "Offer", "url": p["url"], "priceCurrency": p.get("currency", "USD"),
                                   "price": f"{float(p['price']):.2f}",
                                   "availability": "https://schema.org/InStock" if str(p.get("status") or "ONLINE").upper() == "ONLINE" else "https://schema.org/OutOfStock",
-                                  "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "ViralStyle", "url": "https://viralstyle.com"}}} if p.get("price") else {})},
+                                  "itemCondition": "https://schema.org/NewCondition", "seller": {"@type": "Organization", "name": "ViralStyle", "url": "https://viralstyle.com"}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "transitTime": {"@type": "QuantitativeValue", "minValue": 7, "maxValue": 14, "unitCode": "DAY"}}}}} if p.get("price") else {})},
                   {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
                       {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
                       {"@type": "ListItem", "position": 2, "name": p["product_type"],
