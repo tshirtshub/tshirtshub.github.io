@@ -17,6 +17,7 @@ GOOGLE_SITE_VERIFICATION = CFG.get("google_site_verification", "")
 # a p:domain_verify meta value). Empty until Mohamed completes that flow;
 # never invent a value.
 PINTEREST_CLAIM_CODE = CFG.get("pinterest_claim_code", "")
+ADMITAD_VERIFICATION = CFG.get("admitad_verification", "")
 # GA4 measurement ID (Mohamed approved free GA4 22 Dec 2026). Empty = no
 # analytics snippet emitted. No personal data is sent; buy_click carries
 # only the public product title and ViralStyle URL.
@@ -649,6 +650,8 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
                            if path == "/" and GOOGLE_SITE_VERIFICATION else "")
     if path == "/" and PINTEREST_CLAIM_CODE:
         google_verification += f'<meta name="p:domain_verify" content="{esc(PINTEREST_CLAIM_CODE)}" />'
+    if path == "/" and ADMITAD_VERIFICATION:
+        google_verification += f'<meta name="verify-admitad" content="{esc(ADMITAD_VERIFICATION)}" />'
     ga4 = ""
     if GA4_MEASUREMENT_ID:
         gid = esc(GA4_MEASUREMENT_ID)
