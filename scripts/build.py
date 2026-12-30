@@ -649,8 +649,6 @@ def layout(title, desc, path, body, schema=None, og_image="", robots="index,foll
                            if path == "/" and GOOGLE_SITE_VERIFICATION else "")
     if path == "/" and PINTEREST_CLAIM_CODE:
         google_verification += f'<meta name="p:domain_verify" content="{esc(PINTEREST_CLAIM_CODE)}" />'
-    if path == "/" and ADMITAD_VERIFICATION:
-    if path == "/" and MITGO_VERIFICATION:
     ga4 = ""
     if GA4_MEASUREMENT_ID:
         gid = esc(GA4_MEASUREMENT_ID)
